@@ -24,7 +24,8 @@
    PICTURE: a hónap naptára (tanítási nap / szabadnap / vakáció) és a nagy óraszám mellette
    COLOUR and TYPE: kő #e7e4df, fekete, tégla #c8371e, fehér papír; Schibsted Grotesk
    LAYOUT: fent hónap + naptár + összeg, alatta a heti PCO-órák, legalul a kész fişă papíron */
-:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--ink:light-dark(#141210,#ece8e2);--mut:light-dark(#5d5850,#a49d93);--pap:light-dark(#fff,#221f1c);--line:light-dark(#cfcac2,#3a3530);--brick:light-dark(#c8371e,#e5583e);--off:light-dark(#d6d1c9,#2c2825);--vac:light-dark(#efe9df,#1d1a17)}
+:root{color-scheme:light;--bg:#e7e4df;--ink:#141210;--mut:#5d5850;--pap:#fff;--line:#cfcac2;--brick:#c8371e;--off:#d6d1c9;--vac:#efe9df}
+@supports (color:light-dark(#000,#fff)){:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--ink:light-dark(#141210,#ece8e2);--mut:light-dark(#5d5850,#a49d93);--pap:light-dark(#fff,#221f1c);--line:light-dark(#cfcac2,#3a3530);--brick:light-dark(#c8371e,#e5583e);--off:light-dark(#d6d1c9,#2c2825);--vac:light-dark(#efe9df,#1d1a17)}}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
@@ -88,7 +89,7 @@ select.need{border:2px solid var(--brick)}
 .inst{margin-top:14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}.inst[hidden]{display:none}
 .msg{font-size:14px;color:var(--brick);min-height:1.4em;margin-top:8px}
 @media(max-width:860px){.top{grid-template-columns:minmax(0,1fr)}.grid3{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;white-space:normal;font-size:13px;color:var(--mut)}.stack td:empty{display:none}.d{min-height:46px;padding:4px}.d b{font-size:14px}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:left;width:6.5em;margin-inline-start:-7em;white-space:normal;font-size:13px;color:var(--mut)}.stack td:empty{display:none}.stack td[colspan]{padding-inline-start:0}.stack td[colspan]::before{content:none}.d{min-height:46px;padding:4px}.d b{font-size:14px}}
 @media print{body{background:#fff}.np,.notice{display:none!important}.band{padding:0}.paper{border:0;box-shadow:none;padding:0}.paper .chk{display:none}.paper tr.skip{display:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -186,7 +187,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const pad=n=>String(n).padStart(2,'0');
 const iso=(y,m,d)=>`${y}-${pad(m+1)}-${pad(d)}`;
 const uid=()=>Math.random().toString(36).slice(2,9);
-const isVIII=c=>/^\s*(VIII|8)\b/i.test(String(c||'').replace(/\./g,' '));
+const isVIII=c=>/^\s*(VIII|8)(?![IVX0-9])/i.test(String(c||'').replace(/\./g,' '));
 
 let S={name:'',struct:'',rows:[],months:{},kat:0,notes:[],picked:[]};
 try{const j=JSON.parse(localStorage.getItem(KEY)||'null');if(j&&Array.isArray(j.rows))S=Object.assign(S,j)}catch(e){}
@@ -278,7 +279,7 @@ function paperHTML(es,forFile){
   const st=forFile?` style="${B}"`:'';
   const stc=forFile?` style="${B}text-align:center"`:' class="c"';
   const tbl=forFile?' style="border-collapse:collapse;width:100%" border="1"':'';
-  const rows=list.map(e=>`<tr${e.skip&&!forFile?' class="skip"':''}>${forFile?'':`<td class="chk"><input type="checkbox" data-k="${esc(e.key)}" ${e.skip?'':'checked'} aria-label="Megtartva"></td>`}<td${stc}>${fmtDate(e.ds)}</td><td${stc}>${WDRO[e.wd]||''}</td><td${stc} class="nowrap">${esc(e.iv)}</td><td${st}>${esc(e.subj)}</td><td${stc}>${esc(e.cls)}</td><td${stc}>${e.h}</td></tr>`).join('');
+  const rows=list.map(e=>`<tr${e.skip&&!forFile?' class="skip"':''}>${forFile?'':`<td class="chk"><input type="checkbox" data-k="${esc(e.key)}" ${e.skip?'':'checked'} aria-label="Megtartva"></td>`}<td${stc}>${fmtDate(e.ds)}</td><td${stc}>${WDRO[e.wd]||''}</td><td${forFile?` style="${B}text-align:center;white-space:nowrap"`:' class="c nowrap"'}>${esc(e.iv)}</td><td${st}>${esc(e.subj)}</td><td${stc}>${esc(e.cls)}</td><td${stc}>${e.h}</td></tr>`).join('');
   return `<h3>FIŞĂ DE EVIDENŢĂ LUNARĂ A ACTIVITĂŢII DESFĂŞURATE<br>ÎN REGIM PLATA CU ORA</h3><br>
   <table${tbl}><tr><td${st}><b>UNITATEA DE ÎNVĂŢĂMÂNT</b></td><td${st}><b>ŞCOALA GIMNAZIALĂ MUGENI</b></td></tr>
   <tr><td${st}><b>Structura (dacă este cazul)</b></td><td${st}>${esc(S.struct)}</td></tr>
@@ -317,15 +318,16 @@ function full(){renderRows();renderExtras();renderTodo();render()}
 // hónapválasztó + utolsó hét figyelmeztetés
 const now=new Date();
 $('month').innerHTML=MONTHS.map(([y,m])=>`<option value="${y}-${pad(m+1)}">${y}. ${HU[m]}</option>`).join('');
-let def=`${now.getFullYear()}-${pad(now.getMonth()+1)}`;
-if(now.getDate()<=5){const p=new Date(now.getFullYear(),now.getMonth()-1,1);def=`${p.getFullYear()}-${pad(p.getMonth()+1)}`}
-if(![...$('month').options].some(o=>o.value===def))def=now<new Date(2026,8,1)?'2026-09':'2027-06';
+const inList=v=>[...$('month').options].some(o=>o.value===v);
+let def=`${now.getFullYear()}-${pad(now.getMonth()+1)}`,prevOpen=false;
+if(now.getDate()<=5){const p=new Date(now.getFullYear(),now.getMonth()-1,1),pv=`${p.getFullYear()}-${pad(p.getMonth()+1)}`;if(inList(pv)){def=pv;prevOpen=true}}
+if(!inList(def))def=def<'2026-09'?'2026-09':'2027-06';
 $('month').value=def;
 const lastDay=new Date(now.getFullYear(),now.getMonth()+1,0).getDate();
 if(now.getDate()>lastDay-7&&MONTHS.some(([y,m])=>y===now.getFullYear()&&m===now.getMonth())){
   $('notice').textContent=`A hónap utolsó hete van: ideje elkészíteni és leadni a ${HU[now.getMonth()]}i PCO-fişát.`;
   $('notice').hidden=false;
-}else if(now.getDate()<=5){$('notice').textContent=`Ha még nem adtad le az előző havi PCO-fişát, most megteheted – a kalkulátor arra a hónapra nyílt meg.`;$('notice').hidden=false}
+}else if(prevOpen){$('notice').textContent=`Ha még nem adtad le az előző havi PCO-fişát, most megteheted – a kalkulátor arra a hónapra nyílt meg.`;$('notice').hidden=false}
 
 $('name').value=S.name;$('struct').value=S.struct;
 $('name').addEventListener('input',e=>{S.name=e.target.value;save();render()});

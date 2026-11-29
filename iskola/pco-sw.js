@@ -1,6 +1,6 @@
 // PCO-kalkulátor – offline gyorsítótár. Hálózat előbb (hogy a frissítés megérkezzen), különben a mentett példány.
-const CACHE='pco-v1';
-const FILES=['./pco-kalkulator.html','./pco-manifest.webmanifest','./pco-ikon-192.png','./pco-ikon-512.png'];
+const CACHE='pco-v2';
+const FILES=['./pco-kalkulator.html','./pco-manifest.webmanifest','./pco-ikon-180.png','./pco-ikon-192.png','./pco-ikon-512.png','./pco-ikon-maskable.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))));self.clients.claim()});
 self.addEventListener('fetch',e=>{
