@@ -21,8 +21,8 @@ RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
 END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
-UID:pco-emlekezteto-2026-12-02@szaszfzsolt.github.io
-DTSTAMP:20261129T173000Z
+UID:pco-emlekezteto-20261202@szaszfzsolt.github.io
+DTSTAMP:20261129T173404Z
 DTSTART;TZID=Europe/Bucharest:20261202T075500
 DTEND;TZID=Europe/Bucharest:20261202T081000
 SUMMARY:PCO-fişă: nyomtasd ki és add le az előző havit
@@ -38,10 +38,10 @@ TRIGGER:PT0M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-emlekezteto-2027-01-11@szaszfzsolt.github.io
-DTSTAMP:20261129T173000Z
-DTSTART;TZID=Europe/Bucharest:20270111T075500
-DTEND;TZID=Europe/Bucharest:20270111T081000
+UID:pco-emlekezteto-20261222@szaszfzsolt.github.io
+DTSTAMP:20261129T173404Z
+DTSTART;TZID=Europe/Bucharest:20261222T075500
+DTEND;TZID=Europe/Bucharest:20261222T081000
 SUMMARY:PCO-fişă: nyomtasd ki és add le az előző havit
 DESCRIPTION:Nyisd meg a PCO-kalkulátort\, válaszd ki az előző hónapo
  t\, nyomtasd ki vagy töltsd le Wordbe\, és add le. https://szaszfzsolt
@@ -55,8 +55,8 @@ TRIGGER:PT0M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-emlekezteto-2027-02-01@szaszfzsolt.github.io
-DTSTAMP:20261129T173000Z
+UID:pco-emlekezteto-20270201@szaszfzsolt.github.io
+DTSTAMP:20261129T173404Z
 DTSTART;TZID=Europe/Bucharest:20270201T075500
 DTEND;TZID=Europe/Bucharest:20270201T081000
 SUMMARY:PCO-fişă: nyomtasd ki és add le az előző havit
@@ -72,8 +72,8 @@ TRIGGER:PT0M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-emlekezteto-2027-03-01@szaszfzsolt.github.io
-DTSTAMP:20261129T173000Z
+UID:pco-emlekezteto-20270301@szaszfzsolt.github.io
+DTSTAMP:20261129T173404Z
 DTSTART;TZID=Europe/Bucharest:20270301T075500
 DTEND;TZID=Europe/Bucharest:20270301T081000
 SUMMARY:PCO-fişă: nyomtasd ki és add le az előző havit
@@ -89,8 +89,8 @@ TRIGGER:PT0M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-emlekezteto-2027-04-01@szaszfzsolt.github.io
-DTSTAMP:20261129T173000Z
+UID:pco-emlekezteto-20270401@szaszfzsolt.github.io
+DTSTAMP:20261129T173404Z
 DTSTART;TZID=Europe/Bucharest:20270401T075500
 DTEND;TZID=Europe/Bucharest:20270401T081000
 SUMMARY:PCO-fişă: nyomtasd ki és add le az előző havit
@@ -106,10 +106,10 @@ TRIGGER:PT0M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-emlekezteto-2027-05-05@szaszfzsolt.github.io
-DTSTAMP:20261129T173000Z
-DTSTART;TZID=Europe/Bucharest:20270505T075500
-DTEND;TZID=Europe/Bucharest:20270505T081000
+UID:pco-emlekezteto-20270423@szaszfzsolt.github.io
+DTSTAMP:20261129T173404Z
+DTSTART;TZID=Europe/Bucharest:20270423T075500
+DTEND;TZID=Europe/Bucharest:20270423T081000
 SUMMARY:PCO-fişă: nyomtasd ki és add le az előző havit
 DESCRIPTION:Nyisd meg a PCO-kalkulátort\, válaszd ki az előző hónapo
  t\, nyomtasd ki vagy töltsd le Wordbe\, és add le. https://szaszfzsolt
@@ -123,8 +123,8 @@ TRIGGER:PT0M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-emlekezteto-2027-06-02@szaszfzsolt.github.io
-DTSTAMP:20261129T173000Z
+UID:pco-emlekezteto-20270602@szaszfzsolt.github.io
+DTSTAMP:20261129T173404Z
 DTSTART;TZID=Europe/Bucharest:20270602T075500
 DTEND;TZID=Europe/Bucharest:20270602T081000
 SUMMARY:PCO-fişă: nyomtasd ki és add le az előző havit
@@ -140,8 +140,8 @@ TRIGGER:PT0M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-emlekezteto-2027-07-01@szaszfzsolt.github.io
-DTSTAMP:20261129T173000Z
+UID:pco-emlekezteto-20270701@szaszfzsolt.github.io
+DTSTAMP:20261129T173404Z
 DTSTART;TZID=Europe/Bucharest:20270701T075500
 DTEND;TZID=Europe/Bucharest:20270701T081000
 SUMMARY:PCO-fişă: nyomtasd ki és add le az előző havit
