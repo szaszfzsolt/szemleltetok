@@ -6,8 +6,8 @@
   "start_url": "./pco-kalkulator.html",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#e7e4df",
-  "theme_color": "#c8371e",
+  "background_color": "#030814",
+  "theme_color": "#030814",
   "icons": [
     {"src": "pco-ikon-192.png", "sizes": "192x192", "type": "image/png"},
     {"src": "pco-ikon-512.png", "sizes": "512x512", "type": "image/png"},
