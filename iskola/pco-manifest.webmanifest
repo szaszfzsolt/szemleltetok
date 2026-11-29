@@ -1,0 +1,16 @@
+{
+  "name": "PCO-kalkulátor – Școala Gimnazială Mugeni",
+  "short_name": "PCO",
+  "description": "Havi PCO-fişă (plata cu ora) kitöltése a 2026–2027-es tanévre.",
+  "lang": "hu",
+  "start_url": "./pco-kalkulator.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#e7e4df",
+  "theme_color": "#c8371e",
+  "icons": [
+    {"src": "pco-ikon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "pco-ikon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "pco-ikon-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

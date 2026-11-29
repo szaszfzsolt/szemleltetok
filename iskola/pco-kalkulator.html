@@ -3,6 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex">
+<link rel="manifest" href="pco-manifest.webmanifest">
+<meta name="theme-color" content="#c8371e">
+<link rel="icon" type="image/png" sizes="192x192" href="pco-ikon-192.png">
+<link rel="apple-touch-icon" href="pco-ikon-180.png">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PCO-kalkulátor – Bögöz</title>
 <style>
@@ -81,6 +85,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 .items small{color:var(--mut);display:block}
 .todo{margin-top:12px;font-size:15px}.todo:empty{display:none}.todo div{border-left:4px solid var(--brick);padding:6px 10px;margin-top:6px;background:var(--vac)}
 select.need{border:2px solid var(--brick)}
+.inst{margin-top:14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}.inst[hidden]{display:none}
 .msg{font-size:14px;color:var(--brick);min-height:1.4em;margin-top:8px}
 @media(max-width:860px){.top{grid-template-columns:minmax(0,1fr)}.grid3{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;white-space:normal;font-size:13px;color:var(--mut)}.stack td:empty{display:none}.d{min-height:46px;padding:4px}.d b{font-size:14px}}
@@ -96,6 +101,7 @@ select.need{border:2px solid var(--brick)}
   <h1>PCO-elszámolás egy kattintással</h1>
   <div class="mut">Școala Gimnazială Mugeni · 2026–2027. Egyszer kipipálod a PCO-óráidat (csak az óradíjas, norma fölötti órákat), utána csak a hónapot kell választani. A szabadnapokat, vakációkat, a tanévnyitót, a tanévzárót és az Iskola másként hetet a kalkulátor magától levonja.</div>
 
+  <div class="inst" id="inst" hidden><button class="pri" id="instBtn">Telepítés a gépre (alkalmazásként)</button><span class="mut small">Saját ablakban és saját ikonnal nyílik meg, kitűzhető a tálcára, internet nélkül is működik.</span></div>
   <div class="top">
     <div class="card">
       <div class="pick np">
@@ -424,6 +430,12 @@ $('cp').addEventListener('click',async()=>{
 $('pr').addEventListener('click',()=>{try{window.print()}catch(e){}say('Ha nem nyílt meg a nyomtatás, töltsd le Wordbe, és onnan nyomtasd.')});
 
 full();
+// telepíthető alkalmazás (PWA)
+if('serviceWorker' in navigator){try{navigator.serviceWorker.register('pco-sw.js').catch(()=>{})}catch(e){}}
+let instEv=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e;$('inst').hidden=false});
+$('instBtn').addEventListener('click',async()=>{if(!instEv)return;instEv.prompt();try{await instEv.userChoice}catch(e){}instEv=null;$('inst').hidden=true});
+window.addEventListener('appinstalled',()=>{$('inst').hidden=true;say('Telepítve. Mostantól a Start menüből vagy a tálcáról is megnyithatod.')});
 }
 </script>
 </body>
