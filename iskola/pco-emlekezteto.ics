@@ -21,12 +21,129 @@ RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
 END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
-UID:pco-emlekezteto-2026-2027@szaszfzsolt.github.io
-DTSTAMP:20261129T170000Z
-DTSTART;TZID=Europe/Bucharest:20261001T075500
-DTEND;TZID=Europe/Bucharest:20261001T081000
-RRULE:FREQ=MONTHLY;BYMONTHDAY=1;BYMONTH=10,11,12,1,2,3,4,5,6,7;UNTIL=2027
- 0701T235959Z
+UID:pco-emlekezteto-2026-12-02@szaszfzsolt.github.io
+DTSTAMP:20261129T173000Z
+DTSTART;TZID=Europe/Bucharest:20261202T075500
+DTEND;TZID=Europe/Bucharest:20261202T081000
+SUMMARY:PCO-fişă: nyomtasd ki és add le az előző havit
+DESCRIPTION:Nyisd meg a PCO-kalkulátort\, válaszd ki az előző hónapo
+ t\, nyomtasd ki vagy töltsd le Wordbe\, és add le. https://szaszfzsolt
+ .github.io/szemleltetok/iskola/pco-kalkulator.html
+URL:https://szaszfzsolt.github.io/szemleltetok/iskola/pco-kalkulator.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:PCO-fişă: nyomtasd ki és add le az előző havit
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pco-emlekezteto-2027-01-11@szaszfzsolt.github.io
+DTSTAMP:20261129T173000Z
+DTSTART;TZID=Europe/Bucharest:20270111T075500
+DTEND;TZID=Europe/Bucharest:20270111T081000
+SUMMARY:PCO-fişă: nyomtasd ki és add le az előző havit
+DESCRIPTION:Nyisd meg a PCO-kalkulátort\, válaszd ki az előző hónapo
+ t\, nyomtasd ki vagy töltsd le Wordbe\, és add le. https://szaszfzsolt
+ .github.io/szemleltetok/iskola/pco-kalkulator.html
+URL:https://szaszfzsolt.github.io/szemleltetok/iskola/pco-kalkulator.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:PCO-fişă: nyomtasd ki és add le az előző havit
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pco-emlekezteto-2027-02-01@szaszfzsolt.github.io
+DTSTAMP:20261129T173000Z
+DTSTART;TZID=Europe/Bucharest:20270201T075500
+DTEND;TZID=Europe/Bucharest:20270201T081000
+SUMMARY:PCO-fişă: nyomtasd ki és add le az előző havit
+DESCRIPTION:Nyisd meg a PCO-kalkulátort\, válaszd ki az előző hónapo
+ t\, nyomtasd ki vagy töltsd le Wordbe\, és add le. https://szaszfzsolt
+ .github.io/szemleltetok/iskola/pco-kalkulator.html
+URL:https://szaszfzsolt.github.io/szemleltetok/iskola/pco-kalkulator.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:PCO-fişă: nyomtasd ki és add le az előző havit
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pco-emlekezteto-2027-03-01@szaszfzsolt.github.io
+DTSTAMP:20261129T173000Z
+DTSTART;TZID=Europe/Bucharest:20270301T075500
+DTEND;TZID=Europe/Bucharest:20270301T081000
+SUMMARY:PCO-fişă: nyomtasd ki és add le az előző havit
+DESCRIPTION:Nyisd meg a PCO-kalkulátort\, válaszd ki az előző hónapo
+ t\, nyomtasd ki vagy töltsd le Wordbe\, és add le. https://szaszfzsolt
+ .github.io/szemleltetok/iskola/pco-kalkulator.html
+URL:https://szaszfzsolt.github.io/szemleltetok/iskola/pco-kalkulator.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:PCO-fişă: nyomtasd ki és add le az előző havit
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pco-emlekezteto-2027-04-01@szaszfzsolt.github.io
+DTSTAMP:20261129T173000Z
+DTSTART;TZID=Europe/Bucharest:20270401T075500
+DTEND;TZID=Europe/Bucharest:20270401T081000
+SUMMARY:PCO-fişă: nyomtasd ki és add le az előző havit
+DESCRIPTION:Nyisd meg a PCO-kalkulátort\, válaszd ki az előző hónapo
+ t\, nyomtasd ki vagy töltsd le Wordbe\, és add le. https://szaszfzsolt
+ .github.io/szemleltetok/iskola/pco-kalkulator.html
+URL:https://szaszfzsolt.github.io/szemleltetok/iskola/pco-kalkulator.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:PCO-fişă: nyomtasd ki és add le az előző havit
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pco-emlekezteto-2027-05-05@szaszfzsolt.github.io
+DTSTAMP:20261129T173000Z
+DTSTART;TZID=Europe/Bucharest:20270505T075500
+DTEND;TZID=Europe/Bucharest:20270505T081000
+SUMMARY:PCO-fişă: nyomtasd ki és add le az előző havit
+DESCRIPTION:Nyisd meg a PCO-kalkulátort\, válaszd ki az előző hónapo
+ t\, nyomtasd ki vagy töltsd le Wordbe\, és add le. https://szaszfzsolt
+ .github.io/szemleltetok/iskola/pco-kalkulator.html
+URL:https://szaszfzsolt.github.io/szemleltetok/iskola/pco-kalkulator.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:PCO-fişă: nyomtasd ki és add le az előző havit
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pco-emlekezteto-2027-06-02@szaszfzsolt.github.io
+DTSTAMP:20261129T173000Z
+DTSTART;TZID=Europe/Bucharest:20270602T075500
+DTEND;TZID=Europe/Bucharest:20270602T081000
+SUMMARY:PCO-fişă: nyomtasd ki és add le az előző havit
+DESCRIPTION:Nyisd meg a PCO-kalkulátort\, válaszd ki az előző hónapo
+ t\, nyomtasd ki vagy töltsd le Wordbe\, és add le. https://szaszfzsolt
+ .github.io/szemleltetok/iskola/pco-kalkulator.html
+URL:https://szaszfzsolt.github.io/szemleltetok/iskola/pco-kalkulator.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:PCO-fişă: nyomtasd ki és add le az előző havit
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pco-emlekezteto-2027-07-01@szaszfzsolt.github.io
+DTSTAMP:20261129T173000Z
+DTSTART;TZID=Europe/Bucharest:20270701T075500
+DTEND;TZID=Europe/Bucharest:20270701T081000
 SUMMARY:PCO-fişă: nyomtasd ki és add le az előző havit
 DESCRIPTION:Nyisd meg a PCO-kalkulátort\, válaszd ki az előző hónapo
  t\, nyomtasd ki vagy töltsd le Wordbe\, és add le. https://szaszfzsolt
