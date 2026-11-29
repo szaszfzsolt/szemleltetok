@@ -130,7 +130,7 @@ draw();let t;addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(draw,15
   <div class="ttl"><h1>PCO-elszámolás <em>egy kattintással</em></h1></div>
   <div class="lead">Egyszer kipipálod a PCO-óráidat (csak az óradíjas, norma fölötti órákat), utána csak a hónapot kell választani. A szabadnapokat, vakációkat, a tanévnyitót, a tanévzárót és az Iskola másként hetet a kalkulátor magától levonja.</div>
 
-  <div class="inst" id="inst" hidden><button class="pri" id="instBtn">Telepítés a gépre (alkalmazásként)</button><span class="mut small">Saját ablakban és saját ikonnal nyílik meg, kitűzhető a tálcára, internet nélkül is működik.</span></div>
+  <div class="inst" id="inst" hidden><button class="pri" id="instBtn">Telepítés alkalmazásként</button><span class="mut small">Saját ikonnal nyílik meg (gépen a tálcáról, telefonon a kezdőképernyőről), és internet nélkül is működik.</span></div>
   <div class="top">
     <div class="card">
       <div class="pick np">
@@ -465,7 +465,7 @@ if('serviceWorker' in navigator){try{navigator.serviceWorker.register('pco-sw.js
 let instEv=null;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e;$('inst').hidden=false});
 $('instBtn').addEventListener('click',async()=>{if(!instEv)return;instEv.prompt();try{await instEv.userChoice}catch(e){}instEv=null;$('inst').hidden=true});
-window.addEventListener('appinstalled',()=>{$('inst').hidden=true;say('Telepítve. Mostantól a Start menüből vagy a tálcáról is megnyithatod.')});
+window.addEventListener('appinstalled',()=>{$('inst').hidden=true;say('Telepítve. Mostantól a saját ikonjáról is megnyithatod.')});
 }
 </script>
 </body>
