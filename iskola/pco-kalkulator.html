@@ -359,17 +359,19 @@ if(now.getDate()>lastDay-7&&MONTHS.some(([y,m])=>y===now.getFullYear()&&m===now.
 
 $('name').value=S.name;$('struct').value=S.struct;
 $('name').addEventListener('input',e=>{S.name=e.target.value;save();render()});
-$('struct').addEventListener('change',e=>{S.struct=e.target.value;save();render()});
+const ST2T={'Mugeni (Bögöz)':'Bögöz','Lutița (Agyagfalva)':'Agyagfalva','Tăietura (Vágás)':'Vágás','Beta (Béta)':'Béta','Dobeni (Dobó)':'Dobó','Több tagozat':'*'};
+$('struct').addEventListener('change',e=>{S.struct=e.target.value;save();render();
+  const t=ST2T[S.struct];if(t&&(t==='*'||TAGS.includes(t))){$('tag').value=t;renderItems();if(!S.rows.length)$('pickD').open=true}});
 $('month').addEventListener('change',()=>{renderExtras();render()});
 
 const TAGS=[...new Set(ITEMS.map(x=>x.t))];
 const iLabel=x=>x.prim?`Elemi PCO-órák · ${x.c}`:`${x.s} · ${x.c}`;
-$('tag').innerHTML=TAGS.map(t=>`<option>${esc(t)}</option>`).join('');
-{const f=ITEMS[(S.picked||[])[0]];if(f)$('tag').value=f.t;}
+$('tag').innerHTML=TAGS.map(t=>`<option>${esc(t)}</option>`).join('')+'<option value="*">Minden tagozat</option>';
+{const f=ITEMS[(S.picked||[])[0]],st=ST2T[S.struct];if(f)$('tag').value=f.t;else if(st&&(st==='*'||TAGS.includes(st)))$('tag').value=st;}
 if(!(S.rows||[]).length)$('pickD').open=true;
 function renderItems(){
   const t=$('tag').value,pk=new Set(S.picked||[]);
-  $('items').innerHTML=ITEMS.map((x,i)=>x.t!==t?'':`<label><input type="checkbox" data-i="${i}" ${pk.has(i)?'checked':''}><span>${esc(iLabel(x))}<small>heti ${x.h} óra PCO</small></span></label>`).join('');
+  $('items').innerHTML=ITEMS.map((x,i)=>t!=='*'&&x.t!==t?'':`<label><input type="checkbox" data-i="${i}" ${pk.has(i)?'checked':''}><span>${esc(iLabel(x))}<small>heti ${x.h} óra PCO${t==='*'?' · '+esc(x.t):''}</small></span></label>`).join('');
   const sum=[...pk].reduce((a,i)=>a+(ITEMS[i]?.h||0),0);
   $('pickSum').textContent=pk.size?`Kipipálva: heti ${sum} PCO-óra`:'';
 }
