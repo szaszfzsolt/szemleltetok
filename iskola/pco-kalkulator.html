@@ -113,6 +113,11 @@ select.need{border:2px solid var(--brick);box-shadow:0 0 0 3px rgba(255,138,30,.
 @media(max-width:860px){.top{grid-template-columns:minmax(0,1fr)}.total{position:relative;top:auto;min-height:0}.grid3{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){body{font-size:16px}.ttl{margin-left:-14px;padding:12px 14px 10px}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:left;width:6.5em;margin-inline-start:-7em;white-space:normal;font:600 13px/1.3 var(--cond);letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}.stack td:empty{display:none}.stack td[colspan]{padding-inline-start:0}.stack td[colspan]::before{content:none}.d{min-height:48px;padding:4px 5px}.d b{font-size:15px}.d .n{font-size:17px}.d span{font-size:11px;line-height:1.1}}
 @media print{html,body{background:#fff!important;color:#000}#sky,.np,.notice{display:none!important}.band{padding:0}.paper{border:0;box-shadow:none;padding:0}.paper .chk{display:none}.paper tr.skip{display:none}}
+a.btn{display:inline-flex;align-items:center;font:700 16px/1 var(--cond);letter-spacing:.08em;text-transform:uppercase;min-height:44px;padding:10px 16px;border-radius:6px;border:1px solid rgba(63,211,255,.45);background:rgba(63,211,255,.06);color:var(--ink);text-decoration:none}
+a.btn:hover{border-color:var(--cyan);background:rgba(63,211,255,.14)}
+a.btn:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+.rem .small{color:var(--mut)}.rem .small b{color:var(--cyan);font-weight:600}
+@media print{.rem{display:none!important}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -130,6 +135,7 @@ draw();let t;addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(draw,15
   <div class="ttl"><h1>PCO-elszámolás <em>egy kattintással</em></h1></div>
   <div class="lead">Egyszer kipipálod a PCO-óráidat (csak az óradíjas, norma fölötti órákat), utána csak a hónapot kell választani. A szabadnapokat, vakációkat, a tanévnyitót, a tanévzárót és az Iskola másként hetet a kalkulátor magától levonja.</div>
 
+  <div class="inst rem"><span class="small"><b>Emlékeztető</b> minden hónap elsején 7:55-kor (október–július):</span><a class="btn" href="pco-emlekezteto.ics">Naptárba (iPhone, Outlook, Samsung)</a><a class="btn" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=PCO-fi%C5%9F%C4%83%3A+nyomtasd+ki+%C3%A9s+add+le+az+el%C5%91z%C5%91+havit&amp;dates=20261201T075500%2F20261201T081000&amp;ctz=Europe%2FBucharest&amp;details=Nyisd+meg+a+PCO-kalkul%C3%A1tort%2C+v%C3%A1laszd+ki+az+el%C5%91z%C5%91+h%C3%B3napot%2C+nyomtasd+ki+vagy+t%C3%B6ltsd+le+Wordbe%2C+%C3%A9s+add+le.+https%3A%2F%2Fszaszfzsolt.github.io%2Fszemleltetok%2Fiskola%2Fpco-kalkulator.html&amp;recur=RRULE%3AFREQ%3DMONTHLY%3BBYMONTHDAY%3D1%3BBYMONTH%3D10%2C11%2C12%2C1%2C2%2C3%2C4%2C5%2C6%2C7%3BUNTIL%3D20270701T235959Z" target="_blank" rel="noopener">Google Naptárba</a></div>
   <div class="inst" id="inst" hidden><button class="pri" id="instBtn">Telepítés alkalmazásként</button><span class="mut small">Saját ikonnal nyílik meg (gépen a tálcáról, telefonon a kezdőképernyőről), és internet nélkül is működik.</span></div>
   <div class="top">
     <div class="card">
