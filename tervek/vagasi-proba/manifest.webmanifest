@@ -1,0 +1,14 @@
+{
+  "name": "Márton Áron Általános Iskola, Vágás",
+  "short_name": "Vágási iskola",
+  "lang": "hu",
+  "start_url": "/szemleltetok/tervek/vagasi-proba/",
+  "scope": "/szemleltetok/tervek/vagasi-proba/",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#A8301F",
+  "icons": [
+    { "src": "/szemleltetok/tervek/vagasi-proba/assets/img/ikon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/szemleltetok/tervek/vagasi-proba/assets/img/ikon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

@@ -1,0 +1,3 @@
+# Próbaváltozat: kérjük, ne indexelje.
+User-agent: *
+Disallow: /
