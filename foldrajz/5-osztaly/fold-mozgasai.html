@@ -16,6 +16,27 @@ if(!Object.hasOwn)Object.hasOwn=function(o,k){return Object.prototype.hasOwnProp
 if(!window.structuredClone)window.structuredClone=function(v){return v===undefined?v:JSON.parse(JSON.stringify(v));};
 if(!String.prototype.replaceAll)String.prototype.replaceAll=function(a,b){return typeof a==='string'?this.split(a).join(b):this.replace(a,b);};
 }catch(e){}})();
+/* iPhone: a Safari nem enged teljes képernyőt (csak videónál). Ahol nincs rá lehetőség, a teljes képernyős
+   gombokat és a rá buzdító tippeket elrejtjük, hogy a diák ne nyomkodjon hatástalan gombot (2026-11-20). */
+(function(){try{
+var d=document;if(d.fullscreenEnabled||d.webkitFullscreenEnabled)return;
+var de=d.documentElement;de.classList.add('nofs');
+var st=d.createElement('style');st.textContent='html.nofs #bFull,html.nofs #bRotFull,html.nofs #fs,html.nofs #tFs,html.nofs #rotFs,html.nofs #fsTip,html.nofs #phoneTip,html.nofs .fstip,html.nofs [data-fullgo]{display:none!important}';
+(d.head||de).appendChild(st);
+var RX=/teljes\s+k\u00e9perny\u0151/i;
+function rejt(){
+ var bs=d.querySelectorAll('button,a,[role=button]');
+ for(var i=0;i<bs.length;i++){var b=bs[i],t=(b.textContent||'')+' '+(b.getAttribute('aria-label')||'')+' '+(b.getAttribute('title')||'');if(RX.test(t))b.style.display='none';}
+ var w=d.createTreeWalker(d.body,NodeFilter.SHOW_TEXT,null),n,lista=[];
+ while((n=w.nextNode()))if(RX.test(n.nodeValue))lista.push(n);
+ for(var k=0;k<lista.length;k++){var el=lista[k].parentElement;if(!el||el.closest('script,style,button'))continue;
+  // felfelé, amíg a szülő szövege lényegében ugyanaz (ikon + szöveg csomagolók)
+  while(el.parentElement&&el.parentElement!==d.body&&el.parentElement.textContent.trim().length<=el.textContent.trim().length+12)el=el.parentElement;
+  if(el.textContent.trim().length<=220&&!el.querySelector('input,select,textarea'))el.style.display='none';}
+}
+if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',rejt);else rejt();
+setTimeout(rejt,800);
+}catch(e){}})();
 </script><!-- iphone-vedelem:end -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
@@ -318,6 +339,188 @@ input[type=range]::-moz-range-thumb{width:2rem;height:2rem;border-radius:50%;bac
   .obs{width:auto;right:2.2vw;bottom:9rem}
 }
 
+/* ===== Záró küldetés (ismétlő kérdések) – a műhely játékmotorjának stílusa ===== */
+#game{--faint:#5f7aa3;--line2:rgba(140,185,255,.38);--T:#ffd23f;--kc:var(--green);pointer-events:auto;padding-top:5.2rem;font-family:var(--font-body)}
+#game .hud{position:relative}
+#game .hud::before,#game .hud::after{content:"";position:absolute;width:1.1rem;height:1.1rem;border:2px solid var(--kc);opacity:.85;pointer-events:none}
+#game .hud::before{left:-1px;top:-1px;border-right:0;border-bottom:0;border-radius:.8rem 0 0 0}
+#game .hud::after{right:-1px;bottom:-1px;border-left:0;border-top:0;border-radius:0 0 .8rem 0}
+#game .dtitle{font-family:var(--font-head);font-weight:600;letter-spacing:.2em;text-transform:uppercase;font-size:.95rem;color:var(--muted);margin-bottom:.55rem;display:flex;align-items:center;gap:.5rem}
+#game .dtitle::before{content:"";width:.5rem;height:.5rem;border-radius:50%;background:var(--kc);box-shadow:0 0 .5rem var(--kc)}
+#game .btn.o{background:var(--orange);border-color:var(--orange);color:#1a0b00}
+#game .btn svg{width:1.3rem;height:1.3rem}
+#game .gwrap,#game .gq,#game .gend{background:none}
+#game .gq{background:var(--panel-strong)}
+#game{overflow:auto}
+.gwrap{position:relative;min-height:100%;padding:1.4rem 3vw 1.6rem;display:flex;flex-direction:column}
+.gsetup{margin:auto;display:flex;flex-direction:column;align-items:center;gap:1.3rem;max-width:72rem;text-align:center}
+.gtitle{position:relative;padding:1.2rem 2.2rem}
+.gtitle i{position:absolute;width:1.8rem;height:1.8rem;border:3px solid var(--orange)}
+.gtitle i:nth-child(1){left:0;top:0;border-right:0;border-bottom:0}.gtitle i:nth-child(2){right:0;top:0;border-left:0;border-bottom:0}
+.gtitle i:nth-child(3){left:0;bottom:0;border-right:0;border-top:0}.gtitle i:nth-child(4){right:0;bottom:0;border-left:0;border-top:0}
+.gtitle h2{font-family:var(--font-head);font-weight:700;font-size:4.6rem;line-height:1;text-transform:uppercase;margin-top:.4rem}
+.gtitle h2 em{font-style:normal;color:var(--green)}
+.glead{font-size:1.25rem;line-height:1.5;color:var(--dim);max-width:56rem}.glead b{color:var(--text)}
+.gteams{display:flex;align-items:center;gap:1.2rem}
+.gteam{padding:.8rem 2rem;border-color:var(--tc);display:flex;flex-direction:column;box-shadow:0 0 1.4rem color-mix(in srgb,var(--tc) 25%,transparent)}
+.gteam span{font-family:var(--font-head);font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);font-size:.9rem}
+.gteam b{font-family:var(--font-head);font-weight:700;font-size:2.2rem;letter-spacing:.06em;text-transform:uppercase;color:var(--tc)}
+.gvs{font-family:var(--font-head);font-weight:700;font-size:1.6rem;color:var(--faint);letter-spacing:.1em}
+.glen{display:flex;gap:1.1rem}
+.glenb{--kc:var(--green);padding:1rem 2.2rem;display:flex;flex-direction:column;align-items:center;transition:transform .2s,border-color .2s}
+.glenb:hover{transform:translateY(-.2rem);border-color:var(--green)}
+.glenb b{font-family:var(--font-head);font-weight:700;font-size:3.4rem;line-height:1;color:var(--green)}
+.glenb span{font-family:var(--font-head);font-weight:600;letter-spacing:.12em;text-transform:uppercase;font-size:.95rem;color:var(--dim)}
+.grules{display:flex;flex-direction:column;gap:.35rem;color:var(--dim);font-size:1.02rem}
+.grules b{color:var(--text)}
+.glink{color:var(--cyan);text-decoration:underline;font-size:inherit;margin-left:.5rem}
+
+.gtop{display:grid;grid-template-columns:1fr auto 1fr;gap:1.2rem;align-items:stretch}
+.gsc{position:relative;padding:.8rem 1.1rem;display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"h pts tac" "cmb cmb tac";align-items:center;column-gap:1rem;row-gap:.3rem;transition:border-color .3s,box-shadow .3s,opacity .3s;opacity:.62}
+.gsc.act{border-color:var(--tc);box-shadow:0 0 1.6rem color-mix(in srgb,var(--tc) 30%,transparent);opacity:1}
+.gsc-h{grid-area:h;display:flex;flex-direction:column;line-height:1}
+.gsc-h span{font-family:var(--font-head);font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);font-size:.8rem}
+.gsc-h b{font-family:var(--font-head);font-weight:700;font-size:1.9rem;text-transform:uppercase;letter-spacing:.05em;color:var(--tc);margin-top:.15rem}
+.gsc-pts{grid-area:pts;font-family:var(--font-head);font-weight:700;font-size:3.6rem;line-height:1;text-align:center}
+.gsc-combo{grid-area:cmb;display:flex;align-items:center;gap:.3rem}
+.gsc-combo span{font-family:var(--font-head);font-weight:600;letter-spacing:.16em;text-transform:uppercase;font-size:.78rem;color:var(--faint);margin-right:.3rem}
+.gsc-combo i{width:.75rem;height:.75rem;border-radius:50%;background:rgba(157,179,214,.18)}
+.gsc-combo i.on{background:var(--T);box-shadow:0 0 .5rem var(--T)}
+.gtacs{grid-area:tac;display:flex;flex-direction:column;gap:.3rem}
+.gtac{display:flex;align-items:center;gap:.4rem;height:2.3rem;padding:0 .7rem;border-radius:.45rem;border:1px solid var(--line2);background:rgba(5,14,32,.6);
+  font-family:var(--font-head);font-weight:600;letter-spacing:.1em;text-transform:uppercase;font-size:.9rem;color:var(--text)}
+.gtac svg{width:1.05rem;height:1.05rem;color:var(--tc)}
+.gtac:disabled{opacity:.35}
+.gtac.used{opacity:.18;text-decoration:line-through}
+.gtac.on{opacity:1;background:var(--tc);color:#03101f;border-color:var(--tc)}.gtac.on svg{color:#03101f}
+.gtac:not(:disabled):hover{border-color:var(--tc)}
+.gmid{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5rem;min-width:13rem}
+.gprog{display:flex;gap:.2rem;width:100%}
+.gprog i{flex:1;height:.35rem;border-radius:.2rem;background:rgba(110,170,255,.18)}
+.gnum{font-family:var(--font-head);font-weight:700;font-size:2rem;letter-spacing:.08em}
+.gpop{position:absolute;right:42%;top:.2rem;font-family:var(--font-head);font-weight:700;font-size:2.4rem;pointer-events:none;animation:gpop 1.4s ease-out forwards}
+.gpop.p{color:var(--green)}.gpop.m{color:#ff5d73}
+@keyframes gpop{0%{opacity:0;transform:translateY(.8rem)}15%{opacity:1}100%{opacity:0;transform:translateY(-2.4rem)}}
+
+.gq{position:relative;flex:1;margin-top:1.1rem;padding:1.3rem 1.6rem 1.2rem;display:flex;flex-direction:column;gap:1rem;min-height:0;overflow:hidden}
+.gq-head{display:flex;align-items:center;gap:1.2rem}
+.glv{display:flex;align-items:center;gap:.5rem;font-family:var(--font-head);font-weight:600;letter-spacing:.18em;text-transform:uppercase;font-size:1.05rem;color:var(--dim)}
+.glv i{width:.7rem;height:.7rem;border-radius:50%}
+.gturn{font-family:var(--font-head);font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:1.15rem;color:var(--dim);margin-left:auto}
+.gturn b{font-size:1.4rem}
+.gtimer{position:relative;width:4.4rem;height:4.4rem;flex:none}
+.gtimer svg{width:100%;height:100%;transform:rotate(-90deg)}
+.gtimer circle{fill:none;stroke-width:4}
+.gtimer .tr-bg{stroke:rgba(110,170,255,.18)}
+.gtimer .tr{stroke:var(--kc);stroke-linecap:round;transition:stroke-dashoffset .1s linear,stroke .3s}
+.gtimer b{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--font-head);font-weight:700;font-size:1.8rem}
+.gtimer.warn .tr{stroke:var(--T)}.gtimer.warn b{color:var(--T)}
+.gtimer.crit .tr{stroke:#ff5d73}.gtimer.crit b{color:#ff5d73;animation:blink .5s steps(2) infinite}
+.gtimer.pause b{color:var(--faint)}
+@keyframes blink{50%{opacity:.25}}
+.gq-text{font-size:2.7rem;line-height:1.25;font-weight:600;max-width:84rem;margin-top:auto}
+.gq::after{content:'';margin-bottom:auto}
+.gopts{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:.6rem}
+.gopt{display:flex;align-items:center;gap:1rem;text-align:left;min-height:6.2rem;padding:.8rem 1.3rem;border-radius:.7rem;border:1px solid var(--line2);
+  background:rgba(5,14,32,.62);font-size:1.8rem;font-weight:500;line-height:1.25;transition:border-color .2s,background .2s,opacity .3s,transform .15s}
+.gopt:not(:disabled):hover{border-color:var(--kc);transform:translateY(-.1rem)}
+.gopt .gl{flex:none;width:3.2rem;height:3.2rem;border-radius:.5rem;display:grid;place-items:center;font-family:var(--font-head);font-weight:700;font-size:1.5rem;
+  background:color-mix(in srgb,var(--kc) 18%,transparent);color:var(--kc);border:1px solid color-mix(in srgb,var(--kc) 55%,transparent)}
+.gopt.gone{opacity:.08}
+.gopt.ok{border-color:var(--green);background:rgba(47,229,154,.14);opacity:1}.gopt.ok .gl{background:var(--green);color:#03101f;border-color:var(--green)}
+.gopt.bad{border-color:#ff5d73;background:rgba(255,93,115,.12);opacity:1}.gopt.bad .gl{background:#ff5d73;color:#1a0005;border-color:#ff5d73}
+.gopt:disabled{cursor:default}
+.gfb{display:none;align-items:center;gap:1.2rem;padding:.8rem 1.1rem;border-radius:.7rem;border:1px solid}
+.gfb.ok,.gfb.bad{display:flex}
+.gfb.ok{border-color:rgba(47,229,154,.5);background:rgba(47,229,154,.07)}.gfb.bad{border-color:rgba(255,93,115,.45);background:rgba(255,93,115,.06)}
+.gfb-t{flex:none;display:flex;flex-direction:column;font-family:var(--font-head);letter-spacing:.06em}
+.gfb-t b{font-size:1.7rem;text-transform:uppercase}.gfb.ok .gfb-t b{color:var(--green)}.gfb.bad .gfb-t b{color:#ff7a8a}
+.gfb-t span{font-size:1.15rem;color:var(--dim);font-weight:600}
+.gfb-e{flex:1;font-size:1.35rem;line-height:1.4;color:#dbe7f8}
+.gfb .btn{flex:none}
+.gflash{position:absolute;left:50%;top:1rem;transform:translateX(-50%);padding:.5rem 1.2rem;border-radius:.5rem;background:var(--tc);color:#03101f;
+  font-family:var(--font-head);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:1.2rem;animation:gflash 1.8s ease forwards;z-index:3}
+@keyframes gflash{0%{opacity:0;transform:translate(-50%,-.5rem)}12%,75%{opacity:1;transform:translate(-50%,0)}100%{opacity:0}}
+.gspark{position:absolute;width:.55rem;height:.55rem;border-radius:50%;pointer-events:none;z-index:5;animation:gspark .9s cubic-bezier(.15,.7,.3,1) forwards}
+@keyframes gspark{0%{transform:translate(0,0) scale(1);opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
+
+.gend{position:relative;margin:auto;display:flex;flex-direction:column;align-items:center;gap:1.1rem;width:100%;max-width:76rem}
+.gwin{font-family:var(--font-head);font-weight:700;font-size:4.4rem;text-transform:uppercase;line-height:1}
+.gres{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;width:100%}
+.gresc{display:flex;align-items:center;gap:1.3rem;padding:1.1rem 1.4rem;opacity:.8}
+.gresc.win{opacity:1;border-color:var(--tc);box-shadow:0 0 1.8rem color-mix(in srgb,var(--tc) 30%,transparent)}
+.gbadge{width:7rem;height:7rem;flex:none}
+.gresc>div{display:flex;flex-direction:column;gap:.15rem}
+.gres-n{font-family:var(--font-head);font-weight:700;font-size:1.6rem;text-transform:uppercase;letter-spacing:.06em;color:var(--tc)}
+.gres-p{font-family:var(--font-head);font-weight:700;font-size:3rem;line-height:1}
+.gres-r{font-family:var(--font-head);font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--orange);font-size:1.05rem}
+.gres-s{color:var(--dim);font-size:1rem}
+.gmiss{width:100%;padding:1rem 1.3rem;max-height:30vh;overflow:auto}
+.gmi{display:flex;justify-content:space-between;gap:1.5rem;padding:.45rem 0;border-top:1px solid rgba(110,170,255,.12);font-size:1.05rem}
+.gmi:first-of-type{border-top:0}
+.gmi b{font-weight:500;color:#dbe7f8}.gmi span{color:var(--green);font-weight:600;text-align:right;flex:none;max-width:45%}
+.gendb{display:flex;gap:.8rem}
+html.phone #game .gwrap{padding:.6rem .8rem .8rem}
+html.phone #game .gsetup{gap:.6rem}
+html.phone #game .gtitle{padding:.6rem 1.2rem}
+html.phone #game .gtitle h2{font-size:3rem}
+html.phone #game .glead{font-size:1.15rem;line-height:1.35}
+html.phone #game .gteam{padding:.4rem 1.2rem}
+html.phone #game .gteam b{font-size:1.6rem}
+html.phone #game .glenb{padding:.5rem 1.4rem}
+html.phone #game .glenb b{font-size:2.4rem}
+html.phone #game .grules{font-size:1.05rem}
+html.phone #game .gtop{gap:.5rem}
+html.phone #game .gsc{padding:.4rem .6rem;column-gap:.5rem}
+html.phone #game .gsc-h b{font-size:1.4rem}
+html.phone #game .gsc-pts{font-size:2.6rem}
+html.phone #game .gtacs{flex-direction:row}
+html.phone #game .gtac{height:3.4rem;padding:0 .5rem}
+html.phone #game .gtac span{display:none}
+html.phone #game .gtac svg{width:1.5rem;height:1.5rem}
+html.phone #game .gmid{min-width:7rem}
+html.phone #game .gnum{font-size:1.5rem}
+html.phone #game .gq{margin-top:.5rem;padding:.6rem .8rem;gap:.5rem}
+html.phone #game .gtimer{width:3.6rem;height:3.6rem}
+html.phone #game .gq-text{font-size:1.6rem}
+html.phone #game .gopts{gap:.45rem}
+html.phone #game .gopt{min-height:3.8rem;font-size:1.25rem;padding:.4rem .7rem}
+html.phone #game .gq-text{margin-top:0}
+html.phone #game .gq::after{display:none}
+html.phone #game .gopt .gl{width:2.2rem;height:2.2rem}
+html.phone #game .gfb{gap:.6rem;padding:.4rem .7rem}
+html.phone #game .gfb-t b{font-size:1.3rem}
+html.phone #game .gfb-e{font-size:1.1rem;line-height:1.3}
+html.phone #game .gwin{font-size:3rem}
+html.phone #game .gbadge{width:5rem;height:5rem}
+html.phone #game .gres-p{font-size:2.2rem}
+html.phone #game .gmiss{max-height:none}
+
+/* egyéni (telefonos) záró küldetés */
+html.phone #game .gtop.solo{grid-template-columns:1fr auto}
+html.phone #game .gres.solo{grid-template-columns:1fr}
+html.phone #game .gmi span{max-width:55%}
+
+html.phone #game{padding-top:4.4rem}
+/* Kezdőlapi kapu */
+.gquest{display:flex;align-items:center;gap:1.1rem;width:100%;margin-top:1.2rem;padding:1rem 4.6rem 1rem 1.4rem;text-align:left;border-radius:var(--radius);border:1px solid rgba(47,229,154,.45);background:var(--panel);backdrop-filter:blur(10px);position:relative;overflow:hidden;transition:transform .25s ease,border-color .25s}
+.gquest::before{content:"";position:absolute;inset:0;background:radial-gradient(90% 140% at 100% 0%,rgba(47,229,154,.22),transparent 60%)}
+.gquest>*{position:relative}
+.gquest:hover,.gquest:active{transform:translateY(-3px);border-color:var(--green)}
+.gquest .gicon{width:3rem;height:3rem;flex:none;margin:0;color:var(--green)}
+.gquest h3{font-family:var(--font-head);font-weight:700;font-size:1.9rem;letter-spacing:.06em;text-transform:uppercase;line-height:1}
+.gquest p{color:var(--muted);font-size:1.05rem;margin-top:.25rem}
+.gquest .go{position:absolute;right:1.2rem;top:50%;margin-top:-1.3rem;width:2.6rem;height:2.6rem;border-radius:50%;display:grid;place-items:center;background:var(--green);color:#03101f}
+.gquest .go svg{width:1.3rem;height:1.3rem}
+.phone .gquest{margin-top:.7rem;padding:.6rem 3.8rem .6rem 1rem}
+.phone .gquest .gicon{width:2.3rem;height:2.3rem}
+.phone .gquest h3{font-size:1.5rem}
+.phone .gquest p{font-size:.95rem}
+.phone .gquest .go{width:2.2rem;height:2.2rem;margin-top:-1.1rem;right:.9rem}
+/* a kérdés és a válaszok a panel közepén (a .hud::after abszolút, ezért nem tölti ki az alsó helyet) */
+#game .gopts{margin-bottom:auto}
+html.phone #game .gopts{margin-bottom:0}
+
 
 </style>
 <!-- kis-jel:start --><link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNiAxNiI+CiAgPGNpcmNsZSBjeD0iOCIgY3k9IjgiIHI9IjgiIGZpbGw9IiMwNjE2MzQiLz4KICA8Y2lyY2xlIGN4PSI4IiBjeT0iOCIgcj0iNi41IiBmaWxsPSIjMWMzMDUxIi8+CiAgPGNpcmNsZSBjeD0iNy41IiBjeT0iNy4xIiByPSIzLjciIGZpbGw9IiMyZTdmZTYiLz4KICA8cGF0aCBkPSJNNS4zIDUuMmMuOS0uOSAyLjItLjggMi42LS4xczEuNi40IDIgMS4zLS42IDEuMi0xLjMgMS42LS4yIDEuNy0uOSAyLjMtMS40LS40LTEuNC0xLjMtMS42LS44LTEuNi0xLjcuMS0xLjYuNi0yLjF6IiBmaWxsPSIjMmZlNTlhIi8+CiAgPHBhdGggZD0iTTguOSAzLjFhNC40IDQuNCAwIDAgMSAwIDguNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZiMzQ3IiBzdHJva2Utd2lkdGg9IjEuMSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPHBhdGggZD0iTTguMiAxMS40di45TTYuMyAxMi41aDMuNiIgc3Ryb2tlPSIjZmZiMzQ3IiBzdHJva2Utd2lkdGg9IjEuMSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPGNpcmNsZSBjeD0iOCIgY3k9IjgiIHI9IjYuOSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmY4YTFlIiBzdHJva2Utd2lkdGg9IjEuMjUiLz4KPC9zdmc+Cg=="><link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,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"><link rel="apple-touch-icon" href="/szemleltetok/ikonok/foldrajz-180.png"><meta name="theme-color" content="#071328"><!-- kis-jel:end --></head>
@@ -330,6 +533,7 @@ input[type=range]::-moz-range-thumb{width:2rem;height:2rem;border-radius:50%;bac
 <!-- SVG készlet -->
 <svg width="0" height="0" style="position:absolute">
   <defs>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z" fill="currentColor"/></symbol>
     <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></symbol>
     <symbol id="i-pause" viewBox="0 0 24 24"><rect x="5.5" y="4.5" width="4.5" height="15" rx="1" fill="currentColor"/><rect x="14" y="4.5" width="4.5" height="15" rx="1" fill="currentColor"/></symbol>
     <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
@@ -400,6 +604,11 @@ input[type=range]::-moz-range-thumb{width:2rem;height:2rem;border-radius:50%;bac
         <span class="go"><svg><use href="#i-arrow"/></svg></span>
       </button>
     </div>
+    <button class="gquest" data-go="game">
+      <svg class="gicon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="19"/><path d="M24 11.5l3.6 7.4 8.1 1.2-5.9 5.7 1.4 8.1L24 30.1l-7.2 3.8 1.4-8.1-5.9-5.7 8.1-1.2z" fill="currentColor" fill-opacity=".18"/></svg>
+      <div><h3>Záró küldetés</h3><p data-qcount>Ismétlő kérdések a forgásról és a keringésről</p></div>
+      <span class="go"><svg><use href="#i-arrow"/></svg></span>
+    </button>
   </div>
 </section>
 
@@ -707,6 +916,9 @@ input[type=range]::-moz-range-thumb{width:2rem;height:2rem;border-radius:50%;bac
   <div class="panel rbox hit" id="k6quiz"><h3 style="color:var(--orange)">Tévhitvadász</h3></div>
 </section>
 
+<!-- ============ ZÁRÓ KÜLDETÉS: ISMÉTLŐ KÉRDÉSEK ============ -->
+<section class="screen" id="game"></section>
+
 <div id="toast"></div>
 <div id="nogl" class="panel">Ez a böngésző nem támogatja a 3D-s megjelenítést (WebGL). Nyisd meg a fájlt Chrome böngészőben!</div>
 
@@ -1007,6 +1219,7 @@ const SC={};
 SC.home={layout:(W,H)=>narrowL(W,H)?{cx:W*.5,cy:H*.78,R:Math.min(W*.42,H*.3)}:{cx:W*.7,cy:H*.55,R:Math.min(H*.38,W*.25)},cam:[-0.62,0.22,0],sun:[SIG_A,0],idle:70};
 SC.forgas={layout:(W,H)=>narrowL(W,H)?{cx:W*.85,cy:H*.92,R:W*.35}:{cx:W*.86,cy:H*.6,R:Math.min(H*.34,W*.2)},cam:[-0.9,0.35,0],sun:[SIG_A,0],idle:70};
 SC.keringes={...SC.forgas,cam:[-0.9,0.35,-TILT*D2R],sun:[SIG_L,TILT]};
+SC.game={layout:L_HIDE,cam:[-0.62,0.22,0],sun:[SIG_A,0],idle:70};
 
 /* ---- F1: Nappal és éjszaka ---- */
 SC.f1={layout:L_CENTER,cam:[0.1,0.22,0],sun:[SIG_A,0],play:true,
@@ -1561,15 +1774,386 @@ $$("[data-think]").forEach(el=>{const q=THINK[el.dataset.think]||[];
 $$(".q").forEach(q=>q.onclick=()=>q.classList.toggle("open"));
 $$("[data-think-pop]").forEach(b=>b.onclick=()=>{const p=$(`[data-think="${b.dataset.thinkPop}"]`);p.style.display=p.style.display==="none"?"block":"none"});
 
+// ===== Záró küldetés – ismétlő kérdésbank (A Föld mozgásai, 5. osztály) =====
+// Megállapodás: az o[] tömbben a 0. elem MINDIG a helyes válasz (a játék keveri).
+// s: 0 = könnyű (1 pont), 1 = közepes (2 pont), 2 = nehéz (3 pont)
+// Tipográfiai idézőjel a JS-szövegekben ne határoljon.
+const QB = [
+  // ---------- KÖNNYŰ ----------
+  { s: 0, q: 'Milyen két mozgást végez a Föld?', o: ['Forog a tengelye körül, és kering a Nap körül', 'Csak forog a tengelye körül, egy helyben', 'Csak kering a Nap körül, közben nem forog', 'Kering a Hold körül, és közben a tengelye körül forog'], e: 'A Föld egyszerre két mozgást végez: forog a saját tengelye körül, és közben kering a Nap körül.' },
+  { s: 0, q: 'Milyen irányban forog a Föld a tengelye körül?', o: ['Nyugatról keletre', 'Keletről nyugatra', 'Északról délre', 'Délről északra'], e: 'A Föld nyugatról keletre forog, ezért látjuk keleten felkelni a Napot.' },
+  { s: 0, q: 'Mennyi idő alatt fordul meg egyszer a Föld a tengelye körül?', o: ['Kb. 1 nap alatt', 'Kb. 1 hét alatt', 'Kb. 1 hónap alatt', 'Kb. 1 év alatt'], e: 'Egy teljes fordulat 23 óra 56 perc 4 másodperc, vagyis körülbelül egy nap.' },
+  { s: 0, q: 'Mennyi idő alatt kerüli meg a Föld a Napot?', o: ['Kb. 1 év alatt', 'Kb. 1 nap alatt', 'Kb. 1 hónap alatt', 'Kb. 10 év alatt'], e: 'Egy keringés 365 nap és körülbelül 6 óra, vagyis egy év.' },
+  { s: 0, q: 'Melyik mozgás okozza a nappalok és az éjszakák váltakozását?', o: ['A Föld forgása', 'A Föld keringése', 'A Hold keringése', 'A Nap forgása'], e: 'A forgás miatt a Földnek mindig más része fordul a Nap felé.' },
+  { s: 0, q: 'Melyik égtájon kel fel a Nap?', o: ['Keleten', 'Nyugaton', 'Északon', 'Délen'], e: 'Mivel a Föld nyugatról keletre forog, a Nap keleten kel fel, és nyugaton nyugszik le.' },
+  { s: 0, q: 'Hány időzónára osztották a Földet?', o: ['24', '12', '36', '360'], e: 'Ahány óra van egy napban, annyi időzóna van: 24.' },
+  { s: 0, q: 'Milyen alakú a Föld pályája a Nap körül?', o: ['Kissé elnyúlt kör (ellipszis)', 'Tökéletesen szabályos kör', 'Nyolcas alakú hurok', 'Csigavonal (spirál)'], e: 'A Föld pályája ellipszis, de csak kicsit tér el a körtől.' },
+  { s: 0, q: 'Hány napos a szökőév?', o: ['366 napos', '365 napos', '364 napos', '367 napos'], e: 'Szökőévben februárban 29 nap van, így az év 366 napos.' },
+  { s: 0, q: 'Melyik hónap hosszabb egy nappal szökőévben?', o: ['A február', 'A január', 'A március', 'A december'], e: 'Szökőévben február 29. a szökőnap.' },
+  { s: 0, q: 'Hány fokkal ferde a Föld forgástengelye?', o: ['23,5 fokkal', '45 fokkal', '90 fokkal', '10 fokkal'], e: 'A tengely 23,5°-kal ferde. Ez a ferdeség okozza az évszakokat.' },
+  { s: 0, q: 'Csillagászati értelemben melyik évszak kezdődik az északi félgömbön június 22-én?', o: ['A nyár', 'A tél', 'A tavasz', 'Az ősz'], e: 'Június 22-én az északi félgömb fordul leginkább a Nap felé: kezdődik a nyár.' },
+  { s: 0, q: 'Ha Bögözben nyár van, milyen évszak van Ausztráliában?', o: ['Tél', 'Nyár', 'Tavasz', 'Ősz'], e: 'Ausztrália a déli félgömbön van, amely ilyenkor kevésbé fordul a Nap felé, ezért ott tél van.' },
+  { s: 0, q: 'Hány hőmérsékleti övezet van a Földön?', o: ['Öt', 'Három', 'Négy', 'Hét'], e: 'Egy forró, két mérsékelt és két hideg övezet van.' },
+  { s: 0, q: 'Melyik hőmérsékleti övezetben fekszik Bögöz?', o: ['Az északi mérsékelt övezetben', 'A forró övezetben', 'Az északi hideg övezetben', 'A déli mérsékelt övezetben'], e: 'Bögöz az északi szélesség 46. fokán, az északi mérsékelt övezetben fekszik.' },
+  { s: 0, q: 'Egy nyári napon mikor van a leghidegebb Bögözben?', o: ['Napkelte körül', 'Délután 3 óra körül', 'Pontosan délben', 'Este, napnyugtakor'], e: 'A felszín egész éjszaka hűl, ezért napkelte körül a leghidegebb.' },
+
+  // ---------- KÖZEPES ----------
+  { s: 1, q: 'Miért nem világít a Nap egyszerre az egész Földre?', o: ['Mert a Föld gömb, csak a Nap felé néző fele kap fényt', 'Mert a Hold mindig eltakarja a Föld egyik felét előle', 'Mert a felhők elnyelik a napfény nagy részét', 'Mert a Nap mindig csak 12 órán át világít'], e: 'A gömb alakú Földnek mindig csak a Nap felé forduló fele van megvilágítva, a másik felén éjszaka van.' },
+  { s: 1, q: 'Miért mondjuk, hogy a Nap égi útja látszólagos?', o: ['Mert valójában a Föld forog velünk, nem a Nap mozog', 'Mert a Nap csak nappal mozog, éjszaka megáll', 'Mert a felhők miatt sosem látjuk pontosan', 'Mert a Nap a Föld körül kering egyetlen nap alatt'], e: 'Olyan ez, mint amikor a mozgó vonatból úgy látjuk, mintha a fák szaladnának.' },
+  { s: 1, q: 'Hány fokot fordul el a Föld 1 óra alatt?', o: ['15 fokot', '24 fokot', '30 fokot', '1 fokot'], e: '360° : 24 óra = 15°. Ezért egy időzóna 15° széles.' },
+  { s: 1, q: 'Ha Bögözben 10 óra van, hány óra van Londonban?', o: ['8 óra', '12 óra', '10 óra', '9 óra'], e: 'London két időzónával nyugatabbra van, ott 2 órával kevesebbet mutat az óra.' },
+  { s: 1, q: 'Egy tőlünk messze keletre fekvő városban több vagy kevesebb óra van, mint nálunk?', o: ['Több, ott később van', 'Kevesebb, ott korábban van', 'Ugyanannyi, mint nálunk', 'Csak nyáron több, mint nálunk'], e: 'Keleten előbb kel fel a Nap, ezért keletebbre az óra többet mutat, nyugatabbra kevesebbet.' },
+  { s: 1, q: 'Merre térnek el a szelek az északi félgömbön?', o: ['Haladási irányukhoz képest jobbra', 'Haladási irányukhoz képest balra', 'Sehova, egyenesen haladnak', 'Mindig a sarkok felé fordulnak'], e: 'A forgó Föld miatt a nagy távolságra mozgó testek az északi félgömbön jobbra térnek el.' },
+  { s: 1, q: 'Merre térnek el a tengeráramlatok a déli félgömbön?', o: ['Haladási irányukhoz képest balra', 'Haladási irányukhoz képest jobbra', 'Sehova, egyenesen haladnak', 'Mindig az Egyenlítő felé fordulnak'], e: 'A déli félgömbön fordítva van: a mozgó testek balra térnek el.' },
+  { s: 1, q: 'Mit jelent az, hogy a Föld alakja geoid?', o: ['Az Egyenlítőnél kidomborodó, a sarkoknál belapult forma', 'Tökéletes gömb, amelynek sehol sincs eltérése', 'Lapos korong, amelynek a széle lekerekített és vékony', 'Tojás alakú, a sarkoknál erősen megnyúlt test'], e: 'A geoid szó jelentése: földalak. A Föld nem tökéletes gömb.' },
+  { s: 1, q: 'Miért domborodik ki kissé a Föld az Egyenlítőnél?', o: ['A forgás miatt: ott a legerősebb a kifelé ható erő', 'A sok magas hegy miatt, amely ott emelkedik', 'Mert ott a legmelegebb, és a kőzetek kitágulnak a hőtől', 'Mert a Hold vonzása ott húzza kifelé a Földet'], e: 'Az Egyenlítőn vagyunk a legmesszebb a forgástengelytől, ott a legnagyobb a forgási sebesség.' },
+  { s: 1, q: 'Mi okozza az évszakok váltakozását?', o: ['A tengely ferdesége és a keringés', 'A Föld és a Nap változó távolsága', 'A Föld forgása a tengelye körül', 'A Hold keringése a Föld körül'], e: 'A ferde tengely miatt keringés közben hol az északi, hol a déli félgömb fordul jobban a Nap felé.' },
+  { s: 1, q: 'Igaz-e, hogy nálunk azért van nyár, mert a Föld ilyenkor közelebb van a Naphoz?', o: ['Nem, júliusban éppen a legtávolabb van', 'Igen, nyáron van a legközelebb hozzá', 'Igen, de csak az északi félgömb van közelebb', 'Nem, mert a távolság egész évben ugyanannyi'], e: 'Júliusban a Föld van a legtávolabb a Naptól, kb. 152 millió km-re. Az évszakokat a tengely ferdesége okozza.' },
+  { s: 1, q: 'Merre mutat a Föld tengelye keringés közben?', o: ['Mindig ugyanabba az irányba, a Sarkcsillag felé', 'Mindig egyenesen a Nap felé', 'Félévente megfordul, és az ellenkező irányba mutat', 'Minden nap más és más irányba'], e: 'A tengely iránya keringés közben nem változik, mindig a Sarkcsillag felé mutat.' },
+  { s: 1, q: 'Mikor egyforma hosszú a nappal és az éjszaka az egész Földön?', o: ['Március 21-én és szeptember 23-án', 'Június 22-én és december 22-én', 'Január 1-jén és július 1-jén', 'Minden hónap első napján'], e: 'Ezek a napéjegyenlőségek: ilyenkor a nappal és az éjszaka mindenhol 12–12 órás.' },
+  { s: 1, q: 'Melyik napon a leghosszabb a nappal Bögözben?', o: ['Június 22-én', 'December 22-én', 'Március 21-én', 'Szeptember 23-án'], e: 'Június 22-én Bögözben kb. 15 és fél óráig van világos.' },
+  { s: 1, q: 'Hol melegíti fel a legerősebben a napfény a felszínt?', o: ['Ahol a napsugarak közel merőlegesen érkeznek', 'Ahol a napsugarak nagyon laposan érkeznek', 'A sarkokon, ahol nyáron le sem nyugszik a Nap', 'Mindenhol egyformán, hiszen ugyanaz a Nap süt'], e: 'Ahol a sugarak meredeken érkeznek, ott kis területre jut sok energia: ez a forró övezet.' },
+  { s: 1, q: 'Miért kell négyévente egy szökőnap?', o: ['Mert évente kb. 6 óra összegyűlik, ez 4 év alatt egy nap', 'Mert a Föld négyévente lassabban kering a Nap körül, és késik', 'Mert a február a többi hónapnál sokkal rövidebb', 'Mert négyévente egy nappal hosszabb a forgás'], e: '4 × 6 óra = 24 óra, vagyis egy teljes nap, ezt adjuk hozzá februárhoz.' },
+
+  // ---------- NEHÉZ ----------
+  { s: 2, q: 'Egy nyári napon Bögözben a legmagasabb hőmérséklet 28 °C, a legalacsonyabb 13 °C. Mennyi a napi hőingás?', o: ['15 °C', '41 °C', '28 °C', '20,5 °C'], e: 'A napi hőingás a legmagasabb és a legalacsonyabb hőmérséklet különbsége: 28 − 13 = 15 °C.' },
+  { s: 2, q: 'Hol köszönt be hamarabb az újév: Tokióban vagy New Yorkban?', o: ['Tokióban, mert sokkal keletebbre van', 'New Yorkban, mert nyugatabbra van', 'Egyszerre, mert mindenhol éjfélkor kezdődik', 'New Yorkban, mert ott kel fel előbb a Nap'], e: 'Tokióban 14 órával korábban üt éjfélt, mint New Yorkban.' },
+  { s: 2, q: 'Ha Bögözben éppen dél van, mi van a Föld túloldalán?', o: ['Éjszaka, körülbelül éjfél', 'Szintén dél, ugyanúgy nappal', 'Reggel, éppen napkelte', 'Este, éppen napnyugta'], e: 'A Föld túloldala ilyenkor a Naptól elfelé néz: ott éjfél körül van.' },
+  { s: 2, q: 'Miért van télen hidegebb, ha ugyanaz a Nap süt?', o: ['Laposabban érkeznek a sugarak, és rövidebb a nappal', 'Télen sokkal messzebb van a Föld a Naptól', 'Télen a Nap gyengébben világít, és kevesebb fényt ad', 'Télen a Hold eltakarja a Nap egy részét'], e: 'Télen a Nap alacsonyan jár: a sugarak nagy területen oszlanak szét, és kevesebb ideig is süt.' },
+  { s: 2, q: 'Egy város 30 fokkal keletebbre fekszik Bögöznél. Hány órával több ott a helyi idő?', o: ['2 órával', '30 órával', '1 órával', '3 órával'], e: '15° = 1 óra, ezért 30° : 15° = 2 óra. Keletebbre később van.' },
+  { s: 2, q: 'Mi a térítő?', o: ['Szélességi kör, ameddig a Nap délben merőlegesen süthet', 'Szélességi kör, ahonnan kezdve már sarki éjszaka is van', 'Hosszúsági kör, amelynél megváltozik a dátum', 'A Föld leghosszabb szélességi köre, az Egyenlítő'], e: 'A térítők a 23,5°-os szélességi körök: északon a Ráktérítő, délen a Baktérítő.' },
+  { s: 2, q: 'Mik határolják a hőmérsékleti övezeteket?', o: ['A térítők és a sarkkörök', 'Az Egyenlítő és a kezdő hosszúsági kör', 'A kontinensek tengerpartjai', 'A 0° és a 180° hosszúsági kör'], e: 'A forró övezet a két térítő között van, a mérsékelt a térítő és a sarkkör között, a hideg a sarkkörökön túl.' },
+  { s: 2, q: 'Szökőév lesz-e 2100?', o: ['Nem: a századfordulók közül csak a 400-zal oszthatók azok', 'Igen, mert 2100 osztható 4-gyel, és ez mindig elég hozzá', 'Igen, mert minden századforduló éve egyben szökőév is', 'Nem, mert 2100 nem osztható 4-gyel, ezért nem lehet az'], e: 'Egy keringés kicsit kevesebb 365 nap 6 óránál, ezért néha kimarad a szökőnap: 2000 szökőév volt, 2100 nem lesz.' },
+  { s: 2, q: 'Pontosan mennyi ideig tart egy keringés a Nap körül?', o: ['365 nap 5 óra 48 perc', '365 nap 6 óra 12 perc', 'Pontosan 366 nap', '364 nap 18 óra'], e: 'A „365 nap 6 óra” csak kerekítés. A pontos érték egy kicsit kevesebb.' },
+  { s: 2, q: 'Mi történik nyáron a sarkkörökön túl?', o: ['A Nap napokig, hetekig le sem nyugszik', 'A Nap napokig, hetekig fel sem kel', 'Ugyanolyan hosszú a nappal, mint az éjszaka', 'A Nap délben mindig merőlegesen süt'], e: 'Ez az éjféli nap (sarki nappal). Télen fordítva: a Nap hetekig fel sem kel, ez a sarki éjszaka.' },
+  { s: 2, q: 'Mi lenne, ha a Föld tengelye egyáltalán nem lenne ferde?', o: ['Nem lennének évszakok', 'Szélsőségesebbek lennének az évszakok', 'Megszűnne a nappal és az éjszaka', 'Az egész Földön örök tél lenne'], e: 'Ferdeség nélkül a nappal mindenhol egész évben kb. 12 órás lenne, és nem váltakoznának az évszakok.' },
+  { s: 2, q: 'Miért látjuk görbének a gurított golyó útját, ha a forgó korongon állunk?', o: ['Mert közben a koronggal együtt mi is elfordulunk', 'Mert a golyót valami oldalra löki gurulás közben', 'Mert a golyó lassul, és ezért elkanyarodik', 'Mert a korong lejt, és a golyó oldalra gurul'], e: 'Kívülről nézve a golyó egyenesen megy. Ugyanígy térnek el a szelek a forgó Földön.' },
+  { s: 2, q: 'Milyen lesz a fényfolt a padon, ha a zseblámpát nem függőlegesen, hanem ferdén tartjuk?', o: ['Nagyobb, de halványabb', 'Kisebb és fényesebb', 'Ugyanakkora és ugyanolyan fényes', 'Kisebb és halványabb'], e: 'Ferdén ugyanannyi fény nagyobb területen oszlik szét. Ezért melegít kevésbé a laposan érkező napfény is.' },
+  { s: 2, q: 'Március 21-én délben hol érkeznek a legmeredekebben a napsugarak?', o: ['Az Egyenlítőn', 'Bögözben', 'A Ráktérítőn', 'Az Északi-sarkon'], e: 'Tavaszi napéjegyenlőségkor a Nap az Egyenlítő fölött delel, ott süt merőlegesen.' },
+  { s: 2, q: 'A forgás miatt kb. milyen sebességgel halad Bögöz kelet felé?', o: ['Kb. 1150 km/h', 'Kb. 115 km/h', 'Kb. 11 500 km/h', 'Kb. 11 km/h'], e: 'Gyorsabban, mint egy utasszállító repülő! Ezt mégsem érezzük, mert minden velünk együtt mozog.' },
+  { s: 2, q: 'Mennyivel hosszabb az egyenlítői sugár a sarki sugárnál?', o: ['Kb. 21 km-rel', 'Kb. 210 km-rel', 'Kb. 2100 km-rel', 'Kb. 2 km-rel'], e: '6378 km − 6357 km = 21 km. Ez olyan kicsi, hogy szemmel nem látható.' },
+];
+
+// ===== Záró küldetés: ismétlő kérdések =====
+// A műhely bevált játékmotorja (Előkárpátok/Genetikai anyag p_game.js + solo_patch.py), a Föld mozgásaihoz igazítva.
+// Okostáblán csapatverseny (Forgás – Keringés), telefonon egyéni próba.
+const C = { blue:'#2e9bff', cyan:'#3fd3ff', green:'#2fe59a', orange:'#ff8a1e', text:'#eef5ff', dim:'#9db3d6', faint:'#5f7aa3', red:'#ff5d73', yellow:'#ffd23f' };
+const BC = { A:'#ffd23f', T:'#3fd3ff', G:'#2fe59a', C:'#ffb15c' };
+const rgba = (hex, a) => { const n = parseInt(hex.slice(1), 16); return `rgba(${n >> 16},${n >> 8 & 255},${n & 255},${a})`; };
+const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
+const I = {
+  next: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>',
+  reset: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>',
+};
+const LVN = ['Könnyű', 'Közepes', 'Nehéz'], LVC = [C.green, C.cyan, C.orange];
+
+// ===== Záró küldetés – csapatverseny (JÁTÉKMESTER-szabályok) =====
+const GAME = (() => {
+  const SOLO = PHONE;                                   // telefonon egyéni játék
+  const TIME = PHONE ? 30 : 25, TEAMS = [{ n: 'Forgás', c: C.cyan }, { n: 'Keringés', c: C.orange }];
+  const MIX = { 8: [2, 4, 2], 12: [4, 4, 4], 16: [6, 6, 4] };       // nehézségi szintenként, csapatonként páros
+  const RANKS = ['Űrkadét', 'Megfigyelő', 'Navigátor', 'Csillagász', 'Küldetésvezető'];
+  const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const KEY = 'foldmozg5_kerdeszsak_v1';
+  const ids = lv => QB.map((q, i) => q.s === lv ? i : -1).filter(i => i >= 0);
+
+  // --- húzós zsák: a még nem látott kérdések jönnek először, játékok között is ---
+  let bag = null;
+  function loadBag() {
+    if (bag) return bag;
+    try { const b = JSON.parse(localStorage.getItem(KEY) || 'null'); if (b && b.length === 3) bag = b.map((l, lv) => l.filter(i => QB[i] && QB[i].s === lv)); } catch (e) { }
+    if (!bag) bag = [[], [], []];
+    return bag;
+  }
+  function saveBag() { try { localStorage.setItem(KEY, JSON.stringify(bag)); } catch (e) { } }
+  function draw(lv, n, avoid) {
+    loadBag(); const out = [];
+    while (out.length < n) {
+      if (!bag[lv].length) bag[lv] = shuffle(ids(lv).filter(i => !avoid.has(i) && !out.includes(i)));
+      if (!bag[lv].length) bag[lv] = shuffle(ids(lv).filter(i => !out.includes(i)));
+      out.push(bag[lv].shift());
+    }
+    saveBag(); return out;
+  }
+  const unseen = () => { loadBag(); return bag.reduce((a, l) => a + l.length, 0); };
+
+  // --- állapot ---
+  let st = null, root = null, tmr = null;
+  const $g = s => root.querySelector(s);
+
+  function build() {
+    root = $('#game');
+    root.innerHTML = `<div class="gwrap" id="gw"></div>`;
+  }
+
+  // ---------- kezdőkép ----------
+  function setup() {
+    clearTimer(); st = null;
+    const left = unseen(), fresh = left === 0 ? QB.length : left;
+    $g('#gw').innerHTML = `
+      <div class="gsetup">
+        <div class="titlebox gtitle"><i></i><i></i><i></i><i></i>
+          <div class="kicker">A Föld mozgásai · Záró küldetés</div>
+          <h2>Ismétlő <em>${SOLO ? 'próba' : 'csapatverseny'}</em></h2>
+        </div>
+        <p class="glead">${SOLO ? `Egyedül játszol. Minden kérdésre <b>${TIME} másodperc</b> jut. A nehezebb kérdés többet ér, a helyes sorozatért kombóbónusz jár, és egyszer bevethető a <b>Felező</b> és a <b>Duplázás</b>. A végén megkapod a rangodat és a hibáid magyarázatát.` : `Két csapat felváltva felel. Minden kérdésre <b>${TIME} másodperc</b> jut. A nehezebb kérdés többet ér, a helyes sorozatért kombóbónusz jár, és csapatonként egyszer bevethető a <b>Felező</b>, a <b>Duplázás</b> és a <b>Pontlopás</b>.`}</p>
+        <div class="gteams"${SOLO ? ' style="display:none"' : ''}>${TEAMS.map((t, i) => `<div class="gteam panel" style="--tc:${t.c}"><span>${i ? 'B' : 'A'} csapat</span><b>${t.n}</b></div>`).join('<div class="gvs">VS</div>')}</div>
+        <div class="dtitle" style="justify-content:center">Hány kérdés legyen?</div>
+        <div class="glen">${[8, 12, 16].map(n => `<button class="glenb panel hud" data-n="${n}"><b>${n}</b><span>kérdés · kb. ${Math.round(n * (SOLO ? 0.5 : 0.7))} perc</span></button>`).join('')}</div>
+        <div class="grules">
+          <div><b style="color:${LVC[0]}">Könnyű</b> 1 pont · <b style="color:${LVC[1]}">Közepes</b> 2 pont · <b style="color:${LVC[2]}">Nehéz</b> 3 pont</div>
+          <div>Kombó: 3 helyes egymás után +1 · 5 helyes +2 · 7-től minden páratlannál +1</div>
+          <div>Kérdésbank: ${QB.length} kérdés (1. változat, lektorált) · még nem látott ebben a körben: <b>${fresh}</b> <button class="glink" id="gReset">Bank újrakeverése</button></div>
+        </div>
+      </div>`;
+    root.querySelectorAll('.glenb').forEach(b => b.onclick = () => start(+b.dataset.n));
+    $g('#gReset').onclick = () => { bag = [[], [], []]; saveBag(); setup(); };
+  }
+
+  // ---------- játék ----------
+  function start(n) {
+    const mix = MIX[n], used = new Set(), qs = [];
+    mix.forEach((k, lv) => { const d = draw(lv, k, used); d.forEach(i => used.add(i)); qs.push(...d); });
+    st = { n, qs, k: 0, turn: 0, score: [0, 0], combo: [0, 0], base: [0, 0], maxBase: [0, 0], right: [0, 0],
+      tac: [{ f: 1, d: 1, p: 1 }, { f: 1, d: 1, p: 1 }], miss: [], phase: 'q' };
+    qs.forEach((qi, k) => st.maxBase[SOLO ? 0 : k % 2] += QB[qi].s + 1);
+    render(); ask();
+  }
+  function render() {
+    $g('#gw').innerHTML = `
+      <div class="gtop${SOLO ? ' solo' : ''}">
+        ${(SOLO ? [0] : [0, 1]).map(t => `<div class="gsc panel" id="gsc${t}" style="--tc:${TEAMS[t].c}">
+          <div class="gsc-h"><span>${SOLO ? 'Egyéni játék' : (t ? 'B' : 'A') + ' csapat'}</span><b>${SOLO ? 'Te' : TEAMS[t].n}</b></div>
+          <div class="gsc-pts" id="gpts${t}">0</div>
+          <div class="gsc-combo" id="gcmb${t}"></div>
+          <div class="gtacs">
+            <button class="gtac" data-t="${t}" data-k="f" title="Két rossz válasz eltűnik">${TI.f}<span>Felező</span></button>
+            <button class="gtac" data-t="${t}" data-k="d" title="Helyes: dupla pont · rossz: −1">${TI.d}<span>Duplázás</span></button>
+            ${SOLO ? '' : `<button class="gtac" data-t="${t}" data-k="p" title="Helyes: az ellenfél −1 · rossz: saját −1">${TI.p}<span>Pontlopás</span></button>`}
+          </div>
+        </div>`).join(`<div class="gmid"><div class="gprog" id="gprog"></div><div class="gnum" id="gnum"></div></div>`)}${SOLO ? `<div class="gmid"><div class="gprog" id="gprog"></div><div class="gnum" id="gnum"></div></div>` : ''}
+      </div>
+      <div class="gq panel hud" id="gq">
+        <div class="gq-head"><span class="glv" id="glv"></span><span class="gturn" id="gturn"></span><div class="gtimer" id="gtimer"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="19" class="tr-bg"/><circle cx="22" cy="22" r="19" class="tr" id="gtr"/></svg><b id="gtn">${TIME}</b></div></div>
+        <div class="gq-text" id="gqt"></div>
+        <div class="gopts" id="gopts"></div>
+        <div class="gfb" id="gfb"></div>
+      </div>`;
+    root.querySelectorAll('.gtac').forEach(b => b.onclick = () => tactic(+b.dataset.t, b.dataset.k));
+    updScore();
+  }
+  function ask() {
+    const qi = st.qs[st.k], Q = QB[qi];
+    st.order = shuffle([0, 1, 2, 3]);                  // véletlenszerű opció-sorrend minden kérdésnél
+    st.ans = st.order.indexOf(0);                       // a helyes (eredeti 0.) új helye
+    st.hidden = new Set(); st.used = null; st.phase = 'q'; st.left = TIME; st.paused = false;
+    const t = st.turn;
+    $g('#gq').style.setProperty('--kc', TEAMS[t].c);
+    $g('#glv').innerHTML = `<i style="background:${LVC[Q.s]}"></i>${LVN[Q.s]} · ${Q.s + 1} pont`;
+    $g('#gturn').innerHTML = SOLO ? `Pontjaid: <b style="color:${TEAMS[0].c}">${st.score[0]}</b>` : `Felel: <b style="color:${TEAMS[t].c}">${TEAMS[t].n}</b>`;
+    $g('#gqt').textContent = Q.q;
+    $g('#gopts').innerHTML = st.order.map((oi, j) => `<button class="gopt" data-j="${j}"><span class="gl">${'ABCD'[j]}</span><span class="gtx">${Q.o[oi]}</span></button>`).join('');
+    root.querySelectorAll('.gopt').forEach(b => b.onclick = () => answer(+b.dataset.j));
+    $g('#gfb').innerHTML = ''; $g('#gfb').className = 'gfb';
+    $g('#gnum').textContent = `${st.k + 1} / ${st.n}`;
+    const pc = k => TEAMS[SOLO ? 0 : k % 2].c;
+    $g('#gprog').innerHTML = st.qs.map((q, k) => `<i style="${k < st.k ? `background:${rgba(pc(k), .55)}` : k === st.k ? `background:${pc(k)};box-shadow:0 0 .5rem ${pc(k)}` : ''}"></i>`).join('');
+    [0, 1].forEach(x => { const s = $g('#gsc' + x); if (s) s.classList.toggle('act', x === t); });
+    updTac(); startTimer();
+  }
+  function updTac() {
+    root.querySelectorAll('.gtac').forEach(b => {
+      const t = +b.dataset.t, k = b.dataset.k, avail = st.tac[t][k];
+      b.classList.toggle('used', !avail);
+      b.classList.toggle('on', st.used === k && t === st.turn);
+      b.disabled = !avail || t !== st.turn || st.phase !== 'q' || !!st.used;
+    });
+  }
+  function tactic(t, k) {
+    if (!st || st.phase !== 'q' || t !== st.turn || st.used || !st.tac[t][k]) return;
+    st.tac[t][k] = 0; st.used = k;
+    st.combo = [0, 0]; st.noCombo = true;              // kombótörés: mindkét csapatnál
+    if (k === 'f') {                                    // Felező: két rossz válasz eltűnik, a helyes soha
+      const wrong = shuffle([0, 1, 2, 3].filter(j => j !== st.ans)).slice(0, 2);
+      wrong.forEach(j => { st.hidden.add(j); const b = $g(`.gopt[data-j="${j}"]`); b.classList.add('gone'); b.disabled = true; });
+    }
+    flash(t, { f: 'Felező bevetve', d: 'Duplázás: dupla pont vagy −1', p: 'Pontlopás: az ellenfél −1 vagy saját −1' }[k]);
+    updTac(); updScore();
+  }
+  function answer(j) {
+    if (!st || st.phase !== 'q' || st.hidden.has(j)) return;
+    finish(j);
+  }
+  function finish(j) {                                  // j = -1: lejárt az idő
+    st.phase = 'fb'; clearTimer();
+    const t = st.turn, o = 1 - t, Q = QB[st.qs[st.k]], ok = j === st.ans, base = Q.s + 1;
+    let gain = 0, oppLoss = 0, bonus = 0;
+    if (ok) {
+      st.right[t]++; st.base[t] += base;
+      gain = st.used === 'd' ? base * 2 : base;
+      if (st.used === 'p') oppLoss = 1;
+      if (!st.noCombo) { st.combo[t]++; bonus = comboBonus(st.combo[t]); }
+      gain += bonus;
+    } else {
+      if (st.used === 'd' || st.used === 'p') gain = -1;
+      st.combo[t] = 0;                                  // időtúllépés/hiba: csak a saját kombó nullázódik
+      st.miss.push(st.qs[st.k]);
+    }
+    st.noCombo = false;
+    st.score[t] = Math.max(0, st.score[t] + gain);
+    st.score[o] = Math.max(0, st.score[o] - oppLoss);
+    root.querySelectorAll('.gopt').forEach(b => { const x = +b.dataset.j; b.disabled = true; if (x === st.ans) b.classList.add('ok'); else if (x === j) b.classList.add('bad'); });
+    const msg = j < 0 ? 'Lejárt az idő!' : ok ? 'Helyes válasz!' : 'Nem ez a helyes válasz.';
+    const pts = [gain > 0 ? `+${gain} pont` : gain < 0 ? `${gain} pont` : '', bonus ? `(ebből kombó +${bonus})` : '', oppLoss ? `· ${TEAMS[o].n} −1` : ''].filter(Boolean).join(' ');
+    const last = st.k === st.n - 1;
+    $g('#gfb').className = 'gfb ' + (ok ? 'ok' : 'bad');
+    $g('#gfb').innerHTML = `<div class="gfb-t"><b>${msg}</b> <span>${pts}</span></div><div class="gfb-e">${Q.e}</div><button class="btn o" id="gnext">${last ? 'Eredmény' : 'Következő kérdés'}${I.next}</button>`;
+    $g('#gnext').onclick = next;
+    if (ok) burst(t);
+    pop(t, gain); if (oppLoss) pop(o, -oppLoss);
+    updScore(); updTac();
+  }
+  function comboBonus(c) { return c === 3 ? 1 : c === 5 ? 2 : (c >= 7 && c % 2 === 1) ? 1 : 0; }
+  function next() {
+    if (!st || st.phase !== 'fb') return;
+    if (st.k >= st.n - 1) return result();
+    st.k++; if (!SOLO) st.turn = 1 - st.turn; ask();
+  }
+  function updScore() {
+    if (SOLO && $g('#gturn')) $g('#gturn').innerHTML = `Pontjaid: <b style="color:${TEAMS[0].c}">${st.score[0]}</b>`;
+    (SOLO ? [0] : [0, 1]).forEach(t => {
+      $g('#gpts' + t).textContent = st.score[t];
+      const c = Math.min(st.combo[t], 7);
+      $g('#gcmb' + t).innerHTML = `<span>Kombó</span>${[...Array(7)].map((_, i) => `<i class="${i < c ? 'on' : ''}"></i>`).join('')}`;
+    });
+  }
+  function pop(t, v) {
+    if (!v) return; const e = el('div', 'gpop ' + (v > 0 ? 'p' : 'm'), (v > 0 ? '+' : '') + v);
+    $g('#gsc' + t).appendChild(e); setTimeout(() => e.remove(), 1400);
+  }
+  function flash(t, txt) {
+    const e = el('div', 'gflash', txt); e.style.setProperty('--tc', TEAMS[t].c);
+    $g('#gq').appendChild(e); setTimeout(() => e.remove(), 1800);
+  }
+  function burst(t) {
+    const host = $g('#gq'), r = host.getBoundingClientRect();
+    for (let i = 0; i < 18; i++) {
+      const p = el('i', 'gspark'), a = Math.random() * TAU, d = 60 + Math.random() * 140;
+      p.style.background = [TEAMS[t].c, BC.A, BC.T, BC.G, BC.C][i % 5];
+      p.style.left = r.width / 2 + 'px'; p.style.top = r.height * .45 + 'px';
+      p.style.setProperty('--dx', Math.cos(a) * d + 'px'); p.style.setProperty('--dy', Math.sin(a) * d + 'px');
+      host.appendChild(p); setTimeout(() => p.remove(), 900);
+    }
+  }
+
+  // ---------- időzítő ----------
+  function startTimer() {
+    clearTimer(); drawTimer();
+    let lastT = performance.now();
+    tmr = setInterval(() => {
+      const now = performance.now(), dt = (now - lastT) / 1000; lastT = now;
+      if (!st || st.phase !== 'q' || st.paused || S.screen !== 'game') return;
+      st.left = Math.max(0, st.left - dt); drawTimer();
+      if (st.left <= 0) finish(-1);
+    }, 100);
+  }
+  function clearTimer() { if (tmr) { clearInterval(tmr); tmr = null; } }
+  function drawTimer() {
+    const tr = $g('#gtr'), tn = $g('#gtn'), box = $g('#gtimer'); if (!tr || !tn || !box) return;   // null-ellenőrzés
+    const f = st.left / TIME, L = 2 * Math.PI * 19;
+    tr.style.strokeDasharray = L; tr.style.strokeDashoffset = L * (1 - f);
+    tn.textContent = Math.ceil(st.left);
+    box.classList.toggle('warn', st.left <= 10 && st.left > 5);
+    box.classList.toggle('crit', st.left <= 5);
+    box.classList.toggle('pause', !!st.paused);
+  }
+
+  // ---------- eredmény ----------
+  function stars(t) { const p = st.maxBase[t] ? st.base[t] / st.maxBase[t] : 0; return p >= .9 ? 5 : p >= .75 ? 4 : p >= .55 ? 3 : p >= .35 ? 2 : 1; }
+  function badge(n, col) {
+    const s = [...Array(5)].map((_, i) => { const a = -Math.PI / 2 + (i - 2) * .42, x = 50 + Math.cos(a) * 33, y = 54 + Math.sin(a) * 33; return `<path transform="translate(${x.toFixed(1)},${y.toFixed(1)}) scale(.55)" d="M0,-10 L2.9,-3.1 10,-3.1 4.3,1.2 6.5,8.1 0,4 -6.5,8.1 -4.3,1.2 -10,-3.1 -2.9,-3.1Z" fill="${i < n ? C.orange : 'rgba(157,179,214,.25)'}"/>`; }).join('');
+    return `<svg viewBox="0 0 100 100" class="gbadge"><circle cx="50" cy="50" r="46" fill="#061634" stroke="${C.orange}" stroke-width="3"/><circle cx="50" cy="50" r="40" fill="none" stroke="${col}" stroke-width="1.2" opacity=".7"/>${s}<text x="50" y="66" text-anchor="middle" font-family="Barlow Condensed" font-weight="700" font-size="26" fill="${col}">${n}</text></svg>`;
+  }
+  function result() {
+    clearTimer(); st.phase = 'end';
+    const [a, b] = st.score, win = SOLO ? 0 : a === b ? -1 : a > b ? 0 : 1;
+    const miss = st.miss.map(i => QB[i]);
+    if (SOLO) return soloResult(miss);
+    $g('#gw').innerHTML = `
+      <div class="gend">
+        <div class="kicker" style="text-align:center">Záró küldetés · eredmény</div>
+        <h2 class="gwin">${win < 0 ? 'Döntetlen!' : `<span style="color:${TEAMS[win].c}">${TEAMS[win].n}</span> nyert!`}</h2>
+        <div class="gres">${[0, 1].map(t => { const n = stars(t); return `<div class="gresc panel hud${t === win ? ' win' : ''}" style="--tc:${TEAMS[t].c};--kc:${TEAMS[t].c}">
+          ${badge(n, TEAMS[t].c)}<div><span class="gres-n">${TEAMS[t].n}</span><b class="gres-p">${st.score[t]} pont</b>
+          <span class="gres-r">${RANKS[n - 1]}</span><span class="gres-s">${st.right[t]} / ${st.n / 2} helyes válasz</span></div></div>`; }).join('')}</div>
+        <div class="gmiss panel">
+          <div class="dtitle">${miss.length ? `Ezeket érdemes átnézni (${miss.length})` : 'Hibátlan kör – nincs átnéznivaló!'}</div>
+          ${miss.map(Q => `<div class="gmi"><b>${Q.q}</b><span>${Q.o[0]}</span></div>`).join('')}
+        </div>
+        <div class="gendb"><button class="btn o" id="gagain">${I.reset}Új játék – új kérdésekkel</button><button class="btn" id="ghome">Kezdőlap</button></div>
+      </div>`;
+    $g('#gagain').onclick = setup; $g('#ghome').onclick = () => go('home');
+    if (win >= 0) for (let i = 0; i < 3; i++) setTimeout(() => burstEnd(win), i * 350);
+  }
+  function soloResult(miss) {
+    const n = stars(0), pct = Math.round(st.right[0] / st.n * 100);
+    $g('#gw').innerHTML = `
+      <div class="gend">
+        <div class="kicker" style="text-align:center">Egyéni próba · eredmény</div>
+        <h2 class="gwin"><span style="color:${C.orange}">${RANKS[n - 1]}</span></h2>
+        <div class="gres solo"><div class="gresc panel hud win" style="--tc:${TEAMS[0].c};--kc:${TEAMS[0].c}">
+          ${badge(n, TEAMS[0].c)}<div><span class="gres-n">Eredményed</span><b class="gres-p">${st.score[0]} pont</b>
+          <span class="gres-r">${RANKS[n - 1]}</span><span class="gres-s">${st.right[0]} / ${st.n} helyes válasz (${pct}%)</span></div></div></div>
+        <div class="gmiss panel">
+          <div class="dtitle">${miss.length ? `Ezeket érdemes átnézni (${miss.length})` : 'Hibátlan kör – nincs átnéznivaló!'}</div>
+          ${miss.map(Q => `<div class="gmi"><b>${Q.q}</b><span>${Q.o[0]}<br><small style="color:var(--dim);font-weight:400">${Q.e}</small></span></div>`).join('')}
+        </div>
+        <div class="gendb"><button class="btn o" id="gagain">${I.reset}Új próba – új kérdésekkel</button><button class="btn" id="ghome">Kezdőlap</button></div>
+      </div>`;
+    $g('#gagain').onclick = setup; $g('#ghome').onclick = () => go('home');
+    if (n >= 3) for (let i = 0; i < 3; i++) setTimeout(() => burstEnd(0), i * 350);
+  }
+  function burstEnd(t) {
+    const host = $g('.gend'); if (!host) return; const r = host.getBoundingClientRect();
+    for (let i = 0; i < 26; i++) {
+      const p = el('i', 'gspark'), a = Math.random() * TAU, d = 80 + Math.random() * 260;
+      p.style.background = [TEAMS[t].c, BC.A, BC.T, BC.G, BC.C, C.orange][i % 6];
+      p.style.left = r.width * (.3 + .4 * Math.random()) + 'px'; p.style.top = r.height * .25 + 'px';
+      p.style.setProperty('--dx', Math.cos(a) * d + 'px'); p.style.setProperty('--dy', Math.sin(a) * d + 'px');
+      host.appendChild(p); setTimeout(() => p.remove(), 900);
+    }
+  }
+
+  // ---------- billentyűk ----------
+  function key(e) {
+    if (!st) return false;
+    const k = e.key.toLowerCase();
+    if (st.phase === 'q') {
+      const m = { a: 0, b: 1, c: 2, d: 3, 1: 0, 2: 1, 3: 2, 4: 3 }[k];
+      if (m != null) { answer(m); return true; }
+      if (e.key === ' ') { st.paused = !st.paused; drawTimer(); return true; }   // szóköz: időzítő megállítása
+    } else if (st.phase === 'fb' && (e.key === ' ' || e.key === 'Enter' || e.key === 'ArrowRight')) { next(); return true; }
+    return false;
+  }
+  const TI = {
+    f: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v18"/></svg>',
+    d: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 7h6M8 4v6M13 14h6M16 11v6"/></svg>',
+    p: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h14M13 7l5 5-5 5"/><path d="M4 5v14"/></svg>',
+  };
+  return { build, setup, key, stop: clearTimer, get st() { return st; }, comboBonus, _draw: draw, _bag: () => bag, _finish: j => finish(j), _answerCorrect: () => answer(st.ans) };
+})();
+
+GAME.build();$$("[data-qcount]").forEach(e=>e.textContent=(PHONE?"Egyéni próba ":"Csapatverseny ")+QB.length+" ismétlő kérdésből, minden játékban új kérdésekkel");
 /* ================= Navigáció ================= */
 const NAMES={home:"Kezdőlap",forgas:"Forgás",keringes:"Keringés",
   f1:"Nappal és éjszaka",f2:"Napi hőingás",f3:"A Nap útja",f4:"Időzónák",f5:"Eltérülés",f6:"Geoid alak",
-  k1:"Évszakok",k2:"Nappalok hossza",k3:"Felmelegedés",k4:"Övezetek",k5:"Szökőév",k6:"Mi lenne, ha…?"};
-const PARENT={forgas:"home",keringes:"home"};
+  k1:"Évszakok",k2:"Nappalok hossza",k3:"Felmelegedés",k4:"Övezetek",k5:"Szökőév",k6:"Mi lenne, ha…?",game:"Záró küldetés"};
+const PARENT={forgas:"home",keringes:"home",game:"home"};
 for(let i=1;i<=6;i++){PARENT["f"+i]="forgas";PARENT["k"+i]="keringes"}
 let cur=SC.home;
 function go(id){
   if(cur&&cur.leave)cur.leave();
+  if(id==="game")GAME.setup();else GAME.stop();
   S.screen=id;cur=SC[id];
   $$(".screen").forEach(s=>s.classList.toggle("on",s.id===id));
   const path=[];let c=id;while(c){path.unshift(c);c=PARENT[c]}
@@ -1648,6 +2232,7 @@ const endDrag=()=>{drag=null;S.dragging=false};
 ov.addEventListener("pointerup",endDrag);ov.addEventListener("pointercancel",endDrag);
 
 addEventListener("keydown",e=>{
+  if(S.screen==="game"&&GAME.key(e)){e.preventDefault();return}
   if(e.key===" "){e.preventDefault();if($(`#${S.screen} .play`)){S.playing=!S.playing;setPlay()}}
   else if(e.key==="f"||e.key==="F")toggleFull();
   else if(e.key==="Escape"&&PARENT[S.screen])go(PARENT[S.screen]);
