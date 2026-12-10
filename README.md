@@ -45,6 +45,7 @@ Kezdőlap: https://szaszfzsolt.github.io/szemleltetok/
 | Biológia | 5. | Mi eszik mit? | `biologia/5-osztaly/mi-eszik-mit.html` |
 | Biológia | 7. | Növénymozgás-kaland | `biologia/7-osztaly/novenymozgas-kaland/` |
 | Biológia | 7. | Az idegrendszer – szintlépcső (telefon, egyéni gyakorló) | `biologia/7-osztaly/idegrendszer-szintlepcso.html` |
+| Biológia | 7. | A szem és a látás – szintlépcső (telefon, egyéni gyakorló) | `biologia/7-osztaly/szem-szintlepcso.html` |
 | Biológia | 8. | A genetikai anyag (okostábla, záró csapatversennyel) | `biologia/8-osztaly/genetikai-anyag.html` |
 | Biológia | 8. | A genetikai anyag (telefon, egyéni próbával) | `biologia/8-osztaly/genetikai-anyag-telefon.html` |
 | Biológia | 8. | A genetikai anyag átörökítése (okostábla, záró csapatversennyel) | `biologia/8-osztaly/genetikai-anyag-atorokitese.html` |
