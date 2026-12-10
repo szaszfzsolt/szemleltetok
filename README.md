@@ -52,6 +52,8 @@ Kezdőlap: https://szaszfzsolt.github.io/szemleltetok/
 | Biológia | 8. | A genetikai anyag átörökítése (telefon, egyéni próbával) | `biologia/8-osztaly/genetikai-anyag-atorokitese-telefon.html` |
 | Biológia | 6. | Növényi és állati szövetek (okostábla, táblavázlatokkal, záró csapatversennyel) | `biologia/6-osztaly/szovetek.html` |
 | Biológia | 6. | Növényi és állati szövetek (telefon, egyéni próbával) | `biologia/6-osztaly/szovetek-telefon.html` |
+| Biológia | 6. | Sejt és szövetek – Jeopardy (okostábla, csapatjáték, 72 kérdés) | `biologia/6-osztaly/sejt-szovetek-jeopardy.html` |
+| Biológia | 6. | Sejt és szövetek – Jeopardy (telefon, egyéni vagy kettes) | `biologia/6-osztaly/sejt-szovetek-jeopardy-telefon.html` |
 | Biológia | 6. | Mikroszkópos megfigyelések | `biologia/6-osztaly/mikroszkopos-megfigyelesek/` |
 | Biológia | 6. | A növényi és az állati sejt (négy kapu: növényi sejt, állati sejt, összehasonlítás, Sejt-Jeopardy) | `biologia/6-osztaly/sejtek.html` |
 | Biológia | 6. + érettségi | A növényi sejt felépítése (két szinten) | `biologia/6-osztaly/novenyi-sejt.html` |
