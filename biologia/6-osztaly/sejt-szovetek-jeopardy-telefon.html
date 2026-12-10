@@ -345,7 +345,7 @@ html,body{font-size:16px;overscroll-behavior:none}
 </div>
 <canvas id="spark"></canvas>
 <div id="cfm" class="hidden"><div class="panel"><div id="cfmText"></div><div class="sbtns"><button class="btn main" id="cfmYes">Igen</button><button class="btn" id="cfmNo">Mégse</button></div></div></div>
-<div id="ver">v1.1 · 2026.12.10 · lektorált</div>
+<div id="ver">v1.2 · 2026.12.10 · lektorált</div>
 
 <script>
 const TOPICS = ["Mikroszkóp és kísérletek", "A növényi sejt", "Osztódó, bőr- és alapszövetek", "Szállító-, támasztó- és kiválasztó szövet", "Hám- és kötőszövetek", "Izom- és idegszövet"];
@@ -364,8 +364,11 @@ function loadBag(){let b=store.get(BAG_KEY);if(!b||typeof b!=='object')b={};
   for(let t=0;t<TOPICS.length;t++)for(let s=0;s<3;s++){const k=t+'-'+s,pool=cellPool(t,s);
     if(!Array.isArray(b[k]))b[k]=shuffle(pool);else b[k]=b[k].filter(i=>pool.includes(i))}
   return b}
-function draw(bag,t,s,taken){const k=t+'-'+s;if(!bag[k].length)bag[k]=shuffle(cellPool(t,s).filter(i=>!taken.has(i)));
-  const i=bag[k].shift();taken.add(i);return i}
+const LAST_KEY=BAG_KEY+'_utolso';
+function draw(bag,t,s,taken,last){const k=t+'-'+s;
+  if(!bag[k].length){const prev=last[k];const fresh=shuffle(cellPool(t,s).filter(i=>!taken.has(i)&&i!==prev));
+    if(prev!==undefined&&!taken.has(prev)&&cellPool(t,s).includes(prev))fresh.push(prev);bag[k]=fresh}
+  const i=bag[k].shift();taken.add(i);last[k]=i;return i}
 function unseen(){const b=loadBag();return Object.values(b).reduce((a,x)=>a+x.length,0)}
 
 /* ---------- kezdőlap ---------- */
@@ -387,9 +390,9 @@ $('reshuffle').onclick=()=>confirmBox('Újrakeverjem a kérdésbankot? Ezután a
 /* ---------- állapot ---------- */
 let S=null, phase='idle', cur=null;
 function newGame(){
-  const bag=loadBag(),taken=new Set(),cells={};
-  selTopics.forEach(t=>{for(let s=0;s<3;s++)cells[t+'-'+s]={qi:draw(bag,t,s,taken),res:null,by:null}});
-  store.set(BAG_KEY,bag);
+  const bag=loadBag(),taken=new Set(),cells={},last=store.get(LAST_KEY)||{};
+  selTopics.forEach(t=>{for(let s=0;s<3;s++)cells[t+'-'+s]={qi:draw(bag,t,s,taken,last),res:null,by:null}});
+  store.set(BAG_KEY,bag);store.set(LAST_KEY,last);
   const djc=shuffle(Object.keys(cells).filter(k=>k.endsWith('-1')||k.endsWith('-2'))).slice(0,2);
   djc.forEach(k=>cells[k].dj=true);
   S={players:selPlayers,names:[$('n0').value.trim()||(selPlayers===1?'Játékos':'1. játékos'),$('n1').value.trim()||'2. játékos'],score:[0,0],combo:[0,0],felezo:[true,true],
