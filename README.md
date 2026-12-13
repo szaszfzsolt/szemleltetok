@@ -42,6 +42,8 @@ Kezdőlap: https://szaszfzsolt.github.io/szemleltetok/
 | Földrajz | 8. | Romániai földrengések (okostábla, csapatversennyel) | `foldrajz/8-osztaly/romaniai-foldrengesek.html` |
 | Biológia | 5. | Kertek, gyümölcsösök, gazdaságok (szemléltető) | `biologia/5-osztaly/kertek-gyumolcsosok-gazdasagok.html` |
 | Biológia | 5. | Kertek, gyümölcsösök, gazdaságok (telefonos változat) | `biologia/5-osztaly/kertek-gyumolcsosok-gazdasagok-telefon.html` |
+| Biológia | 5. | Parkok, rétek, erdők (szemléltető) | `biologia/5-osztaly/parkok-retek-erdok.html` |
+| Biológia | 5. | Parkok, rétek, erdők (telefonos változat) | `biologia/5-osztaly/parkok-retek-erdok-telefon.html` |
 | Biológia | 5. | Mi eszik mit? | `biologia/5-osztaly/mi-eszik-mit.html` |
 | Biológia | 7. | Növénymozgás-kaland | `biologia/7-osztaly/novenymozgas-kaland/` |
 | Biológia | 7. | Az idegrendszer – szintlépcső (telefon, egyéni gyakorló) | `biologia/7-osztaly/idegrendszer-szintlepcso.html` |
@@ -72,6 +74,7 @@ A `_keszlet/` mappában vannak a szemléltetők forrásai, amelyekből a kész o
 - A Biogeográfiai ellentétek szemléltető 31 fényképe a Wikimedia Commonsról származik (CC0, CC BY és CC BY-SA licenccel); a szerző és a licenc minden képnél fel van tüntetve. A szibériai tigris és az óriáspanda fotója állatkertben készült, ezt a képaláírás jelzi. A térkép a Natural Earth közkincs partvonalaiból készült, az övhatárok vázlatosak. A kérdések a két 7. osztályos tankönyv alapján, NotebookLM segítségével készültek, lektorálva.
 - Az emberi sokszínűség szemléltető 13 fényképe a Wikimedia Commonsról származik (CC0, CC BY és CC BY-SA licenccel); a szerző és a licenc minden képnél fel van tüntetve. Az országhatárok a Natural Earth közkincs adataiból készültek (world-atlas npm-csomag); a nyelvcsaládok és vallások színezése az országok többségét mutatja, vázlatos. A nyelvi adatok forrása az Ethnologue (2025). Az írásjátszótér betűi Noto Sans (SIL OFL).
 - A fokhálózat játék földgömbje és térképe a NASA Blue Marble közkincs nappali textúrájából készült; ezt a kezdőlap is jelzi.
+- A Parkok, rétek, erdők szemléltető 14 fényképe a Wikimedia Commonsról származik (CC BY és CC BY-SA licenccel); a szerző és a licenc minden képnél fel van tüntetve. A magassági övek térképe a Copernicus DEM domborzati modelljéből és OpenStreetMap-adatokból készült. A kérdések a Litera V. osztályos tankönyv alapján, NotebookLM segítségével ellenőrizve, lektorálva.
 - Az Űrszótár fényképei a NASA, az ESA és a JPL szabadon felhasználható felvételei; a forrás minden képnél fel van tüntetve.
 - A növényi sejt ábrája Mariana Ruiz Villarreal (LadyofHats) közkincs rajza a Wikimedia Commonsról, Németh László magyar fordításával.
 - A „Növényi és az állati sejt” szemléltető állatisejt-ábrája szintén Mariana Ruiz Villarreal (LadyofHats) közkincs rajza (Animal cell structure en.svg, Wikimedia Commons), magyar feliratokkal; a Sejt-Jeopardy kérdései a két 6. osztályos tankönyv alapján, NotebookLM segítségével készültek, lektorálva.
