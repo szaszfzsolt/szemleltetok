@@ -37,6 +37,8 @@ Kezdőlap: https://szaszfzsolt.github.io/szemleltetok/
 | Földrajz | 8. | A Román-alföld (telefon, egyéni próbával) | `foldrajz/8-osztaly/roman-alfold-telefon.html` |
 | Földrajz | 8. | A Nyugati-alföld (okostábla, táblavázlattal, záró csapatversennyel) | `foldrajz/8-osztaly/nyugati-alfold.html` |
 | Földrajz | 8. | A Nyugati-alföld (telefon, egyéni próbával) | `foldrajz/8-osztaly/nyugati-alfold-telefon.html` |
+| Földrajz | 8. | A Géta-hátság és a Mehádiai-fennsík (okostábla, táblavázlattal, záró csapatversennyel) | `foldrajz/8-osztaly/geta-mehadia.html` |
+| Földrajz | 8. | A Géta-hátság és a Mehádiai-fennsík (telefon, egyéni próbával) | `foldrajz/8-osztaly/geta-mehadia-telefon.html` |
 | Földrajz | 8. | A Duna-delta (okostábla, táblavázlattal, záró csapatversennyel) | `foldrajz/8-osztaly/duna-delta.html` |
 | Földrajz | 8. | A Duna-delta (telefon, egyéni próbával) | `foldrajz/8-osztaly/duna-delta-telefon.html` |
 | Földrajz | 8. | Földrengés-küldetés (telefon, otthoni önálló munkára, próbával és oklevéllel) | `foldrajz/8-osztaly/romaniai-foldrengesek-kuldetes-telefon.html` |
@@ -80,6 +82,7 @@ A `_keszlet/` mappában vannak a szemléltetők forrásai, amelyekből a kész o
 - Az Űrszótár fényképei a NASA, az ESA és a JPL szabadon felhasználható felvételei; a forrás minden képnél fel van tüntetve.
 - A növényi sejt ábrája Mariana Ruiz Villarreal (LadyofHats) közkincs rajza a Wikimedia Commonsról, Németh László magyar fordításával.
 - A „Növényi és az állati sejt” szemléltető állatisejt-ábrája szintén Mariana Ruiz Villarreal (LadyofHats) közkincs rajza (Animal cell structure en.svg, Wikimedia Commons), magyar feliratokkal; a Sejt-Jeopardy kérdései a két 6. osztályos tankönyv alapján, NotebookLM segítségével készültek, lektorálva.
+- A Géta-hátság és a Mehádiai-fennsík szemléltető 3 fényképe a Wikimedia Commonsról származik: karrmező és Isten hídja (Nicu Farcaș, CC BY-SA 4.0), Zătonul-tó (Adriancazacu, közkincs); a szerző és a licenc minden képnél fel van tüntetve. A domborzati térkép a Copernicus DEM (ESA) és az OpenStreetMap adataiból készült, a tájhatárok Posea–Badea szerint. A kérdések a tankönyvek alapján, NotebookLM segítségével készültek, lektorálva.
 - A glaciális és a karszt lap fotói többnyire a Wikimedia Commonsról származnak; a szerzők és a licencek a lapok alján vannak felsorolva.
 - A Románia domborzatának kialakulása térképe nyílt adatokból készült: a tájhatárok B. Candrea, P. Candrea és M. D. Niță adatkészletéből (geo-spatial.org, 2008; Posea–Badea 1984 nyomán; CC BY-SA 3.0), az országhatár és a települések az ANCPI-től (nyílt kormányzati licenc). A forrás a lapon is fel van tüntetve. Ugyanezekből az adatokból készült a glaciális lap kis térképe és a Románia nagytájai térképjáték is (13 nagytájjá összevonva).
 - Az Erdélyi-medence szemléltető fotói a Wikimedia Commonsról (CC BY-SA 3.0/4.0, CC0) és a NASA MODIS közkincs műholdképéből származnak; a szerző és a licenc minden képnél fel van tüntetve. A térképek a Copernicus DEM (ESA, GLO-90) domborzatmodelljéből, az OpenStreetMap-közreműködők folyó-, tó- és helynévadataiból (ODbL), a geo-spatial.org tájhatáraiból (CC BY-SA 3.0) és az ANCPI nyílt adataiból készültek; a forrás a térképeken is fel van tüntetve. Az Európa-térkép (nyitó ráközelítés) a Natural Earth közkincs országhatáraiból (world-atlas) készült.
