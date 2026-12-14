@@ -787,7 +787,7 @@ const GATES = [
     chips: [['kb. 600 km', 'hosszúság'], ['50–100 m', 'átlagos magasság'], ['20 km', 'a legkeskenyebb, nyugaton'], ['40 m', 'a lösz vastagsága a Bărăganban']] },
   { t: 'Tájegységek és felszínformák', c: C.orange, d: 'Három rész nyugatról keletre, magassíkok, táblaszerű és süllyedő síkságok, löszdolinák, homokdűnék.',
     lead: 'Nyugatról keletre három rész követi egymást: az Olténiai-, a Nyugat-Munténiai- és a Kelet-Munténiai-síkság. Felszínük alapján háromféle síkságot különítünk el: magassíkokat, táblaszerű síkságokat és süllyedő síkságokat.',
-    chips: [['321 m', 'Pitești-magassík, a legmagasabb'], ['6 m', 'Alsó-Szeret-síkság, a legalacsonyabb'], ['3', 'síkságtípus'], ['Bărăgan', 'táblaszerű, löszdolinákkal']] },
+    chips: [['~300 m', 'Pitești-magassík, a legmagasabb'], ['6 m', 'Alsó-Szeret-síkság, a legalacsonyabb'], ['3', 'síkságtípus'], ['Bărăgan', 'táblaszerű, löszdolinákkal']] },
   { t: 'Ember és táj', c: C.green, d: 'Az ország magtára: gabona, napraforgó, aszály és öntözés; Bukarest és a Duna menti városok.',
     lead: 'A sík felszín, a termékeny talaj és a meleg nyár miatt a Román-alföld az ország legfontosabb mezőgazdasági vidéke. A nyári aszályok ellen öntözőcsatornákat építettek. Itt fekszik a főváros, Bukarest is.',
     chips: [['magtár', 'búza, kukorica, napraforgó'], ['10 nap', 'eső nélkül nyáron: aszály'], ['Bukarest', 'a Vlăsia-síkságon'], ['Duna', 'kikötővárosok sora']] },
@@ -933,7 +933,7 @@ const EBOX = [boxLL(-11, 42, 35, 62), boxLL(17, 33, 42, 50), BOX_ALF, BOX_ALF, b
 const ARC = [[16.98, 48.17], [17.4, 48.55], [17.9, 48.95], [18.5, 49.2], [19.3, 49.45], [20.1, 49.2], [20.9, 49.35], [21.9, 49.3], [22.7, 49.05], [23.5, 48.65], [24.4, 48.15],
   [24.9, 47.6], [25.4, 47.3], [25.75, 46.9], [25.95, 46.4], [26.2, 45.95], [26.35, 45.6], [25.9, 45.45], [25.45, 45.4], [24.7, 45.6], [23.7, 45.4], [22.9, 45.35], [22.5, 45.0], [22.35, 44.7]];
 const NEIGH = [
-  { k: 'geta', lab: [24.0, 44.8], d: 'Északon, nyugaton: a Géta-hátság. Itt, ahol az Argeș kilép a hátság alól, a legmagasabb az alföld (Pitești-magassík, 321 m).' },
+  { k: 'geta', lab: [24.0, 44.8], d: 'Északon, nyugaton: a Géta-hátság. Itt, ahol az Argeș kilép a hátság alól, a legmagasabb az alföld (Pitești-magassík, kb. 300 m).' },
   { k: 'elokarp', lab: [26.2, 45.25], d: 'Északon, középen: a Kárpátkanyari-Előkárpátok. A róla lefutó folyók (Prahova, Bodza) hordalékkúpjaiból lettek a magassíkok.' },
   { k: 'moldva', lab: [27.75, 46.05], d: 'Északkeleten: a Moldvai-hátság (Barládi-dombvidék). Lábánál, a Szeret mentén fekszik az Alsó-Szeret-síkság.' },
   { k: 'dobrudzsa', lab: [28.1, 44.45], d: 'Keleten, a Duna túlsó partján: a Dobrudzsai-fennsík. A kettő között húzódik a Duna széles ártere.' },
@@ -1276,7 +1276,7 @@ const PARTS = {
   w: { hat: 'a Dunától az Oltig', al: 'Băilești-síkság, Romanați-síkság', riv: 'Zsil, Olt', dir: 'észak → dél', lab: [23.55, 44.12],
     d: 'A legkeskenyebb rész, a Géta-hátság lábánál. Déli részén, Calafat és Dăbuleni között homokdűnék vannak.', a948: 'Olténiai-síkság' },
   m: { hat: 'az Olt és az Argeș között', al: 'Pitești-magassík, Găvanu-Burdea-, Boian-, Burnaz-síkság', riv: 'Vedea, Teleorman, Argeș', dir: 'északnyugat → délkelet', lab: [25.25, 44.2],
-    d: 'Északi szélén, Pitești mellett van a Román-alföld legmagasabb része (321 m), ahol az Argeș kilép a Géta-hátság alól.', a948: 'Olt–Argeș-síkság' },
+    d: 'Északi szélén, Pitești mellett van a Román-alföld legmagasabb része (kb. 300 m, a Sigma szerint 321 m), ahol az Argeș kilép a Géta-hátság alól.', a948: 'Olt–Argeș-síkság' },
   e: { hat: 'az Argeștől keletre, a Szeretig és a Dunáig', al: 'Ploiești-magassík, Vlăsia-, Bărăgan-, Brăilai-, Bodza-, Râmnic-, Alsó-Szeret-síkság', riv: 'Dâmbovița, Ialomița, Prahova, Bodza, Szeret', dir: 'nyugat → kelet', lab: [26.95, 44.85],
     d: 'A legnagyobb rész. Itt van a Bărăgan vastag lösszel és löszdolinákkal, és itt a legalacsonyabb az alföld (Alsó-Szeret-síkság, 6 m).', a948: 'Kelet-havasalföldi-síkság' },
 };
@@ -1336,7 +1336,7 @@ SC.push({
 // 05 – Síkságtípusok: magassík, táblaszerű síkság, süllyedő síkság
 // =====================================================================
 const TYP = {
-  mag: { n: 'Magassík (hordalékkúp)', c: '#ff8a1e', sym: 'tri', h: '200–300 m (Pitești: 321 m)',
+  mag: { n: 'Magassík (hordalékkúp)', c: '#ff8a1e', sym: 'tri', h: '200–300 m (Pitești: kb. 300 m)',
     d: 'A hátságokról és dombokról kilépő folyók hordalékkúpjain alakult ki. A legmagasabb részek.', l: [['pitesti', 'Pitești-magassík'], ['tirgoviste', 'Târgoviște-síkság'], ['ploiesti', 'Ploiești-magassík'], ['rimnic', 'Râmnic-síkság']] },
   tab: { n: 'Táblaszerű síkság', c: '#ffd23f', sym: 'sq', h: '50–90 m',
     d: 'Lapos, vízszintes, többnyire lösszel fedett síkság. A lösz felszínét löszdolinák tagolják.', l: [['bailesti', 'Băilești-síkság'], ['romanati', 'Romanați-síkság'], ['boian', 'Boian-síkság'], ['burnaz', 'Burnaz-síkság'], ['vlasia', 'Vlăsia-síkság'], ['baragan', 'Bărăgan'], ['braila', 'Brăilai-síkság']] },
@@ -1357,7 +1357,7 @@ function tSym(ctx, x, y, K, tt, sc = 1) {
   if (K.sym === 'o2') { const yy = dropPin(ctx, x, y, K.c, tt, 6 * sc); if (tt > .45) { ctx.save(); ctx.fillStyle = '#04101f'; ctx.beginPath(); ctx.arc(x, yy == null ? y : yy, 2.4 * sc, 0, TAU); ctx.fill(); ctx.restore(); } return; }
   return dropPin(ctx, x, y, K.c, tt, (K.sym === 'sq' ? 6.5 : K.sym === 'o' ? 6.5 : 8) * sc, K.sym === 'o' ? null : K.sym);
 }
-const XTR = [['321 m', 'a legmagasabb pont: Pitești-magassík', 24.9, 44.93, C.orange], ['6 m', 'a legalacsonyabb pont: Alsó-Szeret-síkság', 27.97, 45.42, C.cyan]];
+const XTR = [['~300 m', 'a legmagasabb pont: Pitești-magassík', 24.9, 44.93, C.orange], ['6 m', 'a legalacsonyabb pont: Alsó-Szeret-síkság', 27.97, 45.42, C.cyan]];
 SC.push({
   g: 1, title: 'Síkságtípusok', short: 'Magassíkok, táblaszerű és süllyedő síkságok; homokdűnék, löszdolinák, limánok.',
   txt: 'A Román-alföld nem egyformán sík. A <span class="k">magassíkok</span> (200–300 m) a folyók hordalékkúpjain alakultak ki, a <span class="k">táblaszerű síkságok</span> (50–90 m) lapos, lösszel fedett felszínek, a <span class="k">süllyedő síkságok</span> felszíne ma is lassan süllyed. Koppints a jelmagyarázatra vagy egy jelre!',
@@ -1422,7 +1422,7 @@ SC.push({
     if (h) { const K = D[h.k]; return `<div class="dtitle" style="color:${K.c}">${K.n}</div><div class="dbig">${h.n}</div>${K.h ? drow('Magasság', K.h) : ''}<div class="dsub">${K.d}</div>`; }
     if (this.filt) { const K = D[this.filt]; return `<div class="dtitle" style="color:${K.c}">${K.n}</div>${K.h ? drow('Magasság', K.h, K.c) : ''}${K.l.map(p => drow(p[1].length > 2 && typeof p[1] === 'string' ? p[1] : p[0], '')).join('')}<div class="dsub">${K.d}</div>`; }
     if (this.mode) return `<div class="dtitle">Homok, lösz, tavak</div>${Object.values(FORM).map(K => drow(K.n, K.l.length + ' hely', K.c)).join('')}<div class="dsub">A homokot és a löszt is a szél rakta le. Koppints egy jelre!</div>`;
-    return `<div class="dtitle">Síkságtípusok</div>${Object.values(TYP).map(K => drow(K.n, K.h, K.c)).join('')}${drow('Legmagasabb', '321 m · Pitești', C.orange)}${drow('Legalacsonyabb', '6 m · Alsó-Szeret', C.cyan)}<div class="dsub">Koppints a jelmagyarázatban egy típusra!</div>`;
+    return `<div class="dtitle">Síkságtípusok</div>${Object.values(TYP).map(K => drow(K.n, K.h, K.c)).join('')}${drow('Legmagasabb', 'kb. 300 m · Pitești', C.orange)}${drow('Legalacsonyabb', '6 m · Alsó-Szeret', C.cyan)}<div class="dsub">Koppints a jelmagyarázatban egy típusra!</div>`;
   },
 });
 
@@ -1698,7 +1698,7 @@ SC.push({
   think: [
     ['Mondj két indokot, ami bizonyítja, hogy ez az ország legfontosabb mezőgazdasági vidéke!', 'Itt van a legtöbb szántóföld, és itt terem a legtöbb gabona (búza, kukorica) és ipari növény (napraforgó, cukorrépa). Ezt a sík felszín, a löszön kialakult termékeny talaj és a meleg nyár teszi lehetővé.'],
     ['Mi következik abból, hogy az alföld alacsonyan fekszik?', 'Nyáron nagyon meleg és száraz (gyakori az aszály), kevés a csapadék. A folyók lassan folynak, árvíz idején kiöntenek, ezért gátakat kellett építeni.'],
-    ['Miért éppen a Bărăganban a legnagyobb az aszály?', 'Ez az ország legszárazabb vidéke: keleten, a hegyektől távol hull a legkevesebb csapadék, a nyár forró, és gyakran fúj a szárító szél.'],
+    ['Miért éppen a Bărăganban a legnagyobb az aszály?', 'Ez a Román-alföld legszárazabb vidéke: keleten, a hegyektől távol hull a legkevesebb csapadék, a nyár forró, és gyakran fúj a szárító szél.'],
   ],
   tip: ['cy', 'Szántóföld', 'A <span class="w">szántóföld</span> olyan felszántott földterület, amelyet gabonafélék és ipari növények termesztésére használnak. Az aszály ellen öntözőcsatornákat és víztározókat építettek.'],
   init(st, ct) {
@@ -1869,7 +1869,7 @@ const TV = [
     'Az alföldek az ország legalacsonyabb és legfiatalabb felszínformái.'],
   ['Magassága', C.cyan, [
     '<b>Átlagosan</b> 50–100 m',
-    '<b>Legmagasabb:</b> Pitești-magassík, 321 m (ahol az Argeș kilép a Géta-hátság alól)',
+    '<b>Legmagasabb:</b> Pitești-magassík, kb. 300 m (a Sigma szerint 321 m; ahol az Argeș kilép a Géta-hátság alól)',
     '<b>Legalacsonyabb:</b> Alsó-Szeret-síkság, 6 m',
     '<b>Lejtése:</b> északról dél felé és nyugatról kelet felé']],
   ['Részei', C.orange, [
@@ -1901,7 +1901,7 @@ SC.push({
   txt: 'Az óra végén foglaljuk össze, amit megtudtunk! Érintsd meg a pontokat sorban: előbb próbáljátok <b>fejből</b> megmondani, mi tartozik oda, aztán nézzétek meg. A <b>Teljes vázlat</b> gombbal mind a nyolc pont egyszerre látszik, a <b>Kivetítés</b> gombbal (vagy K betű, dupla koppintás) pedig teljes képernyőn, nagy betűkkel.',
   think: [
     ['Melyik pontot tudnád egyetlen szóval összefoglalni?', 'Például: kialakulása → feltöltődés; magassága → alacsony; ember és táj → magtár.'],
-    ['Hasonlítsd össze a Román-alföld két szélsőséges részét!', 'A Pitești-magassík (321 m) hordalékkúpon fekvő, magas, kavicsos síkság; az Alsó-Szeret-síkság (6 m) süllyedő, árvizes, mélyen fekvő síkság.'],
+    ['Hasonlítsd össze a Román-alföld két szélsőséges részét!', 'A Pitești-magassík (kb. 300 m) hordalékkúpon fekvő, magas, kavicsos síkság; az Alsó-Szeret-síkság (6 m) süllyedő, árvizes, mélyen fekvő síkság.'],
     ['Miért itt van az ország magtára?', 'Sík a felszín, termékeny a löszön kialakult talaj, meleg a nyár; a víz hiányát öntözéssel pótolják.'],
   ],
   tip: ['or', 'Füzetbe', 'Elég a vastagon szedett kulcsszavakat lemásolni. A három részt és a három síkságtípust táblázatba is lehet rendezni.'],

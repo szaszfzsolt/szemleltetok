@@ -1306,19 +1306,19 @@ SC.push({
 });
 
 // =====================================================================
-// 03 – Só és gáz a mélyben: a csúszó takaró (Krézsek & Bally 2006; Pawlewicz 2005)
+// 03 – Só és gáz a mélyben: diapír redők a peremen, dómok középen (A948, A951, Sigma)
 // =====================================================================
 const SST = [
   [0, 'Kiinduló helyzet', 'A kősóréteg fölött vízszintes rétegek. A fehér cövekek egyenlő közönként állnak.'],
-  [.38, 'A takaró megindul', 'Keleten kiemelkedés: a só fölötti takaró nyugat felé csúszik. Nyugaton nekifeszül a peremnek.'],
-  [.65, 'Ráncok és gázdómok', 'Középen a takaró összenyomódik és ráncokba gyűrődik. A dómok tetején földgáz gyűlik össze.'],
-  [1, 'Sófalak a peremen', 'A só a két peremen a felszín közelébe nyomul: Torda, Marosújvár; Parajd, Szováta.'],
+  [.38, 'Oldalnyomás', 'A Kárpátok kiemelkedése oldalról nyomja a só fölötti rétegeket. A képlékeny só enged a nyomásnak.'],
+  [.65, 'Redők és gázdómok', 'Középen a rétegek enyhe redőkbe rendeződnek: ezek a dómok. A tetejükön földgáz gyűlik össze.'],
+  [1, 'Diapír redők a peremen', 'A peremeken a rétegek gyűrtek: a só a diapír redőkben a felszín közelébe nyomul (Torda, Marosújvár; Parajd, Szováta).'],
 ];
 SC.push({
-  g: 0, title: 'Só és gáz a mélyben', short: 'A csúszó takaró: sófalak a peremeken, gázdómok középen.',
-  txt: 'A kősó könnyebb és képlékenyebb a fölötte lévő rétegeknél: lassan <b>folyik</b>. A Keleti-Kárpátok kiemelkedése és a vulkánok hője megbillentette a medencét, így a só fölötti <b>takaró nyugat felé csúszott</b>, mint szőnyeg a csúszós padlón. Nyugaton a szigethegység pereme megállította: a takaró <b>összetorlódott</b>, ezért rövidült meg és gyűrődött ráncokba, keleten pedig <b>széthúzódott</b>. Keleten és nyugaton a só a felszínre nyomult: <span class="k">diapír redők</span>, sófalak. Középen a rétegek ráncokba gyűrődtek: a sómagvú <span class="k">dómokban</span> gyűlt össze a <b>földgáz</b>.',
+  g: 0, title: 'Só és gáz a mélyben', short: 'Diapír redők a peremeken, gázdómok középen.',
+  txt: 'A kősó könnyebb és képlékenyebb a fölötte lévő rétegeknél: nyomás hatására lassan <b>folyik</b>. A Kárpátok kiemelkedése <b>oldalról nyomta</b> a medence rétegeit. A medence <b>középső részén</b> a rétegek csak enyhe redőkbe rendeződtek: ezek a <span class="k">dómok</span>, bennük gyűlt össze a <b>földgáz</b>. A keleti, déli és nyugati <b>peremen</b> a rétegek erősen <b>gyűrtek</b>: itt a képlékeny kősó az oldalnyomás hatására felemelkedett, és <span class="k">diapír redőket</span>, sófalakat hozott létre.',
   think: [
-    ['Miért gyűrődtek ráncokba a rétegek a medence közepén?', 'Mert a són nyugat felé csúszó takaró nyugaton nekifeszült a szigethegység peremének. Hátulról tovább tolódott, ezért összetorlódott, megrövidült és ráncokba gyűrődött – mint a szőnyeg, ha a falhoz toljuk.'],
+    ['Mi a diapír redő?', 'Olyan redő, amelynek magjába a mélyből oldalnyomás hatására képlékeny kősó nyomult fel – mint a tészta, amely két oldalról összenyomva felfelé dagad.'],
     ['Hol bányásznak sót: a medence közepén vagy a peremén?', 'A peremeken: nyugaton Désakna, Torda, Marosújvár, Vízakna; keleten Parajd és Szováta. Ott nyomult a só a felszín közelébe.'],
     ['Hogyan keletkezett a földgáz?', 'Baktériumok bontották a rétegekben elszórt szerves anyagot. A metán (kb. 99%-os!) a dómok tetején, a homokkőben gyűlt össze, fölötte vízzáró agyag tartja – mint fejjel lefelé fordított tál alatt a levegőbuborék.'],
     ['Miért veszélyes, ha édesvíz jut a sóbányába?', 'Mert a só oldódik: üregek keletkeznek, a felszín beszakadhat. 2025 májusában a Korond-patak árvize elöntötte a parajdi sóbányát.'],
@@ -1327,7 +1327,7 @@ SC.push({
   init(st, ct) {
     this.cv = Cv(st); this.p = 0; this.target = 0; this.play = false; this.well = false;
     this.pb = playBtn(() => this.space());
-    this.sl = slider('Csúszás', 0, v => { this.target = v; this.play = false; this.pb.set(false); });
+    this.sl = slider('Oldalnyomás', 0, v => { this.target = v; this.play = false; this.pb.set(false); });
     this.tw = el('button', 'toggle', '<i></i>Gázkút'); this.tw.setAttribute('aria-pressed', 'false'); this.tw.onclick = () => { this.well = !this.well; this.tw.setAttribute('aria-pressed', this.well); };
     this.mine = false; this.tm = el('button', 'toggle', '<i></i>Sóbánya'); this.tm.setAttribute('aria-pressed', 'false'); this.tm.onclick = () => { this.mine = !this.mine; this.tm.setAttribute('aria-pressed', this.mine); };
     ct.append(this.pb, navBtn(-1, () => this.step(-1)), navBtn(1, () => this.step(1)), this.sl, endBtn(() => { this.play = false; this.pb.set(false); this.p = this.target = 1; UI.data(this); }), el('div', 'sep'), this.tm, this.tw);
@@ -1386,7 +1386,7 @@ SC.push({
       const fl = 7 + Math.sin(t * 12 + xc * 9) * 2; ctx.fillStyle = '#ff8a1e'; ctx.beginPath(); ctx.ellipse(wx, top - 41, 4.5, fl, 0, 0, TAU); ctx.fill(); }
     // a csúszás nyila
     if (this.p > .02 && this.p < .98) { const off = (t * 60) % (W * .25); arrow(ctx, W * .8 - off, H * .09, W * .7 - off, H * .09, C.yellow, 3, 12); }
-    tag(ctx, 'KELETEN KIEMELKEDÉS → A TAKARÓ NYUGAT FELÉ CSÚSZIK A SÓN', W * .5, H * .045, C.yellow, fs * .85);
+    tag(ctx, 'KELETEN KIEMELKEDÉS → OLDALNYOMÁS A SÓ FÖLÖTTI RÉTEGEKEN', W * .5, H * .045, C.yellow, fs * .85);
     // zónák
     if (p > .25) { const zy = ytop - H * .035, za = Math.min(1, (p - .25) * 3); ctx.save(); ctx.globalAlpha = za;
       pill(ctx, 'nekifeszül a peremnek', W * .14, zy, '#b07cff', fs * .78);
