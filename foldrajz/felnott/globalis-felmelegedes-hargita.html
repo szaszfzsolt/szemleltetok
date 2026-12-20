@@ -799,13 +799,13 @@ const SC = [];
 const GATES = [
   { t: 'A Föld melegszik', c: C.orange, d: 'Hőmérséklet és szén-dioxid, honnan jön és hová kerül a CO₂, az El Niño, az atlanti áramlásrendszer, és mi lenne, ha leállna.',
     lead: 'A Föld átlaghőmérséklete a mérések kezdete óta soha nem volt ilyen magas. Megnézzük, mi hajtja a melegedést, miért ugrik meg egyes években, és melyik „billenőpont” aggasztja leginkább a kutatókat.',
-    chips: [['+1,47 °C', '2025, az iparosodás előttihez képest (Copernicus)'], ['427 ppm', 'CO₂ Mauna Loán, 2025'], ['2026/27', 'rekorderős El Niño']] },
+    chips: [['+1,47 °C', '2025, az iparosodás előttihez képest (Copernicus)'], ['427 ppm', 'CO₂ Mauna Loán, 2025'], ['2026/27', 'rekorderős El Niño']] },
   { t: 'Európa és Románia', c: C.cyan, d: 'A leggyorsabban melegedő kontinens, és a romániai rekordévek.',
     lead: 'Európa az 1980-as évek óta kétszer olyan gyorsan melegszik, mint a Föld átlaga. Romániában a 2012 és 2025 közötti tizennégy év mindegyike melegebb volt az átlagnál.',
-    chips: [['2×', 'a globális melegedés üteme'], ['12,99 °C', 'Románia 2024-ben, rekord'], ['14 év', 'egymás után az átlag felett']] },
+    chips: [['2×', 'a globális melegedés üteme'], ['12,99 °C', 'Románia 2024-ben, rekord'], ['14 év', 'egymás után az átlag felett']] },
   { t: 'Hargita megye: mérések', c: C.green, d: 'Saját adatainkból: hó, hőmérséklet, szélsőségek, vízmérleg, csapadék.',
     lead: 'Hat Hargita megyei meteorológiai állomás 1901-től napjainkig tartó adatsorából és műholdas hómérésekből nézzük meg, mi változott a saját udvarunkban.',
-    chips: [['4,4 → 6,3 °C', 'megyei középhőmérséklet (1961–90 → 2014–23)'], ['97 → 77', 'havas nap évente (műhold)'], ['3 → 14', 'hőségnap Csíkszeredán']] },
+    chips: [['4,4 → 6,3 °C', 'megyei középhőmérséklet (1961–90 → 2014–23)'], ['97 → 77', 'havas nap évente (műhold)'], ['3 → 14', 'hőségnap Csíkszeredán']] },
   { t: 'Hargita megye 2100-ig', c: C.red, d: 'Merre tovább? Előrejelzés két kibocsátási forgatókönyvvel.',
     lead: 'A mért adatok a múltat mutatják. A jövő attól függ, mennyi üvegházhatású gázt bocsát ki a világ. A mért görbét klímamodellekkel folytatjuk 2100-ig.',
     chips: [['2 forgatókönyv', 'mérsékelt és magas kibocsátás'], ['2100', 'időtáv']] },
@@ -933,7 +933,7 @@ SC.push({
 SC.push({
   g: 0, title: 'Hőmérséklet és CO₂', short: 'A Mauna Loa-i szén-dioxid-mérés és a globális hőmérséklet 1959 óta.',
   txt: 'Hawaiin, a Mauna Loa vulkán oldalán 1958 óta mérik a levegő <span class="k">szén-dioxid</span>-tartalmát (Keeling-görbe). A narancs vonal a CO₂, a piros oszlopok a <b>globális hőmérséklet</b> eltérése. A kettő együtt emelkedik: a több CO₂ több hőt tart vissza a légkörben.',
-  tips: [['or', '1,5 °C', 'A 2023–2025-ös három év átlaga először haladta meg az iparosodás előtti szintet 1,5 °C-kal (Copernicus). A hosszú távú melegedés becslése kb. 1,4 °C.'],
+  tips: [['or', '1,5 °C', 'A 2023–2025-ös három év átlaga először haladta meg az iparosodás előtti szintet 1,5 °C-kal (Copernicus). A hosszú távú melegedés becslése kb. 1,4 °C.'],
     ['cy', 'Gyorsul', 'A 2020-as évek első felében a CO₂ évente átlagosan 2,61 ppm-mel nőtt, holott a legszigorúbb IPCC-forgatókönyvek ennek kb. felét engednék meg (Met Office).']],
   init(st, ct) { this.cv = Cv(st); animClock(this, 6); ct.append(this.pb); this.ph = photoLayer(st, ct, () => 'maunaloa'); this.ph.upd(); const b = pmean(D.glob, 1951, 1980); this.G = {}; for (const y in D.glob) this.G[y] = D.glob[y] - b; },
   tick(dt) {
@@ -954,8 +954,8 @@ SC.push({
   data() {
     return `<div class="dt">Szén-dioxid, Mauna Loa</div>` + drow('1959', dec(D.co2[1959], 1) + ' ppm') + drow('2025', dec(D.co2[2025], 1) + ' ppm', C.orange) +
       drow('Növekedés', '+' + dec((D.co2[2025] / D.co2[1959] - 1) * 100, 0) + '%') +
-      `<div class="dt">Globális hőmérséklet (Copernicus)</div>` + drow('2024, rekord', '+1,60 °C') + drow('2025, 3. legmelegebb', '+1,47 °C', C.orange) + drow('2026 jan.–szept. (WMO)', '+1,47 °C') +
-      `<div class="dsub">Az iparosodás előtti (1850–1900) átlaghoz képest. A grafikon a NASA 1951–1980-as átlagához viszonyít: az iparosodás előttihez képest ehhez még kb. 0,3 °C adódik, ezért lesz a 2025-ös +1,19 °C-ból +1,47 °C.</div>`;
+      `<div class="dt">Globális hőmérséklet (Copernicus)</div>` + drow('2024, rekord', '+1,60 °C') + drow('2025, 3. legmelegebb', '+1,47 °C', C.orange) + drow('2026 jan.–szept. (WMO)', '+1,47 °C') +
+      `<div class="dsub">Az iparosodás előtti (1850–1900) átlaghoz képest. A grafikon a NASA 1951–1980-as átlagához viszonyít: az iparosodás előttihez képest ehhez még kb. 0,3 °C adódik, ezért lesz a 2025-ös +1,19 °C-ból +1,47 °C.</div>`;
   },
 });
 
@@ -982,7 +982,7 @@ SC.push({
       card(C.cyan, '3 · Hová kerül?', '49% elnyelődik', 'Az elmúlt évtizedben a kibocsátás kb. 27%-át az óceán, 22%-át a szárazföld nyelte el, a többi a légkörben maradt. A melegedés mindkét elnyelőt gyengíti. A levegőben 2026-ban 427,7 ppm CO₂ volt: 54%-kal több, mint az iparosodás előtt.', 'Global Carbon Budget 2026'),
       card(C.yellow, '4 · Mit javasolnak?', '−18% / −45%', 'Az ENSZ környezetvédelmi programja szerint 2030-ig 18, 2035-ig 45%-kal kellene csökkenteni a kibocsátást (2025-höz képest), 2050 körül nettó nulla CO₂. Eszközök: megújuló energia, kevesebb szén, olaj és gáz, kevesebb metán, az erdőirtás megállítása.', 'UNEP Emissions Gap Report 2026'),
       card(C.green, '5 · Mit értünk el?', 'EU: −39%', 'Az EU kibocsátása 39%-kal kisebb az 1990-esnél, miközben a gazdasága 74%-kal nőtt. 40 ország csökkentette a kibocsátását növekvő gazdaság mellett. 2025-ben a világ áramának 43%-a tiszta forrásból jött, és a megújulók megelőzték a szenet.', 'EEA 2026; Global Carbon Budget 2026; Ember'),
-      card(C.purple, '6 · Ami elakadt', 'COP31: nincs megállapodás', 'Az antalyai klímacsúcs 2026 novemberében záró egyezség nélkül ért véget: a fosszilis energia kivezetésén nem tudtak megegyezni, és az USA kilépett a Párizsi Megállapodásból. A mai intézkedésekkel kb. 2,8 °C felé tartunk, a párizsi egyezmény előtt kb. 4 °C felé tartottunk.', 'UNEP 2026; IISD'),
+      card(C.purple, '6 · Ami elakadt', 'COP31: nincs megállapodás', 'Az antalyai klímacsúcs 2026 novemberében záró egyezség nélkül ért véget: a fosszilis energia kivezetésén nem tudtak megegyezni, és az USA kilépett a Párizsi Megállapodásból. A mai intézkedésekkel kb. 2,8 °C felé tartunk, a párizsi egyezmény előtt kb. 4 °C felé tartottunk.', 'UNEP 2026; IISD'),
     ];
     const box = w.querySelector('.fkc'); box.innerHTML = this.items.join('');
     this.p = [0, 0, 0];
@@ -1022,7 +1022,7 @@ SC.push({
   },
   data() { return `<div class="dt">A világ szén-mérlege, 2026</div>` + drow('Fosszilis kibocsátás', '38,2 milliárd t', C.orange) + drow('Földhasználat', 'kb. 5,1 milliárd t') + drow('Összesen (rekord)', '43,3 milliárd t') +
       drow('Növekedés évente, 2006–2015', '+1,7%') + drow('Növekedés évente, 2016–2025', '+0,3%', C.green) +
-      `<div class="dt">Ami a 1,5 °C-hoz maradt</div>` + drow('Szén-költségvetés', '150 milliárd t') + drow('A mai ütemben', 'kevesebb mint 4 év', C.red) +
+      `<div class="dt">Ami a 1,5 °C-hoz maradt</div>` + drow('Szén-költségvetés', '150 milliárd t') + drow('A mai ütemben', 'kevesebb mint 4 év', C.red) +
       `<div class="dsub">Forrás: Global Carbon Budget 2026 (CSIRO, Exeteri Egyetem és mtsai), előzetes becslés.</div>`; },
 });
 
@@ -1032,7 +1032,7 @@ SC.push({
 SC.push({
   g: 0, title: 'Az El Niño', short: 'A Csendes-óceán „lázas” évei, és miért zajlik most minden idők legerősebbje.',
   txt: 'Normál években a <span class="k">passzátszelek</span> nyugat felé hajtják a meleg felszíni vizet, Indonézia felé. <b>El Niño</b> idején a szél gyengül, a meleg víz visszaáramlik kelet felé, Dél-Amerika partjáig. Az óceán ilyenkor rengeteg hőt ad le a légkörnek, ezért <b>a globális átlag megugrik</b>. <b>La Niña</b> idején fordított a helyzet. A <b>Walker-cirkuláció</b>: a meleg víz fölött felszáll a levegő, a hideg fölött leszáll, a felszínen ez a passzátszél. A <b>Térkép</b> felülnézetből mutatja ugyanezt, a <b>Hatások</b> a távoli következményeket.',
-  tips: [['or', 'Most: rekord', 'A 2026/27-es El Niño a WMO szerint a mérések kezdete óta a legerősebb. A Niño 3.4 terület vize december–februárban várhatóan 3,6–3,7 °C-kal melegebb a szokásosnál. Hatása 2027-ben is érződik.'],
+  tips: [['or', 'Most: rekord', 'A 2026/27-es El Niño a WMO szerint a mérések kezdete óta a legerősebb. A Niño 3.4 terület vize december–februárban várhatóan 3,6–3,7 °C-kal melegebb a szokásosnál. Hatása 2027-ben is érződik.'],
     ['cy', 'És Európa?', 'Az El Niño közvetlen hatása Európára gyenge és változékony. Közvetve viszont érint minket: aszályok és terméskiesés Afrikában, Ázsiában, Dél-Amerikában, ami élelmiszerárakon és migráción át gyűrűzik tovább.'],
     ['gr', 'Nem új hő', '„Az El Niño nem ad új hőt a bolygónak, hanem az óceánból szabadítja fel” – a WMO főtitkára szerint ezért ilyen erős most a hatása.']],
   init(st, ct) { this.cv = Cv(st); this.m = 1; this.T = 0; this.v = 0; this.lab = true; this.w = [0, 1, 0];
@@ -1131,7 +1131,7 @@ SC.push({
   },
   data() {
     return `<div class="dt">A mostani El Niño (WMO, NOAA)</div>` + drow('Kezdete', '2026. április–június') + drow('Csúcs', '2026. dec. – 2027. jan.', C.orange) +
-      drow('Niño 3.4 eltérés (előrejelzés)', '+3,6…3,7 °C', C.orange) + drow('El Niño valószínűsége márciusig', '≈100%') +
+      drow('Niño 3.4 eltérés (előrejelzés)', '+3,6…3,7 °C', C.orange) + drow('El Niño valószínűsége márciusig', '≈100%') +
       `<div class="dsub">A WMO szerint 2026 a négy legmelegebb év egyike lesz, és 2027 új rekordot hozhat, mert az El Niño hatása általában a kialakulását követő évben a legerősebb.</div>`;
   },
 });
@@ -1255,7 +1255,7 @@ function boxLabel(ctx, x, y, head, lines, col, fs, al = 'left') {
 
 // Csíkszereda rácspontja a tanulmány adatbázisából (api.amocscenarios.org, lásd szkriptek/amocscenarios_csik.json):
 // változás az iparosodás előtti, működő AMOC-os állapothoz képest, °C
-const CSIK_AMOC = { cols: [['+2 °C', 'működő AMOC'], ['+2 °C', '+ összeomlás'], ['+4 °C', '+ összeomlás']],
+const CSIK_AMOC = { cols: [['+2 °C', 'működő AMOC'], ['+2 °C', '+ összeomlás'], ['+4 °C', '+ összeomlás']],
   rows: [['Év átlaga', [3.7, 0.7, 5.0]], ['Tél átlaga', [4.0, -0.7, 3.6]], ['Nyár átlaga', [4.2, 2.9, 8.1]], ['Tízévente leghidegebb', [10.5, -2.5, 12.4]]] };
 function csikTable(ctx, x, y, fs, m) {
   const cw = fs * 7.2, lw = fs * 9.5, W = lw + cw * 3 + fs, H = fs * 9.4;
@@ -1272,11 +1272,11 @@ function csikTable(ctx, x, y, fs, m) {
 // 04b – Ha leáll: Európa telei
 // =====================================================================
 // képpontok az eu_tel_*.jpg képen (1344×756, a képen lemérve)
-const EU_CITY = [['London', 568, 468, ['tél átlaga: 1,9 °C', 'tízévente: −19,3 °C'], 'right'], ['Edinburgh', 505, 380, ['tízévente: −29,7 °C'], 'right'], ['Párizs', 592, 528, ['tízévente: −18 °C'], 'left'], ['Oslo', 748, 350, ['tél átlaga: −16,5 °C', 'tízévente: −47,9 °C'], 'left']];
-const EU_MODE = ['Mai tél', '2 °C-os világ + összeomlás', '4 °C-os világ + összeomlás'];
+const EU_CITY = [['London', 568, 468, ['tél átlaga: 1,9 °C', 'tízévente: −19,3 °C'], 'right'], ['Edinburgh', 505, 380, ['tízévente: −29,7 °C'], 'right'], ['Párizs', 592, 528, ['tízévente: −18 °C'], 'left'], ['Oslo', 748, 350, ['tél átlaga: −16,5 °C', 'tízévente: −47,9 °C'], 'left']];
+const EU_MODE = ['Mai tél', '2 °C-os világ + összeomlás', '4 °C-os világ + összeomlás'];
 SC.push({
-  g: 0, title: 'Ha leáll: Európa telei', short: 'Mi lenne az összeomlás után egy 2 és egy 4 °C-kal melegebb világban? Egy 2025-ös modellkísérlet.',
-  txt: 'Utrechti kutatók klímamodellben „kikapcsolták” az AMOC-ot, és megnézték, <b>a lehűlés vagy a melegedés győz-e</b>. Egy <span class="k">2 °C-kal</span> melegebb világban a lehűlés győz: Északnyugat-Európában zord telek jönnének, februárban a tengeri jég Skandinávia és Nagy-Britannia partjáig érne. Egy <span class="k" style="color:#ff5d73">4 °C-kal</span> melegebb világban viszont nincs erős lehűlés: a melegedés marad. Válts a mai tél és a két jövőbeli világ között!',
+  g: 0, title: 'Ha leáll: Európa telei', short: 'Mi lenne az összeomlás után egy 2 és egy 4 °C-kal melegebb világban? Egy 2025-ös modellkísérlet.',
+  txt: 'Utrechti kutatók klímamodellben „kikapcsolták” az AMOC-ot, és megnézték, <b>a lehűlés vagy a melegedés győz-e</b>. Egy <span class="k">2 °C-kal</span> melegebb világban a lehűlés győz: Északnyugat-Európában zord telek jönnének, februárban a tengeri jég Skandinávia és Nagy-Britannia partjáig érne. Egy <span class="k" style="color:#ff5d73">4 °C-kal</span> melegebb világban viszont nincs erős lehűlés: a melegedés marad. Válts a mai tél és a két jövőbeli világ között!',
   tips: [['cy', 'Nagyobb kilengések', 'A nyár alig lenne hűvösebb, a hőségcsúcsok közben megmaradnának. Az évszakok közötti különbség óriásira nőne, és Északnyugat-Európában erősödnének a téli viharok.'],
     ['or', 'Fontos fenntartás', 'Ez gondolatkísérlet: a modellbe a valóságosnál jóval több édesvizet engedtek, hogy az áramlás leálljon, és a számok a leállás után kb. 200 évvel beálló állapotot mutatják. Hogy mikor és hány foknál billenne át, azt a tanulmány nem mondja meg. A képek MI-illusztrációk a tanulmány leírása alapján.'],
     ['gr', 'És nálunk?', 'A táblázat a tanulmány adatbázisából, Csíkszereda rácspontjára készült. A rács kb. 200 km-es, ezért csak a változás megbízható, az abszolút érték nem. Ugyanezzel a modellel: Közép-Európában az összeomlás szárazabb tenyészidőszakot hoz, és súlyosbítja az aszályt (van Westen és mtsai, HESS, 2025).']],
@@ -1294,16 +1294,16 @@ SC.push({
       ['Nincs nagy jégterjedés, nincs erős lehűlés.', 'Egész évben melegedés, a legtöbb nyáron;', 'Észak-Európa a Föld átlagánál kevésbé melegszik.'].forEach((l, i) => text(ctx, l, tx, ty + i * fs * 1.45 - fs * .5, C.text, fs * 1.2, 'center', 600, false, 0));
       text(ctx, '(háttér: a mai tél képe, meleg árnyalattal)', tx, ty + fs * 3.75, C.dim, fs * .85, 'center', 500, false, 0); }
     if (this.m === 1 && this.f > .7) { EU_CITY.forEach(([n, x, y, L, al]) => { const [X, Y] = F.P(x, y); boxLabel(ctx, X, Y, n, L, C.cyan, fs, al); }); }
-    if (this.m >= 1 && (this.m === 2 || this.f > .7)) { const [X, Y] = F.P(958, 528); boxLabel(ctx, X, Y, 'Csíkszereda', this.m === 1 ? ['tél: −0,7 °C', 'tízévente: 2,5 °C-kal hidegebb'] : ['tél: +3,6 °C', 'nyár: +8,1 °C'], C.orange, fs * .9, 'left');
+    if (this.m >= 1 && (this.m === 2 || this.f > .7)) { const [X, Y] = F.P(958, 528); boxLabel(ctx, X, Y, 'Csíkszereda', this.m === 1 ? ['tél: −0,7 °C', 'tízévente: 2,5 °C-kal hidegebb'] : ['tél: +3,6 °C', 'nyár: +8,1 °C'], C.orange, fs * .9, 'left');
       csikTable(ctx, fs * .8, H - fs * 2.6 - fs * 9.6, fs, this.m); }
     ctx.fillStyle = 'rgba(3,8,20,.7)'; ctx.fillRect(0, 0, W, fs * 2.6);
-    text(ctx, ['MA, FEBRUÁRBAN', 'TÉLI HIDEG A 2 °C-OS VILÁGBAN, LEÁLLT AMOC-KAL', 'A 4 °C-OS VILÁG, LEÁLLT AMOC-KAL'][this.m], fs, fs * 1.4, [C.text, C.cyan, C.red][this.m], fs * 1.05, 'left', 700, true, .14);
+    text(ctx, ['MA, FEBRUÁRBAN', 'TÉLI HIDEG A 2 °C-OS VILÁGBAN, LEÁLLT AMOC-KAL', 'A 4 °C-OS VILÁG, LEÁLLT AMOC-KAL'][this.m], fs, fs * 1.4, [C.text, C.cyan, C.red][this.m], fs * 1.05, 'left', 700, true, .14);
     aiTag(ctx, F, W, H, fs);
     if (this.m === 1) { ctx.fillStyle = 'rgba(3,8,20,.7)'; ctx.fillRect(0, H - fs * 2.1, W, fs * 2.1); text(ctx, 'Tízévente: a tíz évből egyszer előforduló leghidegebb érték · Forrás: van Westen és mtsai, Geophysical Research Letters, 2025 (CESM-modell)', fs, H - fs * 1.05, C.dim, fs * .8, 'left', 500, false, 0); }
   },
   data() { if (this.m === 0) return `<div class="dt">Mai tél</div>` + drow('Tengeri jég', 'Svalbard és Kelet-Grönland körül') + drow('Brit és norvég partok', 'jégmentesek') + `<div class="dsub">A Golf-áramlat és az AMOC hője teszi enyhévé Északnyugat-Európa telét.</div>`;
-    return this.m === 2 ? `<div class="dt">4 °C + összeomlás</div>` + drow('Tengeri jég', 'nem terjed ki nagyon') + drow('Hőmérséklet', 'egész évben melegszik', C.red) + drow('Csíkszereda, tél', '+3,6 °C') + drow('Csíkszereda, nyár', '+8,1 °C', C.red) + `<div class="dsub">A nagy melegedés elnyomja az összeomlás hűtő hatását (van Westen és mtsai, 2025).</div>`
-      : `<div class="dt">2 °C + összeomlás, tél</div>` + drow('Oslo, tél átlaga', '−16,5 °C', C.cyan) + drow('Oslo, egész nap fagyos', '169 nap évente') + drow('London, tél átlaga', '1,9 °C') + drow('Skandinávia, szélsőség', 'kb. −50 °C', C.cyan) + `<div class="dt">Csíkszereda (az iparosodás előttihez képest)</div>` + drow('Tél átlaga', '−0,7 °C', C.cyan) + drow('Nyár átlaga', '+2,9 °C', C.orange) + drow('Az összeomlás hatása télen', '−4,7 °C', C.cyan) + `<div class="dsub">Modell: CESM, a leállítás mesterséges édesvízzel; a leállás utáni egyensúlyi állapot. Forrás: Carbon Brief, Utrechti Egyetem (2025).</div>`; },
+    return this.m === 2 ? `<div class="dt">4 °C + összeomlás</div>` + drow('Tengeri jég', 'nem terjed ki nagyon') + drow('Hőmérséklet', 'egész évben melegszik', C.red) + drow('Csíkszereda, tél', '+3,6 °C') + drow('Csíkszereda, nyár', '+8,1 °C', C.red) + `<div class="dsub">A nagy melegedés elnyomja az összeomlás hűtő hatását (van Westen és mtsai, 2025).</div>`
+      : `<div class="dt">2 °C + összeomlás, tél</div>` + drow('Oslo, tél átlaga', '−16,5 °C', C.cyan) + drow('Oslo, egész nap fagyos', '169 nap évente') + drow('London, tél átlaga', '1,9 °C') + drow('Skandinávia, szélsőség', 'kb. −50 °C', C.cyan) + `<div class="dt">Csíkszereda (az iparosodás előttihez képest)</div>` + drow('Tél átlaga', '−0,7 °C', C.cyan) + drow('Nyár átlaga', '+2,9 °C', C.orange) + drow('Az összeomlás hatása télen', '−4,7 °C', C.cyan) + `<div class="dsub">Modell: CESM, a leállítás mesterséges édesvízzel; a leállás utáni egyensúlyi állapot. Forrás: Carbon Brief, Utrechti Egyetem (2025).</div>`; },
 });
 
 // =====================================================================
@@ -1355,8 +1355,8 @@ SC.push({
     const bg = el('div', 'drbg'); bg.innerHTML = `<img src="${ASSETS.driasz}" alt=""><span class="ptag ai">MI-illusztráció · Kárpáti medence a fiatal driászban (elképzelt táj)</span>`; st.appendChild(bg);
     this.box = el('div', 'kcards tl'); st.appendChild(this.box);
     this.items = [
-      card(C.cyan, 'Kb. 12 900 éve', 'Fiatal driász', 'Az olvadó jégtakarók édesvize leállította az áramlást. Néhány évtized alatt Európában 2–6, Grönlandon kb. 10 °C-kal lett hidegebb.', 'Carlson (2013), IPCC AR6'),
-      card(C.green, 'Kb. 11 700 éve', 'Hirtelen vége', 'Amikor az áramlás újraindult, Grönlandon egyetlen évtized alatt kb. 10 °C-kal melegedett az éghajlat.', 'NOAA NCEI'),
+      card(C.cyan, 'Kb. 12 900 éve', 'Fiatal driász', 'Az olvadó jégtakarók édesvize leállította az áramlást. Néhány évtized alatt Európában 2–6, Grönlandon kb. 10 °C-kal lett hidegebb.', 'Carlson (2013), IPCC AR6'),
+      card(C.green, 'Kb. 11 700 éve', 'Hirtelen vége', 'Amikor az áramlás újraindult, Grönlandon egyetlen évtized alatt kb. 10 °C-kal melegedett az éghajlat.', 'NOAA NCEI'),
       card(C.yellow, 'Mérés', 'Már lassul?', 'Két évtizednyi óceáni mérés lassulásra utal: egy 2025-ös tanulmány szerint a szubtrópusokon évtizedenként kb. 1 millió m³/s-mal.', 'Yale Environment 360'),
       card(C.blue, '2021', 'IPCC', 'Nagyon valószínű, hogy az AMOC gyengül. Hirtelen összeomlása 2100 előtt valószínűtlen, de ebben csak közepes a bizonyosság.', 'IPCC AR6'),
       card(C.red, '2023', 'Akár évszázad közepén', 'Korai figyelmeztető jelekből számolt becslés: a billenés 2025 és 2095 között, legvalószínűbben a század közepén.', 'Ditlevsen és Ditlevsen, Nature Communications'),
@@ -1381,7 +1381,7 @@ SC.push({
   init(st, ct) {
     this.box = el('div', 'kcards'); st.appendChild(this.box);
     this.items = [
-      card(C.orange, 'Melegedés üteme', '0,56 °C / évtized', 'Európa melegedése az elmúlt 30 évben. Az Északi-sarkvidéken 0,75 °C / évtized.', 'ESOTC 2025 (Copernicus, WMO)'),
+      card(C.orange, 'Melegedés üteme', '0,56 °C / évtized', 'Európa melegedése az elmúlt 30 évben. Az Északi-sarkvidéken 0,75 °C / évtized.', 'ESOTC 2025 (Copernicus, WMO)'),
       card(C.red, 'Átlag feletti év', '95%', 'Európa legalább 95%-án volt átlagnál melegebb 2025.', 'ESOTC 2025'),
       card(C.yellow, 'Hőhullám', '25 nap', '2025. július 7–31.: Európa második legsúlyosabb hőhulláma a mérések óta.', 'ESOTC 2025'),
       card(C.orange, 'Erdőtüzek', 'rekord', 'A leégett terület 2025-ben a valaha mért legnagyobb volt Európában.', 'ESOTC 2025'),
@@ -1400,8 +1400,8 @@ SC.push({
 SC.push({
   g: 1, title: 'Románia rekordévei', short: 'Románia és Hargita megye évei 2000 óta, az 1991–2020-as átlaghoz képest.',
   txt: 'Az Országos Meteorológiai Szolgálat (ANM) szerint <b>2024</b> volt Románia legmelegebb éve a mérések kezdete óta, <b>2025</b> a negyedik. A 2012–2025 közötti tizennégy év mindegyike melegebb volt az 1991–2020-as átlagnál. Az oszlopok Hargita megye, a sárga pontok Románia éveit mutatják ugyanehhez az átlaghoz képest: a megye együtt mozog az országgal.',
-  tips: [['cy', 'Tél nélkül?', 'A 2023/24-es tél volt Románia legenyhébb tele 1900 óta (+3,85 °C), 2025-ben pedig mindhárom téli hónap 3 °C-nál többel volt melegebb az átlagnál.'],
-    ['or', 'Csíkszereda is', '2024 decemberében az egész országban Csíkszereda volt a legmelegebb a sokévi átlaghoz képest: +4,1 °C (ANM).']],
+  tips: [['cy', 'Tél nélkül?', 'A 2023/24-es tél volt Románia legenyhébb tele 1900 óta (+3,85 °C), 2025-ben pedig mindhárom téli hónap 3 °C-nál többel volt melegebb az átlagnál.'],
+    ['or', 'Csíkszereda is', '2024 decemberében az egész országban Csíkszereda volt a legmelegebb a sokévi átlaghoz képest: +4,1 °C (ANM).']],
   init(st, ct) { this.cv = Cv(st); animClock(this, 3); ct.append(this.pb); },
   tick(dt) {
     this.adv(dt);
@@ -1416,7 +1416,7 @@ SC.push({
     ctx.save(); ctx.fillStyle = C.yellow; ctx.strokeStyle = '#040c1d'; ctx.lineWidth = 2; for (const [y, v] of rp) { ctx.beginPath(); ctx.arc(s.x(y), s.y(v), fs * .32, 0, TAU); ctx.fill(); ctx.stroke(); } ctx.restore();
     legend(ctx, [['#ef3b2c', 'Hargita megye (2024–25: becslés)'], [C.yellow, 'Románia (CRU TS; 2025: ERA5)', 'line']], s.L, fs * 1.2, fs * .9);
   },
-  data() { return `<div class="dt">Románia, ANM</div>` + drow('2024 (rekord)', '12,99 °C', C.orange) + drow('2025 (4. legmelegebb)', '11,95 °C') + drow('Egymás után az átlag felett', '14 év (2012–2025)') + drow('Legmagasabb 2024-ben', '41,7 °C, Csernavoda') + `<div class="dsub">Országos középhőmérséklet az ANM közlése szerint. A grafikon sárga pontjai a CRU TS rácsadatból számolt országos átlagot mutatják, ezért kissé eltérnek az ANM állomási átlagától.</div>`; },
+  data() { return `<div class="dt">Románia, ANM</div>` + drow('2024 (rekord)', '12,99 °C', C.orange) + drow('2025 (4. legmelegebb)', '11,95 °C') + drow('Egymás után az átlag felett', '14 év (2012–2025)') + drow('Legmagasabb 2024-ben', '41,7 °C, Csernavoda') + `<div class="dsub">Országos középhőmérséklet az ANM közlése szerint. A grafikon sárga pontjai a CRU TS rácsadatból számolt országos átlagot mutatják, ezért kissé eltérnek az ANM állomási átlagától.</div>`; },
 });
 
 // =====================================================================
@@ -1442,9 +1442,9 @@ SC.push({
 const HSER = [['Megye (6 állomás)', 'megye_t'], ['Székelyudvarhely', 'udv_t'], ['Csíkszereda', 'csik_t']];
 SC.push({
   g: 2, title: 'Melegszik-e Hargita megye?', short: 'Évi középhőmérséklet 1901-től, harmincéves átlagokkal.',
-  txt: 'Az oszlopok az évi középhőmérsékletet mutatják, a vízszintes sávok a <b>harmincéves átlagokat</b>. 1901 és 1990 között a megye átlaga szinte nem változott (4,4–4,5 °C), utána meredeken emelkedik. A melegedés évtizedenként 1901–2023 között kb. 0,12, 1961 óta 0,35, 1991 óta 0,65 °C: <b>gyorsul</b>.',
+  txt: 'Az oszlopok az évi középhőmérsékletet mutatják, a vízszintes sávok a <b>harmincéves átlagokat</b>. 1901 és 1990 között a megye átlaga szinte nem változott (4,4–4,5 °C), utána meredeken emelkedik. A melegedés évtizedenként 1901–2023 között kb. 0,12, 1961 óta 0,35, 1991 óta 0,65 °C: <b>gyorsul</b>.',
   tips: [['gr', 'Statisztikailag biztos', 'Mind a hat állomáson szignifikáns a melegedés (Mann–Kendall-próba, p < 0,0001). A tíz legmelegebb évből kilenc 2007 utáni.'],
-    ['cy', 'Melyik évszak?', 'Székelyudvarhelyen 1962–2023 között a nyár melegedett a leggyorsabban (+0,51 °C / évtized), utána a tél (+0,42).'],
+    ['cy', 'Melyik évszak?', 'Székelyudvarhelyen 1962–2023 között a nyár melegedett a leggyorsabban (+0,51 °C / évtized), utána a tél (+0,42).'],
     ['or', 'Megkötés', '1960 előtt az évek többségét a szomszédos állomásokból pótolták, és a hat sor nem független egymástól.']],
   init(st, ct) { this.cv = Cv(st); this.k = 0; animClock(this, 4); const s = seg(HSER.map(x => x[0]), i => { this.k = i; this.t = 0; this.play = true; this.pb.set(true); UI.data(this); }); s.set(0); ct.append(this.pb, s); },
   tick(dt) {
@@ -1464,12 +1464,12 @@ SC.push({
 // =====================================================================
 // 09 – Szélsőségek Csíkszeredán
 // =====================================================================
-const XI = [['Nyári napok', 'nyari', '≥ 25 °C', C.orange], ['Hőségnapok', 'hoseg', '≥ 30 °C', C.red], ['Téli napok', 'teli', 'egész nap fagy', C.cyan], ['Zord éjszakák', 'zord', '≤ −20 °C', C.blue], ['Fagyos napok', 'fagyos', 'min. < 0 °C', C.purple], ['Tenyészidőszak', 'gsl', 'napok száma', C.green]];
+const XI = [['Nyári napok', 'nyari', '≥ 25 °C', C.orange], ['Hőségnapok', 'hoseg', '≥ 30 °C', C.red], ['Téli napok', 'teli', 'egész nap fagy', C.cyan], ['Zord éjszakák', 'zord', '≤ −20 °C', C.blue], ['Fagyos napok', 'fagyos', 'min. < 0 °C', C.purple], ['Tenyészidőszak', 'gsl', 'napok száma', C.green]];
 SC.push({
   g: 2, title: 'Szélsőségek Csíkszeredán', short: 'Nyári, hőség-, téli és fagyos napok 1961-től 2025-ig.',
-  txt: 'Csíkszereda napi mérései 1961-től. A meleg szélsőségek gyakoribbak lettek, a hideg szélsőségek ritkábbak. Érdekesség: a <span class="k">fagyos napok</span> száma alig változott, mert a Csíki-medencében a hideg levegő megül (<b>hidegtó-hatás</b>), az éjszakák továbbra is fagyosak. A <b>tenyészidőszak</b> az a rész az évből, amikor a napi középhőmérséklet tartósan 5 °C felett van.',
-  tips: [['or', 'Hőség', 'A 30 °C feletti napok száma az 1961–1990-es évi 3-ról 2014–2025-re 14-re nőtt: ez négyszeres.'],
-    ['cy', 'Hideg telek', 'A −20 °C alatti éjszakák évi 13-ról 4-re fogytak, a téli napok (egész nap fagy) 53-ról 31-re.'],
+  txt: 'Csíkszereda napi mérései 1961-től. A meleg szélsőségek gyakoribbak lettek, a hideg szélsőségek ritkábbak. Érdekesség: a <span class="k">fagyos napok</span> száma alig változott, mert a Csíki-medencében a hideg levegő megül (<b>hidegtó-hatás</b>), az éjszakák továbbra is fagyosak. A <b>tenyészidőszak</b> az a rész az évből, amikor a napi középhőmérséklet tartósan 5 °C felett van.',
+  tips: [['or', 'Hőség', 'A 30 °C feletti napok száma az 1961–1990-es évi 3-ról 2014–2025-re 14-re nőtt: ez négyszeres.'],
+    ['cy', 'Hideg telek', 'A −20 °C alatti éjszakák évi 13-ról 4-re fogytak, a téli napok (egész nap fagy) 53-ról 31-re.'],
     ['gr', 'A gazdáknak', 'A tenyészidőszak 1961–1990-ben átlagosan 214, 2014–2025-ben 224 nap volt Csíkszeredán.']],
   init(st, ct) { this.cv = Cv(st); this.k = 1; animClock(this, 3); const s = seg(XI.map(x => x[0]), i => { this.k = i; this.t = 0; this.play = true; this.pb.set(true); UI.data(this); }); s.set(1); ct.append(this.pb, s); },
   S() { return this.k === 5 ? D.csik_gsl : D.csik_index[XI[this.k][1]]; },
@@ -1542,7 +1542,7 @@ SC.push({
   g: 2, title: 'Hó helyett eső', short: 'Csíkszereda: a téli csapadék egyre kisebb része hullik fagyos napon.',
   txt: 'A csapadék mennyisége alig változott, a <b>formája</b> viszont igen. Csíkszeredán 1962 és 1990 között a téli csapadék kb. 70%-a olyan napon hullott, amikor a napi középhőmérséklet fagypont alatt volt: ilyenkor jellemzően <span class="k">hó</span> esik. 2015 és 2025 között már csak kb. 43%-a. A hó tavaszig a hegyekben tárolja a vizet, az eső viszont azonnal lefolyik.',
   tips: [['cy', 'Mit jelent a vízre?', 'Kevesebb hó: tavasszal kevesebb olvadékvíz táplálja a talajt, a forrásokat és a patakokat. Ezért egyre fontosabb, hogy a lezúduló esővizet a tájban tartsuk.'],
-    ['or', 'Hogyan számoltuk?', 'Csíkszereda napi mérései (NOAA GHCN-Daily), december–február. „Fagyos nap”: a napi legmagasabb és legalacsonyabb hőmérséklet átlaga 0 °C vagy alatta.']],
+    ['or', 'Hogyan számoltuk?', 'Csíkszereda napi mérései (NOAA GHCN-Daily), december–február. „Fagyos nap”: a napi legmagasabb és legalacsonyabb hőmérséklet átlaga 0 °C vagy alatta.']],
   init(st, ct) { this.cv = Cv(st); animClock(this, 4); ct.append(this.pb); this.ph = photoLayer(st, ct, () => 'teleso'); this.ph.upd(); },
   tick(dt) {
     this.adv(dt);
@@ -1561,13 +1561,13 @@ SC.push({
 // =====================================================================
 // 11 – Előrejelzés 2100-ig
 // =====================================================================
-const PV = [['Középhőmérséklet', 'tas', '°C'], ['Nyári napok (≥ 25 °C)', 'sd', 'nap'], ['Hőségnapok (≥ 30 °C)', 'hd30', 'nap'], ['Fagyos napok', 'fd', 'nap'], ['Téli napok', 'id', 'nap']];
+const PV = [['Középhőmérséklet', 'tas', '°C'], ['Nyári napok (≥ 25 °C)', 'sd', 'nap'], ['Hőségnapok (≥ 30 °C)', 'hd30', 'nap'], ['Fagyos napok', 'fd', 'nap'], ['Téli napok', 'id', 'nap']];
 SC.push({
   g: 3, title: 'Hargita megye 2100-ig', short: 'A mért görbe folytatása klímamodellekkel, két forgatókönyvvel.',
   txt: 'Folytonos vonal: a <b>mért</b> adatok. Sávok: a <b>modellek</b> szerinti folytatás. A <span class="k" style="color:#2fe59a">zöld</span> sáv a mérsékelt kibocsátású (SSP2-4.5), a <span class="k" style="color:#ff5d73">piros</span> a magas kibocsátású (SSP5-8.5) forgatókönyv. A sáv szélessége a modellek közötti bizonytalanságot mutatja (10–90%); ahol a két sáv fedi egymást, a szín szürkés. A modellek változását a saját mért átlagunkra raktuk rá. Alul válthatsz a két modellcsalád között: a Világbank globális (CMIP6) és az Országos Meteorológiai Szolgálat regionális, Romániára finomított (RoCliB) modelljei.',
-  tips: [['or', 'Döntés kérdése', '2050-ig a két sáv alig válik szét. 2090 körül a megye mérsékelt kibocsátásnál kb. 2,9, magasnál kb. 5,4 °C-kal lehet melegebb, mint 1995–2014-ben.'],
+  tips: [['or', 'Döntés kérdése', '2050-ig a két sáv alig válik szét. 2090 körül a megye mérsékelt kibocsátásnál kb. 2,9, magasnál kb. 5,5 °C-kal lehet melegebb, mint 1995–2014-ben.'],
     ['cy', 'Csapadék', '2080–2099-re az évi csapadék mérsékelt kibocsátásnál alig változik (−1%), magasnál kb. 12%-kal csökken: a vízmérleg tovább romlana.'],
-    ['or', 'Két modellcsalád', 'A RoCliB 10 regionális modellje (EURO-CORDEX, kb. 10 km-es rács, a román mérésekhez igazítva) óvatosabb: 2090-re a megye kb. 1,6 °C-kal (mérsékelt), illetve 3,9 °C-kal (magas kibocsátás) melegszik, a Világbank CMIP6-sorai 2,9 és 5,4 °C-ot adnak. A fagyos napok fogyásában a két család egyezik, a hőségnapokban a CMIP6 a melegebb. A valószínű jövő a két sáv által kijelölt tartományban van.'],
+    ['or', 'Két modellcsalád', 'A RoCliB 10 regionális modellje (EURO-CORDEX, kb. 10 km-es rács, a román mérésekhez igazítva) óvatosabb: 2090-re a megye kb. 1,6 °C-kal (mérsékelt), illetve 3,9 °C-kal (magas kibocsátás) melegszik, a Világbank CMIP6-sorai 2,9 és 5,4 °C-ot adnak. A fagyos napok fogyásában a két család egyezik, a hőségnapokban a CMIP6 a melegebb. A valószínű jövő a két sáv által kijelölt tartományban van.'],
     ['gr', 'Hogyan készült?', 'Világbank-klímaportál (CMIP6) és RoCliB (Dumitrescu, Amihăesei, Cheval, ANM, 2022; CMIP5-alapú RCP-k), Hargita megyére. A modellezett változást a saját mért átlagunkhoz adtuk; a napszámok Csíkszeredára szólnak, a hőségnapoknál ez óvatos becslés.']],
   init(st, ct) { this.cv = Cv(st); this.k = 0; this.mf = 0; const s = seg(PV.map(x => x[0]), i => { this.k = i; UI.data(this); }); s.set(0); ct.append(s);
     const m = seg(['Világbank (CMIP6)', 'ANM RoCliB', 'Mindkettő'], i => { this.mf = i; UI.data(this); }); m.set(0); ct.append(m); },
@@ -1656,14 +1656,14 @@ SC.push({
   g: 4, title: 'Mi gyengíti a lucost?', short: 'Vízhiány, hőség, szú és vihar: a saját méréseinkből.',
   txt: 'A <span class="k">lucfenyő</span> a hűvös, csapadékos hegyvidék fája, sekélyen gyökerezik. A melegedés több oldalról éri egyszerre: kevesebb víz jut neki, gyakoribb a hőség, a <b>szúnak</b> (betűzőszú) hosszabb a szaporodási ideje, és az enyhe teleken a viharok könnyebben kidöntik. Lépésenként haladunk, mindegyikhez egy szám a megyéből.',
   tips: [['gr', 'Láncreakció', 'A széldöntött és az aszálytól legyengült fa a szú bölcsője: a kidőlt törzsekben elszaporodik, majd átmegy az élő fákra. Ezért kell a széldöntést gyorsan feldolgozni.'],
-    ['cy', 'Hogyan számoltuk?', 'Szú: április–szeptember között a 8,3 °C feletti napi középhőmérséklet összege Csíkszeredán. Egy nemzedékhez kb. 557 fokosnap kell (Wermelinger és Seifert, 1998). Egyszerűsített becslés: a kéreg hőmérséklete eltérhet a levegőétől.'],
+    ['cy', 'Hogyan számoltuk?', 'Szú: április–szeptember között a 8,3 °C feletti napi középhőmérséklet összege Csíkszeredán. Egy nemzedékhez kb. 557 fokosnap kell (Wermelinger és Seifert, 1998). Egyszerűsített becslés: a kéreg hőmérséklete eltérhet a levegőétől.'],
     ['or', 'Forrás', 'Széldöntés és kártevők 2020: Hargita Megye Tanácsa, a megyei területrendezési terv tanulmánya (a Romsilva Hargita megyei igazgatóságának adatai). A többi szám saját számítás az ANM és a NOAA méréseiből.']],
   init(st, ct) {
     this.box = el('div', 'kcards'); st.appendChild(this.box);
     const S = D.erdo.szel2020.ocol, ha = S.reduce((a, r) => a + r[1], 0), m3 = S.reduce((a, r) => a + r[2], 0), kart = S.reduce((a, r) => a + r[3], 0), A = D.erdo.szu.atlag, VM = D.erdo.vizmerleg.mert;
     this.items = [
       card(C.orange, 'Vízhiány', `${dec(VM['1961–1990'][0], 0, true)} → ${dec(VM['2011–2023'][0], 0, true)} mm`, 'Székelyudvarhely évi vízmérlege (csapadék − lehetséges párolgás), 1961–1990 → 2011–2023. A luc a nyári vízhiányra különösen érzékeny.', 'ANM RoCliHom, saját számítás'),
-      card(C.red, 'Hőség', '3 → 14 nap', 'A 30 °C feletti napok évente Csíkszeredán, 1961–1990 → 2014–2025. A hőség a párolgást is növeli.', 'NOAA GHCN-Daily, saját számítás'),
+      card(C.red, 'Hőség', '3 → 14 nap', 'A 30 °C feletti napok évente Csíkszeredán, 1961–1990 → 2014–2025. A hőség a párolgást is növeli.', 'NOAA GHCN-Daily, saját számítás'),
       card(C.yellow, 'A szú hőösszege', `${fmt(A['1961–1990'])} → ${fmt(A['2014–2025'])} fokosnap`, 'Két szúnemzedékhez 1961–1990 között 30 nyárból 2-ben volt elég meleg Csíkszeredán, 2014–2025 között 12-ből 9-ben.', 'saját számítás'),
       card(C.cyan, 'Enyhe tél', '53 → 31 nap', 'Az egész nap fagyos téli napok Csíkszeredán. A fagyott talaj rögzíti a gyökereket; ha télen nincs fagy, a viharok könnyebben kidöntik a sekélyen gyökerező lucot.', 'NOAA GHCN-Daily'),
       card(C.purple, 'Széldöntés, 2020', `${fmt(ha)} ha`, `A februári viharban csak a Romsilva kezelte erdőkben ${fmt(Math.round(m3 / 1000))} ezer m³ fa dőlt ki. A közbirtokossági és magánerdők kára ezen felül van.`, 'Hargita Megye Tanácsa (PATJ)'),
@@ -1680,7 +1680,7 @@ SC.push({
 // =====================================================================
 // E3 – Az erdő 2100-ban
 // =====================================================================
-const EV = [['Vízmérleg', 'Udvarhely vízmérlege, mm / év'], ['Szú hőösszege', 'Fokosnap (ápr.–szept., 8,3 °C felett)'], ['Tenyészidőszak', 'Tenyészidőszak, nap']];
+const EV = [['Vízmérleg', 'Udvarhely vízmérlege, mm / év'], ['Szú hőösszege', 'Fokosnap (ápr.–szept., 8,3 °C felett)'], ['Tenyészidőszak', 'Tenyészidőszak, nap']];
 SC.push({
   g: 4, title: 'Az erdő 2100-ban', short: 'Vízmérleg, szú és tenyészidőszak a két kibocsátási forgatókönyvvel.',
   txt: 'Ugyanaz a módszer, mint a hőmérséklet-előrejelzésnél: a <b>klímamodellek változását</b> a saját mért adatainkra tesszük. A <span class="k" style="color:#2fe59a">zöld</span> a mérsékelt, a <span class="k" style="color:#ff5d73">piros</span> a magas kibocsátás, a vonalkák a modellek közötti bizonytalanság (10–90%). A <b>Vízmérleg</b> Székelyudvarhelyre, a <b>Szú</b> és a <b>Tenyészidőszak</b> Csíkszeredára szól.',
@@ -1737,7 +1737,7 @@ SC.push({
       card(C.green, 'Mezőgazdaság', '214 → 224 nap', 'Hosszabb tenyészidőszak Csíkszeredán (1961–90 → 2014–25): több növény érhet be. A fagyos napok száma viszont alig csökkent a medencében, a késő tavaszi fagy veszélye megmaradt.', 'GHCN-Daily'),
       card(C.orange, 'Szárazság', '+20 → −85 mm', 'Székelyudvarhely évi vízmérlege (1961–90 → 2011–23): a kis többletből hiány lett. Nyáron hamarabb kiszárad a talaj, a kaszálók és a burgonya is megérzi.', 'RoCliHom, Thornthwaite-becslés'),
       card('#9be15d', 'Erdő', '2/30 → 9/12', 'Ennyi nyár volt elég meleg két szúnemzedékhez Csíkszeredán (1961–90 → 2014–25). A vízhiánytól legyengült lucos könnyebben megbetegszik, a vihar is könnyebben dönti.', 'saját számítás, GHCN-Daily'),
-      card(C.red, 'Egészség', '3 → 14 hőségnap', 'A 30 °C feletti napok évi száma Csíkszeredán (1961–90 → 2014–25). A hőség az időseket, a kisgyerekeket és a szabadban dolgozókat terheli leginkább.', 'GHCN-Daily'),
+      card(C.red, 'Egészség', '3 → 14 hőségnap', 'A 30 °C feletti napok évi száma Csíkszeredán (1961–90 → 2014–25). A hőség az időseket, a kisgyerekeket és a szabadban dolgozókat terheli leginkább.', 'GHCN-Daily'),
       card(C.cyan, 'Tél és turizmus', '97 → 77 havas nap', 'Évi havas napok a megyében, műholdról (2002–11 → 2016–25). 600 m alatt 56-ról 34-re fogyott, Bögözben 59-ről 28-ra. A sípályák magasabban még tartják a havat.', 'NASA MODIS'),
       card(C.yellow, 'Fűtés és energia', '53 → 31 téli nap', 'Az egész nap fagyos napok száma Csíkszeredán (1961–90 → 2014–25). Enyhébb telek: kevesebb fűtés kell, nyáron viszont egyre több helyen kell árnyék és hűtés.', 'GHCN-Daily'),
     ];
@@ -1824,11 +1824,11 @@ SC.push({
   txt: 'Néhány kérdés a beszélgetéshez. Koppints egy kártyára, és megjelenik hozzá egy adat, amely segít elindulni. Nincs „jó” válasz: a cél a saját helyzetünk végiggondolása.',
   tips: [['gr', 'Forrás', 'Minden szám a szemléltető előző jeleneteiből való.']],
   init(st) {
-    const Q = [['Mit jelent 2050-ben a mi falunknak, ha a hőségnapok száma tovább nő?', 'Csíkszeredán a 30 °C feletti napok száma 1961–1990 óta négyszeresére nőtt.'],
+    const Q = [['Mit jelent 2050-ben a mi falunknak, ha a hőségnapok száma tovább nő?', 'Csíkszeredán a 30 °C feletti napok száma 1961–1990 óta négyszeresére nőtt.'],
       ['Mit vetnénk, mit ültetnénk másképp?', 'A tenyészidőszak hosszabb lett, de a vízmérleg romlik: a nyári aszály gyakoribb lehet.'],
       ['Hogyan lesz a lucosainkból vegyes erdő?', 'Csíkszeredán ma a legtöbb nyár elég meleg két szúnemzedékhez (régen 30-ból 2), és a vízmérleg romlik.'],
       ['Mi lesz a téli turizmussal, ha kevesebb a hó?', 'A műholdas mérés szerint 600 m alatt a havas napok száma 56-ról 34-re fogyott, magasan alig változott.'],
-      ['Mit tehet egy család, egy falu, egy erdőbirtokosság?', 'A 2100-as különbség a két forgatókönyv között Hargita megyében több mint 2,5 °C: ezen a világ döntései múlnak.']];
+      ['Mit tehet egy család, egy falu, egy erdőbirtokosság?', '2090-re a megyében kb. 2,5 °C a különbség a két forgatókönyv között: a kibocsátáson a világ együtt dönt, ehhez a fűtésünk és a közlekedésünk is hozzátesz. Az alkalmazkodás viszont helyben dől el: víz a tájban, vegyes erdő, árnyék a faluban.']];
     const bg = el('div', 'drbg'); bg.innerHTML = `<img src="${ASSETS.hargita_tel}" alt=""><span class="ptag">Fotó · A Madarasi-Hargita télen · Albertistvan, CC BY-SA 4.0, Wikimedia Commons</span>`; st.appendChild(bg);
     const b = el('div', 'kcards qa'); b.innerHTML = Q.map(([q, a], i) => `<button class="kc on" style="--c:${[C.orange, C.green, C.cyan, C.purple, C.yellow][i]}"><b class="kq">${q}</b><p class="ka">${a}</p></button>`).join('');
     b.querySelectorAll('button').forEach(x => x.onclick = () => x.classList.toggle('open')); st.appendChild(b);
