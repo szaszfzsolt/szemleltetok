@@ -105,9 +105,12 @@ A `_keszlet/` mappában vannak a szemléltetők forrásai, amelyekből a kész o
 - A Növényi és állati szövetek szemléltető mikroszkópos fotói a Wikimedia Commonsról, az OpenStax Anatomy & Physiology tankönyvből, a CDC Public Health Image Libraryből és a Cell Image Libraryből származnak (közkincs, CC0, CC BY és CC BY-SA licenccel); a szerző és a licenc minden képnél fel van tüntetve. Az emberi test, a szervek, a kar, a reflexjelenet és a fedőhám, illetve az érzékhám illusztrációi mesterséges intelligenciával (Google Nano Banana) készültek, ezt a képek „MI-illusztráció” címkéje is jelzi.
 
 - A Kertek, gyümölcsösök, gazdaságok szemléltető minden képe (zöldségek, gyümölcsök, háziállatok, a gyümölcsös, a székely porta és a konyha jelenete) mesterséges intelligenciával (Google Nano Banana) készült; a jelenetképeken „MI-illusztráció” címke jelzi. A világtérkép a Natural Earth közkincs országhatáraiból készült.
+- A Globális felmelegedés és annak Hargita megyei hatásai előadás fotói a Wikimedia Commonsról származnak: a Mauna Loa-i obszervatórium (NOAA, közkincs), a rovinari erőmű (Țetcu Mircea Rareș, CC BY-SA 4.0), a Golf-áramlat szimulációja (NASA Goddard Scientific Visualization Studio, közkincs), a betűzőszú és járatai (Gilles San Martin, CC BY-SA 2.0; Tõnu Pani, CC BY-SA 3.0) és a Madarasi-Hargita télen (Albertistvan, CC BY-SA 4.0); a szerző és a licenc minden képnél fel van tüntetve. Az El Niño, az AMOC és a lehetséges következményei, a fiatal driász, a fenékküszöbök, az aszályos és az alkalmazkodó hargitai völgy, valamint a téli eső képei mesterséges intelligenciával (Google Gemini, Nano Banana) készült illusztrációk; ezt a képeken narancs „MI-illusztráció” címke jelzi. A grafikonok nyílt adatokból készültek (NASA GISTEMP, NOAA, Copernicus, ANM RoCliHom, NOAA GHCN-Daily, NASA MODIS, Világbank CCKP, ANM RoCliB, Global Carbon Project), a térképalap a Natural Earth közkincs adataiból.
+
 ## Szerkezet
 - `foldrajz/5-osztaly/` … `foldrajz/8-osztaly/`
 - `biologia/5-osztaly/` … `biologia/8-osztaly/`
+- `foldrajz/felnott/` (felnőtteknek szóló előadás)
 - `latin/`
 
 Új szemléltető: ékezet és szóköz nélküli névvel a megfelelő mappába kerül, és a kezdőlapon (`index.html`) kap egy kártyát.
