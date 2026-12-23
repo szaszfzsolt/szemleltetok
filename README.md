@@ -73,6 +73,8 @@ Kezdőlap: https://szaszfzsolt.github.io/szemleltetok/
 | Biológia | 8. | Evolucionizmus (okostábla, záró csapatversennyel) | `biologia/8-osztaly/evolucionizmus.html` |
 | Biológia | 8. | Evolucionizmus (telefon, egyéni próbával) | `biologia/8-osztaly/evolucionizmus-telefon.html` |
 | Biológia | 8. | Emberelődeink családfája (rövidfilm, 4:44, hanggal) | `biologia/8-osztaly/homo-koponyak-csaladfa/` |
+| Biológia | 6. | A táplálkozás (okostábla, virtuális laborral, záró csapatversennyel) | `biologia/6-osztaly/taplalkozas.html` |
+| Biológia | 6. | A táplálkozás (telefon, egyéni próbával) | `biologia/6-osztaly/taplalkozas-telefon.html` |
 | Biológia | 6. | Növényi és állati szövetek (okostábla, táblavázlatokkal, záró csapatversennyel) | `biologia/6-osztaly/szovetek.html` |
 | Biológia | 6. | Növényi és állati szövetek (telefon, egyéni próbával) | `biologia/6-osztaly/szovetek-telefon.html` |
 | Biológia | 6. | Sejt és szövetek – Jeopardy (okostábla, csapatjáték, 72 kérdés) | `biologia/6-osztaly/sejt-szovetek-jeopardy.html` |
@@ -89,6 +91,7 @@ A `_keszlet/` mappában vannak a szemléltetők forrásai, amelyekből a kész o
 
 ## Képek
 
+- A táplálkozás szemléltető képei (levélmetszet, gázcserenyílás, táj, emésztőrendszer, gyomor, bélbolyhok, tehén, tyúk, harmatfű) mesterséges intelligenciával (Google Nano Banana) készültek, a lapon „MI-illusztráció” címkével. A harmatfű-térkép a Copernicus DEM (ESA) és az OpenStreetMap-közreműködők (ODbL) adataiból készült.
 - Az Evolucionizmus szemléltető fotói a Wikimedia Commonsról származnak (közkincs, CC0, CC BY és CC BY-SA licenccel); a szerző és a licenc a képeknél fel van tüntetve. A kőzettömb, a Hátszegi sziget, Miller, Redi és Pasteur kísérlete, a fakéreg és a lepkék, a havas táj és a nyulak, a Movile-barlang és a Csontok barlangja képei mesterséges intelligenciával (Google Nano Banana) készült illusztrációk; ezt a képeken „MI-illusztráció” címke jelzi. A koponyák az Emberelődeink családfája filmből valók. Románia domborzati térképe a Copernicus DEM (ESA) és az OpenStreetMap-közreműködők adataiból készült. A kérdések a tankönyvek alapján, NotebookLM segítségével készültek, lektorálva.
 - Az Emberelődeink családfája film koponyái MI-vel kiegészített rekonstrukciók, szabad licencű leletfotók alapján (CC0, CC BY-SA); a szerzők és a licencek a film végén és az oldalán szerepelnek. A lábnyomok MI-illusztráció, a szemből látható arc a narrátoré, MI-vel illesztve. A térkép a Natural Earth közkincs adataiból készült.
 - A tantárgyi kis jelek (`ikonok/`: földgömb a földrajzhoz, ugró delfin DNS-hullámmal a biológiához) MI-vel (Google Nano Banana) tervezett, majd kézzel vektorizált és javított saját grafikák. Ezekből készül a favicon, a telefonos ikon és a telefonos fejléc jelvénye.
