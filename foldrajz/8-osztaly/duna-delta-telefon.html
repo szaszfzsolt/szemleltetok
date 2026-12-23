@@ -1236,26 +1236,27 @@ SC.push({
 });
 
 // =====================================================================
-// 02 – Hogyan keletkezett? (tengeröböl → turzás → folyami delta → tengeri delta)
+// 02 – Hogyan keletkezett? (tengeröböl → öbölfejdelta → turzás és limán → tengeri delta; sorrend: Giosan 2006, Vespremeanu-Stroe 2017)
 // =====================================================================
 const KST = [
   ['Tengeröböl', 'Kb. 10 000 éve, a jégkorszak után megemelkedett a Fekete-tenger szintje. A mai Delta helyén tengeröböl alakult ki. Néhány régi szárazulat szigetként állt ki belőle: a Kilia- és a Stipoc-sziget.', C.cyan],
-  ['A turzás elzárja az öblöt', 'A tengeráramlatok homokot hordtak a part mentén, és a Letea–Caraorman vonalában turzást építettek. Ez elzárta az öböl száját: az öböl limánná (elzárt torkolati tóvá) vált.', '#f5dc8c'],
-  ['Folyami delta', 'A Duna hordaléka feltöltötte a limánt. A turzás mögött, a mai Tulcea és a Letea–Caraorman vonal között kialakult a folyami delta.', C.green],
-  ['Tengeri delta', 'A Duna ágai áttörték a turzást, és a hordalékot már közvetlenül a tengerbe vitték. A turzáson túl kezdett épülni a tengeri delta.', C.orange],
+  ['A Duna tölteni kezdi az öblöt', 'Kb. 8000 éve a Duna már építkezett: hordalékából nyugaton, a mai Tulcea felől kezdett kialakulni a folyami delta.', C.green],
+  ['Közben turzás nő', 'A tengeráramlatok homokot hordtak a part mentén, és kb. 6000 éve a Letea–Caraorman vonalában turzást építettek. Az öböl maradéka limánná (elzárt torkolati tóvá) vált, a Duna pedig tovább töltötte.', '#f5dc8c'],
+  ['Kilép a nyílt tengerre', 'Kb. 5000 éve a Duna ágai áttörték a turzást, és a hordalékot már közvetlenül a tengerbe vitték. A turzáson túl kezdett épülni a tengeri delta.', C.orange],
   ['Ma is épül', 'A Delta ma is nő: a Kilia-ág torkolatánál évente 40–80 m-rel nyomul előre a másodlagos delta, a Szent György-ág torkolata előtt pedig a Sacalin-félsziget épül.', C.yellow],
 ];
 const TURZ = [[29.6, 45.4], [29.56, 45.3], [29.5, 45.2], [29.43, 45.1], [29.42, 45.03], [29.5, 44.95], [29.6, 44.9]];
 const MOUTHS = [['Kilia-ág', 29.72, 45.37], ['Szulina-ág', 29.69, 45.16], ['Szent György-ág', 29.6, 44.88]];
 SC.push({
-  g: 0, title: 'Hogyan keletkezett?', short: 'Tengeröböl, turzás, limán; folyami és tengeri delta; ma is épül.',
+  g: 0, title: 'Hogyan keletkezett?', short: 'Tengeröböl, folyami delta, turzás és limán, tengeri delta; ma is épül.',
   txt: 'A Duna-delta az elmúlt kb. <b>10 000 évben</b> keletkezett egy egykori <span class="k">tengeröbölben</span>, a <b>folyó és a tenger közös munkájával</b>. Négy tényező segítette: a Duna <b>nagy mennyiségű hordaléka</b>, a folyó és a tengerfenék <b>enyhe lejtése</b>, a szinte észrevehetetlen <b>árapály</b> (8–12 cm) és a homokot hordó <b>tengeráramlatok</b>. Lépésenként nézd meg!',
   think: [
-    ['Miért mondjuk, hogy a Delta a folyó és a tenger közös műve?', 'A folyó hozza a hordalékot (iszap, homok), és ebből építi a szárazföldet. A tenger áramlatai homokturzásokat raknak le, és ezek zárják el az öblöt. Ha nagy lenne az árapály, a tenger elhordaná a hordalékot: a Fekete-tengeren csak 8–12 cm, ezért a hordalék a torkolatnál marad.'],
-    ['Mi a különbség a folyami és a tengeri delta között?', 'A folyami delta a turzás mögött, az egykori limánban épült fel, a Duna hordalékából. A tengeri delta a Letea–Caraorman turzáson túl, közvetlenül a tengerben épül, ahol a folyó és a tenger is alakítja.'],
+    ['Miért mondjuk, hogy a Delta a folyó és a tenger közös műve?', 'A folyó hozza a hordalékot (iszap, homok), és ebből építi a szárazföldet. A tenger áramlatai homokturzásokat raknak le, és ezek zárták el az öböl száját. Ha nagy lenne az árapály, a tenger elhordaná a hordalékot: a Fekete-tengeren csak 8–12 cm, ezért a hordalék a torkolatnál marad.'],
+    ['Mi a különbség a folyami és a tengeri delta között?', 'A folyami delta a turzás mögött, az egykori öbölben épült fel, a Duna hordalékából. A tengeri delta a Letea–Caraorman turzáson túl, közvetlenül a tengerben épül, ahol a folyó és a tenger is alakítja.'],
+    ['Mi volt előbb: a turzás vagy a feltöltődés?', 'A régebbi könyvek szerint előbb a turzás zárta el az öblöt, és csak utána töltötte fel a Duna. Az újabb kormeghatározások szerint a Duna már a turzás előtt munkához látott.'],
     ['Miért fiatalabb a Delta minden más nagytájnál?', 'Mert csak az utolsó kb. 10 000 évben keletkezett, és ma is épül. A Sacalin-félsziget a 19. században bukkant ki a tengerből: Románia legfiatalabb szárazulata.'],
   ],
-  tip: ['cy', 'Limán és turzás', 'A <span class="w">turzás</span> a part mentén, a tengeráramlatok által lerakott hosszú, keskeny homokhát. A <span class="w">limán</span> egy folyótorkolat elzáródott, tóvá vált része. A Deltában a turzás az öblöt zárta el, és abból lett limán.'],
+  tip: ['cy', 'Limán és turzás', 'A <span class="w">turzás</span> a part mentén, a tengeráramlatok által lerakott hosszú, keskeny homokhát. A <span class="w">limán</span> egy folyótorkolat elzáródott, tóvá vált része. A Deltában a turzás az öböl még fel nem töltött részét zárta el: abból lett limán.'],
   init(st, ct) {
     this.cv = Cv(st); this.step = 0; this.p = 0; this.target = 0; this.et = 0; this.play = false;
     this.pb = playBtn(() => this.space());
@@ -1277,10 +1278,10 @@ SC.push({
     const o = this.cv.fit(), ctx = o.ctx, W = o.w, H = o.h, fs = clamp(W / 52, 13, 21), v = this.v = mapView(W, H, BOX_D, 6), p = this.p, L = (a, b) => v.L(a, b);
     ctx.fillStyle = '#061630'; ctx.fillRect(0, 0, W, H); drawBase(ctx, v);
     // 1) a Delta helyén víz: tenger (öböl), később limán (édesebb, zöldesebb)
-    const lim = clamp(p - 1.2, 0, 1);
+    const lim = clamp((p - 1.3) / .7, 0, 1);
     ctx.save(); polyPath(ctx, v, 'delta'); ctx.fillStyle = `rgb(${Math.round(lerp(22, 40, lim))},${Math.round(lerp(78, 112, lim))},${Math.round(lerp(140, 150, lim))})`; ctx.fill('evenodd'); ctx.restore();
     // 2) feltöltődés: a szárazföld nyugatról kelet felé terjed (Tulcea → turzás → tenger)
-    const f1 = ease(clamp(p - 1.8, 0, 1.1) / 1.1), f2 = ease(clamp(p - 2.8, 0, .9) / .9), f3 = clamp(p - 3.6, 0, .4) / .4;
+    const f1 = p < 1 ? .45 * ease(p) : p < 2 ? lerp(.45, .78, p - 1) : lerp(.78, 1, clamp((p - 2) / .4, 0, 1)), f2 = p < 3 ? .7 * ease(clamp((p - 2.4) / .6, 0, 1)) : lerp(.7, 1, clamp((p - 3) / .6, 0, 1)), f3 = clamp((p - 3.4) / .6, 0, 1);
     const [xT] = L(28.75, 45), [xR] = L(29.5, 45), [xE] = L(29.95, 45);
     const xLand = f2 > 0 ? lerp(xR, xE, f2) : lerp(xT, xR, f1);
     if (f1 > 0) { ctx.save(); ctx.beginPath(); ctx.rect(0, 0, xLand, H); ctx.clip(); polyPath(ctx, v, 'delta'); ctx.clip('evenodd');
@@ -1293,7 +1294,7 @@ SC.push({
     ['chilia', 'stipoc'].forEach(k => fillReg(ctx, v, 'k_' + k, '#c9a46a', p < 2 ? .75 : .3, 1.6, .9));
     if (p < 2.2) { fadeTag(ctx, 1 - clamp((p - 1.8) / .4, 0, 1), 'KILIA-SZIGET', ...L(29.33, 45.33), '#e7c08a', fs * .75); fadeTag(ctx, 1 - clamp((p - 1.8) / .4, 0, 1), 'STIPOC', ...L(29.1, 45.24), '#e7c08a', fs * .75); }
     // turzás (Letea–Caraorman vonal) és a tengeráramlat
-    const tz = clamp(p - .6, 0, 1);
+    const tz = clamp((p - 1.05) / .85, 0, 1);
     if (tz > 0) {
       const P = TURZ.map(q => L(q[0], q[1])), n = Math.max(2, Math.ceil(P.length * ease(tz)));
       ctx.save(); ctx.lineJoin = ctx.lineCap = 'round'; ctx.beginPath(); P.slice(0, n).forEach((q, i) => i ? ctx.lineTo(...q) : ctx.moveTo(...q));
@@ -1305,12 +1306,12 @@ SC.push({
       fadeTag(ctx, Math.min(1, tz * 2) * (p < 3.2 ? 1 : .7), 'TURZÁS', ...L(29.47, 45.22), '#f5dc8c', fs * .85, 'right');
     }
     // folyók: a feltöltődéssel jelennek meg; a tengeri szakasz csak az áttörés után
-    const rk = clamp(p - 1.6, 0, 1);
+    const rk = clamp(p / .5, 0, 1);
     if (rk > 0) { ctx.save(); ctx.beginPath(); ctx.rect(0, 0, Math.max(xLand, xT) + 6, H); ctx.clip();
-      RIVS.forEach(r => { ctx.globalAlpha = r === 'Duna' || r === 'Szeret' || r === 'Prut' ? 1 : rk; drawRiver(ctx, v, r, t, { w: rivW(r), flow: 1 }); }); ctx.restore(); }
+      RIVS.filter(r => !/Kilia|Chilia/i.test(r) || p > 2.5).forEach(r => { ctx.globalAlpha = r === 'Duna' || r === 'Szeret' || r === 'Prut' ? 1 : rk; drawRiver(ctx, v, r, t, { w: rivW(r), flow: 1 }); }); ctx.restore(); }
     else RIVS.filter(r => r === 'Duna' || r === 'Szeret' || r === 'Prut').forEach(r => drawRiver(ctx, v, r, t, { w: rivW(r), flow: 1 }));
     // hordalékcsóva a torkolatoknál
-    if (p > 2.9) { const a = clamp((p - 2.9) / .5, 0, 1);
+    if (p > 2.6) { const a = clamp((p - 2.6) / .4, 0, 1);
       for (const [n, lon, lat] of MOUTHS) { const [x, y] = L(lon, lat), R = fs * (2.2 + 1.2 * f3) * (n === 'Kilia-ág' ? 1.4 : 1);
         const g = ctx.createRadialGradient(x, y, 0, x, y, R); g.addColorStop(0, `rgba(200,170,110,${.75 * a})`); g.addColorStop(1, 'rgba(200,170,110,0)');
         ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, R, -1.6, 1.6); ctx.fill(); } }
@@ -1322,10 +1323,10 @@ SC.push({
       fadeTag(ctx, f3, 'SACALIN-FÉLSZIGET', sx + fs * .8, sy + fs * .6, C.yellow, fs * .75, 'left');
     }
     // feliratok
-    if (p < 1.6) fadeTag(ctx, 1 - clamp((p - 1.2) / .4, 0, 1), 'TENGERÖBÖL', ...L(29.15, 45.12), '#d6f3ff', fs * 1.25);
-    if (p >= 1.2 && p < 2.4) fadeTag(ctx, clamp((p - 1.2) * 3, 0, 1) * (1 - clamp((p - 2) / .4, 0, 1)), 'LIMÁN', ...L(29.15, 45.12), '#d6f3ff', fs * 1.25);
-    if (p >= 2.2) fadeTag(ctx, clamp((p - 2.2) * 2, 0, 1), 'FOLYAMI DELTA', ...L(29.05, 45.16), C.green, fs * .95);
-    if (p >= 3.1) fadeTag(ctx, clamp((p - 3.1) * 2, 0, 1), 'TENGERI DELTA', ...L(29.64, 45.1), C.orange, fs * .9);
+    if (p < 1.6) fadeTag(ctx, 1 - clamp((p - 1.2) / .4, 0, 1), 'TENGERÖBÖL', ...L(lerp(29.15, 29.36, clamp(p, 0, 1)), 45.08), '#d6f3ff', fs * 1.25);
+    if (p >= 1.5 && p < 2.4) fadeTag(ctx, clamp((p - 1.5) * 3, 0, 1) * (1 - clamp((p - 2.05) / .3, 0, 1)), 'LIMÁN', ...L(29.4, 45.07), '#d6f3ff', fs * .9);
+    if (p >= .5) fadeTag(ctx, clamp((p - .5) * 2.5, 0, 1), 'FOLYAMI DELTA', ...L(lerp(28.95, 29.08, clamp(p - 1, 0, 1)), 45.12), C.green, fs * .95);
+    if (p >= 2.6) fadeTag(ctx, clamp((p - 2.6) * 2.5, 0, 1), 'TENGERI DELTA', ...L(29.64, 45.1), C.orange, fs * .9);
     fadeTag(ctx, 1, 'FEKETE-TENGER', ...L(29.82, 44.72), '#6fd6ff', fs * .85);
     town(ctx, v, 'Tulcea', { fs: fs * .75 });
     const sNo = Math.min(4, Math.floor(p + .001));
@@ -1863,7 +1864,7 @@ const TV = [
   ['Kialakulása', C.cyan, [
     'Az elmúlt kb. <b>10 000 évben</b>, egy egykori <b>tengeröbölben</b>',
     'A <b>folyó és a tenger közös munkája</b>: sok hordalék, enyhe lejtés, kicsi árapály (8–12 cm), tengeráramlatok',
-    'Turzás zárta el az öblöt → <b>limán</b> → <b>folyami delta</b>',
+    'A Duna tölteni kezdte az öblöt → <b>folyami delta</b>; közben <b>turzás</b> nőtt az öböl száján, mögötte <b>limán</b>',
     'Az ágak áttörték a turzást → <b>tengeri delta</b>; ma is épül (Kilia: évi 40–80 m, Sacalin-félsziget)'],
     'A Duna-delta Románia legfiatalabb és legalacsonyabb nagytája.'],
   ['A Duna ágai', C.cyan, [
@@ -1989,7 +1990,7 @@ SC.push({
 // a jelenetek sorrendje: 1 hely, 2 keletkezés, 3 ágak, 4 zátonyszigetek, 5 szelvény, 6 tavak, 7 élővilág, 8 ember, 9 talapzat, 10 táblavázlat
 const PHK = [
   s => s.mode === 1 || s.es >= 2 ? 'urkep' : null,
-  s => s.step >= 4 ? 'kilia' : s.step === 1 ? 'issdelta' : null,
+  s => s.step >= 4 ? 'kilia' : s.step === 2 ? 'issdelta' : null,
   s => s.ship || s.sel === 1 ? 'hajo' : s.sel === 0 ? 'kilia' : s.sel === 2 ? 'szentgyorgy' : 'urkep',
   s => s.hit && s.hit.it[0] === 'letea' ? 'lovak' : s.hit && s.hit.it[0] === 'caraorman' ? 'caraorman' : s.hit && s.hit.gk === 'foly' ? 'letea' : s.filt === 'teng' ? 'lovak' : 'kilia',
   s => s.hit && s.hit[1] === 'Nádas, mocsár' ? 'nadas' : s.hit && s.hit[1] === 'Tó' ? 'tavirozsa' : s.hit && s.hit[1].startsWith('Letea') ? 'lovak' : s.hit && s.hit[1] === 'Tengerpart' ? 'szentgyorgy' : 'nadas',
@@ -2035,7 +2036,7 @@ const QB = [
   { s: 1, q: 'Milyen magas a Delta legmagasabb pontja?', o: ['12,4 m', '0,5 m', '124 m', '1240 m'], e: 'A Letea dűnéin mérték.' },
   { s: 1, q: 'Mi volt a mai Delta helyén kb. 10 000 éve?', o: ['Egy tengeröböl', 'Egy magas hegység', 'Egy sivatag', 'Egy vulkán'], e: 'A Duna hordaléka töltötte fel.' },
   { s: 1, q: 'Mi zárta el az egykori tengeröböl száját?', o: ['Egy homokturzás', 'Egy lávafolyás', 'Egy gleccser jégnyelve', 'Egy emberi gát'], e: 'A tengeráramlatok építették: ez a Letea–Caraorman turzás.' },
-  { s: 1, q: 'Mi a limán?', o: ['Egy elzárt folyótorkolatból lett tó', 'Egy hegyi tengerszem', 'Egy vulkáni krátertó', 'Egy mesterséges víztározó'], e: 'Például a Tașaul és a Techirghiol. A Delta helyén az egykori öböl is limánná vált, mielőtt feltöltődött.' },
+  { s: 1, q: 'Mi a limán?', o: ['Egy elzárt folyótorkolatból lett tó', 'Egy hegyi tengerszem', 'Egy vulkáni krátertó', 'Egy mesterséges víztározó'], e: 'Például a Tașaul és a Techirghiol. A Delta helyén az egykori öböl még fel nem töltött része is limánná vált.' },
   { s: 1, q: 'Mi a lagúna?', o: ['Egy turzással elzárt sekély tengeröböl', 'Egy folyó forrásvidéke', 'Egy gleccser vájta hegyi tó', 'Egy karsztbarlang föld alatti tava'], e: 'Például a Razim és a Sinoe.' },
   { s: 1, q: 'Mi Románia legnagyobb természetes tava?', o: ['A Razim', 'A Gorgova', 'A Szent Anna-tó', 'A Snagov'], e: 'A Razim–Sinoe lagúnarendszer része.' },
   { s: 1, q: 'Melyik zátonysziget volt már a Delta kialakulása előtt is szárazföld?', o: ['A Kilia-sziget', 'A Letea-sziget', 'A Caraorman-sziget', 'A Sacalin-félsziget'], e: 'A Kilia-sziget és a Stipoc már a Delta kialakulása előtt is szárazföld volt (kontinentális eredetű).' },
