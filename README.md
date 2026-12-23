@@ -39,6 +39,8 @@ Kezdőlap: https://szaszfzsolt.github.io/szemleltetok/
 | Földrajz | 8. | A Nyugati-alföld (telefon, egyéni próbával) | `foldrajz/8-osztaly/nyugati-alfold-telefon.html` |
 | Földrajz | 8. | A Géta-hátság és a Mehádiai-fennsík (okostábla, táblavázlattal, záró csapatversennyel) | `foldrajz/8-osztaly/geta-mehadia.html` |
 | Földrajz | 8. | A Géta-hátság és a Mehádiai-fennsík (telefon, egyéni próbával) | `foldrajz/8-osztaly/geta-mehadia-telefon.html` |
+| Földrajz | 8. | A Moldvai- és a Dobrudzsai-hátság (okostábla, táblavázlattal, záró csapatversennyel) | `foldrajz/8-osztaly/moldvai-dobrudzsai.html` |
+| Földrajz | 8. | A Moldvai- és a Dobrudzsai-hátság (telefon, egyéni próbával) | `foldrajz/8-osztaly/moldvai-dobrudzsai-telefon.html` |
 | Földrajz | 8. | A Duna-delta (okostábla, táblavázlattal, záró csapatversennyel) | `foldrajz/8-osztaly/duna-delta.html` |
 | Földrajz | 8. | A Duna-delta (telefon, egyéni próbával) | `foldrajz/8-osztaly/duna-delta-telefon.html` |
 | Földrajz | 8. | Földrengés-küldetés (telefon, otthoni önálló munkára, próbával és oklevéllel) | `foldrajz/8-osztaly/romaniai-foldrengesek-kuldetes-telefon.html` |
