@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="hu"><head><!-- iphone-vedelem:start --><script>
+(function(){try{
+var C=window.CanvasRenderingContext2D;
+if(C&&!C.prototype.roundRect)C.prototype.roundRect=function(x,y,w,h,r){r=typeof r==='number'?r:(r&&r.length?(typeof r[0]==='number'?r[0]:0):0);r=Math.max(0,Math.min(r,Math.abs(w)/2,Math.abs(h)/2));
+this.moveTo(x+r,y);this.lineTo(x+w-r,y);this.quadraticCurveTo(x+w,y,x+w,y+r);this.lineTo(x+w,y+h-r);this.quadraticCurveTo(x+w,y+h,x+w-r,y+h);
+this.lineTo(x+r,y+h);this.quadraticCurveTo(x,y+h,x,y+h-r);this.lineTo(x,y+r);this.quadraticCurveTo(x,y,x+r,y);this.closePath();return this;};
+var P=window.Path2D;if(P&&!P.prototype.roundRect&&C)P.prototype.roundRect=C.prototype.roundRect;
+var at=function(i){i=Math.trunc(i)||0;if(i<0)i+=this.length;return this[i];};
+if(!Array.prototype.at)Object.defineProperty(Array.prototype,'at',{value:at,writable:true,configurable:true});
+if(!String.prototype.at)Object.defineProperty(String.prototype,'at',{value:at,writable:true,configurable:true});
+if(!Array.prototype.findLast)Object.defineProperty(Array.prototype,'findLast',{value:function(f,t){for(var i=this.length-1;i>=0;i--)if(f.call(t,this[i],i,this))return this[i];},writable:true,configurable:true});
+if(!Array.prototype.findLastIndex)Object.defineProperty(Array.prototype,'findLastIndex',{value:function(f,t){for(var i=this.length-1;i>=0;i--)if(f.call(t,this[i],i,this))return i;return -1;},writable:true,configurable:true});
+if(!Object.hasOwn)Object.hasOwn=function(o,k){return Object.prototype.hasOwnProperty.call(o,k);};
+if(!window.structuredClone)window.structuredClone=function(v){return v===undefined?v:JSON.parse(JSON.stringify(v));};
+if(!String.prototype.replaceAll)String.prototype.replaceAll=function(a,b){return typeof a==='string'?this.split(a).join(b):this.replace(a,b);};
+}catch(e){}})();
+/* iPhone: a Safari nem enged teljes képernyőt (csak videónál). Ahol nincs rá lehetőség, a teljes képernyős
+   gombokat és a rá buzdító tippeket elrejtjük, hogy a diák ne nyomkodjon hatástalan gombot (2026-11-20). */
+(function(){try{
+var d=document;if(d.fullscreenEnabled||d.webkitFullscreenEnabled)return;
+var de=d.documentElement;de.classList.add('nofs');
+var st=d.createElement('style');st.textContent='html.nofs #bFull,html.nofs #bRotFull,html.nofs #fs,html.nofs #tFs,html.nofs #rotFs,html.nofs #fsTip,html.nofs #phoneTip,html.nofs .fstip,html.nofs [data-fullgo]{display:none!important}';
+(d.head||de).appendChild(st);
+var RX=/teljes\s+k\u00e9perny\u0151/i;
+function rejt(){
+ var bs=d.querySelectorAll('button,a,[role=button]');
+ for(var i=0;i<bs.length;i++){var b=bs[i],t=(b.textContent||'')+' '+(b.getAttribute('aria-label')||'')+' '+(b.getAttribute('title')||'');if(RX.test(t))b.style.display='none';}
+ var w=d.createTreeWalker(d.body,NodeFilter.SHOW_TEXT,null),n,lista=[];
+ while((n=w.nextNode()))if(RX.test(n.nodeValue))lista.push(n);
+ for(var k=0;k<lista.length;k++){var el=lista[k].parentElement;if(!el||el.closest('script,style,button'))continue;
+  // felfelé, amíg a szülő szövege lényegében ugyanaz (ikon + szöveg csomagolók)
+  while(el.parentElement&&el.parentElement!==d.body&&el.parentElement.textContent.trim().length<=el.textContent.trim().length+12)el=el.parentElement;
+  if(el.textContent.trim().length<=220&&!el.querySelector('input,select,textarea'))el.style.display='none';}
+}
+if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',rejt);else rejt();
+setTimeout(rejt,800);
+}catch(e){}})();
+</script><!-- iphone-vedelem:end --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Emberelődeink családfája – rövidfilm</title>
+<style>
+@font-face{font-family:BC;src:url(BarlowCondensed-Bold.ttf)}@font-face{font-family:B;src:url(Barlow-Regular.ttf)}
+*{box-sizing:border-box}body{margin:0;background:#050507;color:#f5f2eb;font:17px/1.5 B,sans-serif}
+main{max-width:1280px;margin:0 auto;padding:18px 16px 40px}
+h1{font:clamp(28px,4vw,46px)/1.1 BC,sans-serif;margin:0}p{margin:.4em 0}.al{color:#a5a5aa;margin-bottom:14px}
+video{display:block;width:100%;max-height:82vh;aspect-ratio:16/9;background:#000;border-radius:8px}
+nav{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 22px}
+button{font:20px/1 BC,sans-serif;color:#f5f2eb;background:#17171c;border:1px solid #3a3a42;border-radius:8px;padding:13px 16px;min-height:44px;cursor:pointer}
+button span{color:#ff9632;margin-right:8px}button:hover,button:focus-visible{border-color:#ff9632;outline:0}
+details{color:#c8c8cc;font-size:15px;border-top:1px solid #26262c;padding-top:12px}summary{cursor:pointer;min-height:32px;color:#f5f2eb}a{color:#3fd3ff}
+</style><!-- kis-jel:start --><link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNiAxNiI+CiAgPGNpcmNsZSBjeD0iOCIgY3k9IjgiIHI9IjgiIGZpbGw9IiMwNjE2MzQiLz4KICA8Y2lyY2xlIGN4PSI4IiBjeT0iOCIgcj0iNi41IiBmaWxsPSIjMWMzMDUxIi8+CiAgPHBhdGggZD0iTTIuNiAxMS42YzEuMi0xLjQgMi40LTEuNCAzLjYgMHMyLjQgMS40IDMuNiAwIDIuNC0xLjQgMy42IDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzNmZDNmZiIgc3Ryb2tlLXdpZHRoPSIxLjEiLz4KICA8cGF0aCBkPSJNMi42IDExLjZjMS4yIDEuNCAyLjQgMS40IDMuNiAwczIuNC0xLjQgMy42IDAgMi40IDEuNCAzLjYgMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMmZlNTlhIiBzdHJva2Utd2lkdGg9IjEuMSIvPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDcuNiA2LjYpIHJvdGF0ZSgtMzApIHNjYWxlKC4yOSkgdHJhbnNsYXRlKC0yMCAwKSI+PHBhdGggZD0iTSA0Mi4wIDYuOCBRIDQwLjUgNS4yIDM5LjAgMy4xIFEgMzcuNSAtMi40IDMyLjAgLTUuMSBRIDI3LjAgLTYuNiAyNC4wIC02LjYgUSAyMy4wIC0xMi40IDE2LjUgLTE0LjQgUSAxOS41IC0xMC4wIDE3LjUgLTYuMiBRIDEwLjAgLTMuOSAzLjAgMC45IFEgLTEuMCAtMC45IC01LjAgLTEuMyBRIC0yLjAgMS41IC0wLjUgMy42IFEgLTIuMCA3LjAgLTQuNSAxMi4wIFEgLTAuNSA4LjAgMy4wIDQuMyBRIDEyLjAgNy4wIDIyLjAgNy4xIFEgMTkuNSA5LjUgMTcuNSAxMi41IFEgMjMuMCA5LjkgMjcuMCA3LjggUSAzNS4wIDguNyAzOS4wIDcuMiBRIDQwLjUgNy4wIDQyLjAgNi44IFoiIGZpbGw9IiM3YWE5ZGMiLz48L2c+CiAgPGNpcmNsZSBjeD0iOCIgY3k9IjgiIHI9IjYuOSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmY4YTFlIiBzdHJva2Utd2lkdGg9IjEuMjUiLz4KPC9zdmc+Cg=="><link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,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"><link rel="apple-touch-icon" href="/szemleltetok/ikonok/biologia-180.png"><meta name="theme-color" content="#071328"><!-- kis-jel:end --></head><body><main>
+<h1>Emberelődeink családfája</h1>
+<p class="al">Rövidfilm, 4:44, hanggal · biológia, 8. osztály</p>
+<video id="film" src="film.mp4" poster="borito.jpg" controls playsinline preload="metadata"></video>
+<nav aria-label="Fejezetek">
+<button data-t="0"><span>1.</span>Lábnyomok a hamuban</button><button data-t="37.6"><span>2.</span>Benépesül a világ</button><button data-t="112.8"><span>3.</span>Ki kinek az őse?</button><button data-t="183"><span>4.</span>Szemtől szembe</button><button data-t="239.1"><span>5.</span>Vissza a lábnyomokhoz</button>
+</nav>
+<details><summary>Források és licencek</summary>
+<p>A koponyák MI-vel kiegészített rekonstrukciók valódi leletek fotói alapján, átdolgozva; a csontszín nem valódi. A köztes alakok elképzeltek.</p>
+<p>Australopithecus afarensis: Senckenberg Múzeum, Frankfurt, fotó: Daderot (CC0). Homo habilis, KNM-ER 1813: Conty (CC BY-SA 3.0), Don Hitchcock, donsmaps.com (CC BY-SA 4.0). Homo erectus és Homo sapiens: MI-kép Thomas Roche fotója alapján (CC BY-SA 2.0). Homo heidelbergensis, Kabwe 1 és maueri állkapocs: Jonathan Cardy, Gerbil (CC BY-SA 3.0). Homo neanderthalensis, La Ferrassie 1: „120”, háttér eltávolítva: Quintucket (CC BY-SA 3.0). Homo floresiensis, LB1: Scailyna (CC BY-SA 4.0).</p>
+<p>A lábnyomok: MI-illusztráció. A szemből látható arc: a narrátor, MI-vel illesztve. Térkép: Natural Earth (közkincs). Évszámok: Smithsonian Human Origins. Agytérfogat: mdpi.com/2673-9461/6/2/12.</p>
+<p>A film licence: CC BY-SA 4.0. Narráció: Szász Ferenc Zsolt.</p></details>
+</main><script>
+var v=document.getElementById('film');document.querySelectorAll('button[data-t]').forEach(function(b){b.onclick=function(){v.currentTime=+b.dataset.t;var p=v.play();if(p&&p.catch)p.catch(function(){});v.scrollIntoView({block:'nearest'})}})
+</script></body></html>

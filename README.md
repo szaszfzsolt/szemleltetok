@@ -56,6 +56,7 @@ Kezdőlap: https://szaszfzsolt.github.io/szemleltetok/
 | Biológia | 8. | A genetikai anyag (telefon, egyéni próbával) | `biologia/8-osztaly/genetikai-anyag-telefon.html` |
 | Biológia | 8. | A genetikai anyag átörökítése (okostábla, záró csapatversennyel) | `biologia/8-osztaly/genetikai-anyag-atorokitese.html` |
 | Biológia | 8. | A genetikai anyag átörökítése (telefon, egyéni próbával) | `biologia/8-osztaly/genetikai-anyag-atorokitese-telefon.html` |
+| Biológia | 8. | Emberelődeink családfája (rövidfilm, 4:44, hanggal) | `biologia/8-osztaly/homo-koponyak-csaladfa/` |
 | Biológia | 6. | Növényi és állati szövetek (okostábla, táblavázlatokkal, záró csapatversennyel) | `biologia/6-osztaly/szovetek.html` |
 | Biológia | 6. | Növényi és állati szövetek (telefon, egyéni próbával) | `biologia/6-osztaly/szovetek-telefon.html` |
 | Biológia | 6. | Sejt és szövetek – Jeopardy (okostábla, csapatjáték, 72 kérdés) | `biologia/6-osztaly/sejt-szovetek-jeopardy.html` |
@@ -72,6 +73,7 @@ A `_keszlet/` mappában vannak a szemléltetők forrásai, amelyekből a kész o
 
 ## Képek
 
+- Az Emberelődeink családfája film koponyái MI-vel kiegészített rekonstrukciók, szabad licencű leletfotók alapján (CC0, CC BY-SA); a szerzők és a licencek a film végén és az oldalán szerepelnek. A lábnyomok MI-illusztráció, a szemből látható arc a narrátoré, MI-vel illesztve. A térkép a Natural Earth közkincs adataiból készült.
 - A tantárgyi kis jelek (`ikonok/`: földgömb a földrajzhoz, ugró delfin DNS-hullámmal a biológiához) MI-vel (Google Nano Banana) tervezett, majd kézzel vektorizált és javított saját grafikák. Ezekből készül a favicon, a telefonos ikon és a telefonos fejléc jelvénye.
 - A Föld mozgásai szemléltető Föld-képei a NASA Blue Marble közkincs felvételei (nappali és éjszakai textúra); a Barlow betűtípus SIL OFL licencű.
 - Az Ázsia éghajlata szemléltető és kifestő térképe a Natural Earth közkincs partvonalaiból készült (world-atlas npm-csomag); fénykép nincs benne. Az éghajlati adatok 1991–2020-as sokéves átlagok (IMD, NOAA, JMA, CMA, NEA, HKO, Pogoda i klimat; a Wikipédia éghajlati tábláiból).
