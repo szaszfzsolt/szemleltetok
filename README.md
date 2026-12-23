@@ -39,6 +39,12 @@ Kezdőlap: https://szaszfzsolt.github.io/szemleltetok/
 | Földrajz | 8. | A Nyugati-alföld (telefon, egyéni próbával) | `foldrajz/8-osztaly/nyugati-alfold-telefon.html` |
 | Földrajz | 8. | A Géta-hátság és a Mehádiai-fennsík (okostábla, táblavázlattal, záró csapatversennyel) | `foldrajz/8-osztaly/geta-mehadia.html` |
 | Földrajz | 8. | A Géta-hátság és a Mehádiai-fennsík (telefon, egyéni próbával) | `foldrajz/8-osztaly/geta-mehadia-telefon.html` |
+| Földrajz | 8. | A Keleti-Kárpátok (okostábla, táblavázlattal, záró csapatversennyel) | `foldrajz/8-osztaly/keleti-karpatok.html` |
+| Földrajz | 8. | A Keleti-Kárpátok (telefon, egyéni próbával) | `foldrajz/8-osztaly/keleti-karpatok-telefon.html` |
+| Földrajz | 8. | A Déli-Kárpátok (okostábla, táblavázlattal, záró csapatversennyel) | `foldrajz/8-osztaly/deli-karpatok.html` |
+| Földrajz | 8. | A Déli-Kárpátok (telefon, egyéni próbával) | `foldrajz/8-osztaly/deli-karpatok-telefon.html` |
+| Földrajz | 8. | A Nyugati-Kárpátok (okostábla, táblavázlattal, záró csapatversennyel) | `foldrajz/8-osztaly/nyugati-karpatok.html` |
+| Földrajz | 8. | A Nyugati-Kárpátok (telefon, egyéni próbával) | `foldrajz/8-osztaly/nyugati-karpatok-telefon.html` |
 | Földrajz | 8. | A Moldvai- és a Dobrudzsai-hátság (okostábla, táblavázlattal, záró csapatversennyel) | `foldrajz/8-osztaly/moldvai-dobrudzsai.html` |
 | Földrajz | 8. | A Moldvai- és a Dobrudzsai-hátság (telefon, egyéni próbával) | `foldrajz/8-osztaly/moldvai-dobrudzsai-telefon.html` |
 | Földrajz | 8. | A Duna-delta (okostábla, táblavázlattal, záró csapatversennyel) | `foldrajz/8-osztaly/duna-delta.html` |
@@ -113,6 +119,7 @@ A `_keszlet/` mappában vannak a szemléltetők forrásai, amelyekből a kész o
 
 - A Kertek, gyümölcsösök, gazdaságok szemléltető minden képe (zöldségek, gyümölcsök, háziállatok, a gyümölcsös, a székely porta és a konyha jelenete) mesterséges intelligenciával (Google Nano Banana) készült; a jelenetképeken „MI-illusztráció” címke jelzi. A világtérkép a Natural Earth közkincs országhatáraiból készült.
 - A Globális felmelegedés és annak Hargita megyei hatásai előadás fotói a Wikimedia Commonsról származnak: a Mauna Loa-i obszervatórium (NOAA, közkincs), a rovinari erőmű (Țetcu Mircea Rareș, CC BY-SA 4.0), a Golf-áramlat szimulációja (NASA Goddard Scientific Visualization Studio, közkincs), a betűzőszú és járatai (Gilles San Martin, CC BY-SA 2.0; Tõnu Pani, CC BY-SA 3.0) és a Madarasi-Hargita télen (Albertistvan, CC BY-SA 4.0); a szerző és a licenc minden képnél fel van tüntetve. Az El Niño, az AMOC és a lehetséges következményei, a fiatal driász, a fenékküszöbök, az aszályos és az alkalmazkodó hargitai völgy, valamint a téli eső képei mesterséges intelligenciával (Google Gemini, Nano Banana) készült illusztrációk; ezt a képeken narancs „MI-illusztráció” címke jelzi. A grafikonok nyílt adatokból készültek (NASA GISTEMP, NOAA, Copernicus, ANM RoCliHom, NOAA GHCN-Daily, NASA MODIS, Világbank CCKP, ANM RoCliB, Global Carbon Project), a térképalap a Natural Earth közkincs adataiból.
+- **A Keleti-, a Déli- és a Nyugati-Kárpátok:** Bâlea-katlan és Bâlea-völgy: Szász Ferenc Zsolt saját felvételei. Wikimedia Commons (vágva): kárfülke a Moldoveanu alatt: xulescu_g, CC BY-SA 2.0; gerinc a Bâlea-tó fölött: Ana Zecheru, CC BY-SA 2.5; Bucura-tó: Gugalcrom123, CC BY 4.0; Nagy-Lala-tó: Danretegan, közkincs; Madarasi-Hargita: Albertistvan, CC BY-SA 4.0; Tordai-hasadék: Cristian Bortes, CC BY 2.0; Aranyosfői-jégbarlang: Beradrian, CC BY-SA 3.0; Pádis: Magda.adgaM, CC BY-SA 3.0.
 
 ## Szerkezet
 - `foldrajz/5-osztaly/` … `foldrajz/8-osztaly/`
