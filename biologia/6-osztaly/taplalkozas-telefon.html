@@ -535,6 +535,7 @@ a.btn svg{position:static!important;width:1.6rem!important;height:1.6rem!importa
 .mkep img{max-width:100%;max-height:62vh;border-radius:.8rem;border:1px solid var(--line2);object-fit:contain}
 .mkep small{font-size:1.05rem;color:var(--dim)}
 .ptag2.aip{background:var(--orange)}
+.talca.etel .eszk{min-width:7rem;min-height:3.2rem;font-size:1.6rem;padding:.2rem .9rem}
 /* ===== Telefonos (fekvő) változat ===== */
 html.phone{font-size:clamp(8px,2.35vh,11px)}
 html.phone #top{height:4.6rem;padding-left:6.2rem;gap:.6rem}
@@ -727,6 +728,7 @@ html.phone .vankep h4{font-size:1.6rem}
 html.phone .vankep .valaszok{gap:.4rem}
 html.phone .mkep img{max-height:52vh}
 @media (orientation:portrait){html.phone .mkep img{max-height:30vh}html.phone .vankep h4{font-size:1.4rem}}
+html.phone .talca.etel .eszk{min-width:4.4rem;min-height:3.4rem;font-size:1.2rem;padding:.1rem .5rem}
 
 /* egyéni (telefonos) záró küldetés */
 html.phone .gtop.solo{grid-template-columns:1fr auto}
@@ -1614,7 +1616,61 @@ SC.push(kiserlet({
   },
 }));
 
-// ---------- 3/5 – Mi mivé bomlik? ----------
+// ---------- 3/5 – Mi van a tányéromon? ----------
+const TAP = [['Fehérje', C.red, 'épít és működtet'], ['Szénhidrát', '#e9f1ff', 'energiát ad'], ['Zsír', C.yellow, 'energiát raktároz, sejteket épít'], ['Vitamin, ásványi só', C.green, 'a működéshez kell'], ['Víz', C.cyan, 'old és szállít']];
+const ETEL = [   // név, tápanyagok (TAP indexei), rajz a (0, 0) köré
+  ['Kenyér', [1], '<path d="M-62 52V-14Q-84 -58 -34 -62H34Q84 -58 62 -14V52Z" fill="#e9c98f" stroke="#a5672c" stroke-width="11" stroke-linejoin="round"/>'],
+  ['Krumpli', [1], '<path d="M-68 8Q-66 -48 -8 -50Q58 -54 70 -4Q72 48 14 52Q-56 58 -68 8Z" fill="#d9b06a" stroke="#93692f" stroke-width="7"/><path d="M-30 -14h9M18 -24h9M30 16h9M-12 26h9" stroke="#93692f" stroke-width="7" stroke-linecap="round"/>'],
+  ['Csirkehús', [0], '<path d="M14 20L62 64" stroke="#f4ead6" stroke-width="20" stroke-linecap="round"/><circle cx="70" cy="58" r="12" fill="#f4ead6"/><circle cx="58" cy="72" r="12" fill="#f4ead6"/><path d="M-66 -28Q-50 -74 0 -62Q46 -46 38 2Q28 42 -18 34Q-72 20 -66 -28Z" fill="#c9793a" stroke="#8a4a1c" stroke-width="7"/><path d="M-44 -30Q-34 -48 -12 -46" stroke="#f0b27c" stroke-width="8" fill="none" stroke-linecap="round"/>'],
+  ['Tojás', [0, 2], '<path d="M-74 4Q-78 -46 -24 -48Q8 -72 44 -44Q82 -22 66 18Q54 58 6 50Q-34 66 -58 40Q-72 28 -74 4Z" fill="#fff" stroke="#cfd8e6" stroke-width="5"/><circle cx="-2" cy="0" r="27" fill="#ffb52e"/>'],
+  ['Sajt', [0, 2], '<path d="M-74 14L52 -52Q76 -28 74 14Z" fill="#ffe08a"/><path d="M-74 14H74V54H-74Z" fill="#f7c648"/><circle cx="-30" cy="34" r="9" fill="#c98f1e"/><circle cx="26" cy="30" r="12" fill="#c98f1e"/><circle cx="36" cy="-16" r="9" fill="#e0ab33"/>'],
+  ['Paszuly', [0, 1], [[-34, -18, -20], [30, -26, 24], [-8, 26, 5]].map(([x, y, r]) => `<g transform="translate(${x} ${y}) rotate(${r})"><path d="M-34 -4Q-32 -28 0 -24Q32 -28 34 -2Q32 22 14 16Q0 8 -14 16Q-32 22 -34 -4Z" fill="#9c3b34" stroke="#5e1d1a" stroke-width="5"/></g>`).join('')],
+  ['Vaj', [2], '<path d="M-68 -16L-40 -44H72L46 -16Z" fill="#fff0ad"/><path d="M46 -16L72 -44V8L46 38Z" fill="#dcb84a"/><path d="M-68 -16H46V38H-68Z" fill="#f8dc78"/>'],
+  ['Dió', [2, 0], '<circle r="54" fill="#b98350" stroke="#6e4520" stroke-width="7"/><path d="M0 -54V54M-14 -30Q-40 -20 -30 2Q-44 22 -16 34M14 -30Q40 -20 30 2Q44 22 16 34" stroke="#6e4520" stroke-width="7" fill="none" stroke-linecap="round"/>'],
+  ['Alma', [1, 3, 4], '<path d="M0 -30Q-26 -54 -52 -34Q-76 -8 -50 36Q-28 68 0 52Q28 68 50 36Q76 -8 52 -34Q26 -54 0 -30Z" fill="#e5484d" stroke="#8f1f26" stroke-width="6"/><path d="M0 -30Q-2 -54 10 -68" stroke="#6e4520" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M8 -54Q30 -78 50 -58Q30 -42 8 -54Z" fill="#2fbf74"/>'],
+  ['Paprika', [3, 4], '<path d="M-34 -36Q-64 -34 -50 8Q-38 60 -6 70Q30 62 44 8Q58 -36 26 -38Q-4 -50 -34 -36Z" fill="#ffd23f" stroke="#b98a12" stroke-width="6"/><path d="M-12 -30Q-20 14 -6 60M12 -32Q24 10 4 58" stroke="#d9a51c" stroke-width="5" fill="none"/><path d="M-4 -42Q-6 -62 10 -72" stroke="#2f9a50" stroke-width="13" fill="none" stroke-linecap="round"/>'],
+  ['Tej', [0, 2, 3, 4], '<path d="M-36 -34L-30 60H30L36 -34Z" fill="#f7faff"/><path d="M-40 -62L-31 62H31L40 -62" fill="none" stroke="#a9c8ee" stroke-width="7" stroke-linejoin="round"/>'],
+  ['Víz', [4], '<path d="M-36 -34L-30 60H30L36 -34Z" fill="#3fa0f0"/><path d="M-40 -62L-31 62H31L40 -62" fill="none" stroke="#a9c8ee" stroke-width="7" stroke-linejoin="round"/>'],
+];
+const HELY = [[-120, -110], [120, -110], [-150, 90], [150, 90], [0, 10]];
+SC.push({
+  g: 2, title: 'Mi van a tányéromon?', short: 'Állítsatok össze egy ebédet, amelyben minden tápanyag megvan!',
+  txt: 'A táplálékban <span class="k">tápanyagok</span> vannak: <b>szerves anyagok</b> (fehérje, szénhidrát, zsír, vitamin) és <b>szervetlen anyagok</b> (víz, ásványi sók). Mindegyiknek más a feladata.',
+  think: [
+    ['Miért nem elég csak kenyeret enni?', 'A kenyér főleg szénhidrátot ad, abból energia lesz. A növekedéshez fehérje is kell, a működéshez pedig vitaminok és ásványi sók.'],
+    ['Mely tápanyagokat nem kell megemészteni?', 'A vizet, az ásványi sókat és a vitaminokat: ezek lebontás nélkül is felszívódnak.'],
+    ['Van-e „rossz” étel ezen a tányéron?', 'Nincs. Mindegyik ad valamit, a változatosság a fontos. Egyetlen étel sem tartalmaz mindent elegendő mennyiségben.'],
+  ],
+  tip: ['cy', 'Tudtad?', 'Csak annak érzed az ízét, ami feloldódik a nyáladban. Töröld szárazra a nyelvedet, és tegyél rá egy kristály cukrot: először semmit sem érzel!'],
+  init(st, ct) {
+    this.st = st; this.t = []; this.tippel = true;
+    st.innerHTML = '<div class="kz"><svg viewBox="0 0 1400 640" preserveAspectRatio="xMidYMid meet"></svg><div class="talca etel"></div><div class="kcap"></div></div>';
+    this.v = voteBox(st, 'Miből van a tested legnagyobb része?', ['Fehérjéből', 'Vízből', 'Zsírból'], 1);
+    this.nb = btn('', () => this.space(), 'o');
+    ct.append(this.nb, btn(I.reset + 'Üres tányér', () => { this.t = []; this.draw(); }), btn('A tippünk', () => { this.tippel = true; this.meg = true; this.draw(); })); this.draw();
+  },
+  space() { if (this.tippel && !this.meg) this.meg = true; else if (this.tippel) this.tippel = false; this.draw(); },
+  draw() {
+    const van = new Set(this.t.flatMap(i => ETEL[i][1]));
+    let h = `<ellipse cx="400" cy="320" rx="330" ry="300" fill="#dfe8f4"/><ellipse cx="400" cy="314" rx="318" ry="288" fill="#fbfdff"/><ellipse cx="400" cy="316" rx="246" ry="220" fill="#e9f0f9"/>`;
+    this.t.forEach((e, i) => { h += `<g transform="translate(${400 + HELY[i][0]} ${310 + HELY[i][1]}) scale(1.12)">${ETEL[e][2]}</g>`; });
+    TAP.forEach(([n, c, sz], i) => {
+      const y = 70 + i * 122, on = van.has(i), T = n === 'Víz' && !this.tippel ? 'test 60–70%-a' : '';
+      h += `<g opacity="${on ? 1 : .42}"><rect x="800" y="${y - 50}" width="580" height="104" rx="18" fill="rgba(10,24,52,.9)" stroke="${c}" stroke-width="${on ? 6 : 3}"/><circle cx="858" cy="${y + 2}" r="28" fill="${on ? c : 'none'}" stroke="${c}" stroke-width="5"/>${on ? `<path d="M845 ${y + 3}L855 ${y + 14}L873 ${y - 9}" stroke="#04101f" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>` : ''}${svgT(910, y - 4, n, 46, c, { a: 'start' })}${svgT(910, y + 36, sz + (T ? ` · a ${T}` : ''), 34, C.text, { a: 'start', w: 600 })}</g>`;
+    });
+    this.st.querySelector('svg').innerHTML = h;
+    const tl = this.st.querySelector('.talca');
+    tl.innerHTML = ETEL.map(([n], i) => `<button class="eszk${this.t.includes(i) ? ' akt' : ''}" data-i="${i}">${n}</button>`).join('');
+    tl.querySelectorAll('button').forEach(b => b.onclick = () => { const i = +b.dataset.i, j = this.t.indexOf(i); if (j >= 0) this.t.splice(j, 1); else if (this.t.length < 5) this.t.push(i); else { b.classList.add('bad'); setTimeout(() => b.classList.remove('bad'), 700); this.st.querySelector('.kcap').innerHTML = 'Tele a tányér! <b>Vegyél le valamit</b>: koppints rá még egyszer.'; return; } this.draw(); });
+    const hi = TAP.filter((_, i) => !van.has(i)).map(q => q[0].toLowerCase());
+    this.st.querySelector('.kcap').innerHTML = !this.t.length ? 'Koppintsatok az ételekre! <b>Legfeljebb öt</b> fér a tányérra.' : hi.length ? `Még hiányzik: <b>${hi.join('; ')}</b>.` : '<b>Minden tápanyag megvan!</b> Össze tudtok állítani egy másikat is?';
+    this.v.el.querySelectorAll('.opt').forEach(b => b.classList.remove('ok', 'no'));
+    if (this.tippel) { this.v.show(); if (this.meg) this.v.reveal('Vízből: a tested 60–70%-a víz.'); } else this.v.hide();
+    this.nb.innerHTML = (this.tippel ? (this.meg ? 'Terítsünk meg!' : 'Nézzük meg!') : 'Rakjátok tele a tányért!') + I.next; this.nb.disabled = !this.tippel;
+  },
+});
+
+// ---------- 3/6 – Mi mivé bomlik? ----------
 SC.push(valaszto({ gombok: [['Szőlőcukorrá', '#e9f1ff'], ['Aminosavakká', C.red], ['Zsírsavakká és glicerinné', C.yellow], ['Nem kell megemészteni', C.cyan]], sorok: [
   ['A kenyér keményítője', 0, 'A keményítő szénhidrát. A nyál-amiláz kezdi bontani, és a bontása a vékonybélben fejeződik be.'],
   ['A csirkemell fehérjéje', 1, 'A fehérjék bontása a gyomorban kezdődik.'],
@@ -1633,6 +1689,7 @@ SC.push(valaszto({ gombok: [['Szőlőcukorrá', '#e9f1ff'], ['Aminosavakká', C.
 SC.push(tablavazlat('Az ember emésztése', [
   '<b>Tápcsatorna:</b> szájüreg → garat → nyelőcső → gyomor → vékonybél → vastagbél.',
   '<b>Járulékos mirigyek:</b> nyálmirigyek (nyál), máj (epe), hasnyálmirigy (hasnyál).',
+  '<b>Tápanyagok:</b> fehérje (épít), szénhidrát (energia), zsír (energia, raktár), vitamin, víz, ásványi sók.',
   '<b>Emésztés:</b> mechanikai (aprítás), fizikai (oldódás), vegyi (enzimek).',
   'keményítő → <b>szőlőcukor</b>; fehérje → <b>aminosavak</b>; zsír → <b>zsírsavak + glicerin</b>',
   '<b>Felszívódás:</b> a vékonybél bolyhain át a vérbe és a nyirokba.',
@@ -1715,7 +1772,49 @@ SC.push(kiserlet({
   },
 }));
 
-// ---------- 4/3 – Milyen hosszú a bele? ----------
+// ---------- 4/3 – Öt száj, öt módszer (halak, kétéltűek, hüllők; pelikán, bálna) ----------
+const fogsor = (x1, y1, x2, y2, n, m, col = '#fff') => { let g = ''; const dx = (x2 - x1) / n, dy = (y2 - y1) / n, L = Math.hypot(dx, dy), nx = -dy / L * m, ny = dx / L * m; for (let i = 0; i < n; i++) { const a = x1 + dx * i, b = y1 + dy * i; g += `M${a.toFixed(0)} ${b.toFixed(0)}L${(a + dx / 2 + nx).toFixed(0)} ${(b + dy / 2 + ny).toFixed(0)}L${(a + dx).toFixed(0)} ${(b + dy).toFixed(0)}Z`; } return `<path d="${g}" fill="${col}" stroke="#8fa0b5" stroke-width="2"/>`; };
+const hal = (x, y, s, c) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-50 0Q-10 -34 44 0Q-10 34 -50 0Z" fill="${c}"/><path d="M-44 0L-80 -26V26Z" fill="${c}"/><circle cx="24" cy="-5" r="5" fill="#04101f"/></g>`;
+const SZAJ = {
+  capa: () => `<ellipse cx="420" cy="340" rx="430" ry="300" fill="#1d5c96" opacity=".35"/><path d="M130 190L236 30Q262 110 330 160Z" fill="#5d7088"/><path d="M0 250Q240 120 520 190Q690 226 790 306Q710 332 640 330L455 380L610 478Q500 530 380 528Q180 540 0 500Z" fill="#6f8399"/><path d="M0 420Q220 476 455 400L610 478Q500 530 380 528Q180 540 0 500Z" fill="#dfe7ef"/><path d="M640 330L455 380L610 478Q560 400 640 330Z" fill="#6b1f2a"/>` +
+    fogsor(476, 392, 604, 473, 9, -24, '#e4ebf3') + fogsor(468, 376, 640, 330, 11, 28) + `<circle cx="560" cy="268" r="17" fill="#04101f"/><circle cx="565" cy="263" r="5" fill="#fff"/><path d="M250 270Q222 330 250 400M290 268Q262 330 290 402M330 268Q302 330 330 402M370 270Q342 330 370 400" stroke="#42556c" stroke-width="9" fill="none" stroke-linecap="round"/>` + `<g>${hal(800, 420, .7, C.orange)}<animateTransform attributeName="transform" type="translate" values="0 0;14 -18;0 0;14 16;0 0" dur="2.4s" repeatCount="indefinite"/></g>`,
+  beka: () => `<ellipse cx="330" cy="610" rx="330" ry="46" fill="#1f7a45"/><path d="M110 590Q80 390 250 318Q320 262 420 282Q530 292 580 362L462 392L560 408Q520 456 440 462Q452 540 430 592Z" fill="#4fae4a" stroke="#1f6b35" stroke-width="7" stroke-linejoin="round"/><path d="M462 392L560 408Q520 456 440 462Q452 540 430 592H330Q400 480 462 392Z" fill="#d9ecae"/><path d="M110 590Q90 470 210 452Q320 460 290 560Q270 596 200 596H330" fill="#3f963e" stroke="#1f6b35" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/><path d="M400 470Q440 540 420 594H490" stroke="#3f963e" stroke-width="28" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="410" cy="282" r="44" fill="#4fae4a" stroke="#1f6b35" stroke-width="7"/><circle cx="416" cy="280" r="28" fill="#ffd23f"/><ellipse cx="418" cy="280" rx="20" ry="9" fill="#04101f"/><g fill="#2f8a3a"><ellipse cx="230" cy="380" rx="26" ry="18"/><ellipse cx="310" cy="352" rx="22" ry="14"/><ellipse cx="180" cy="430" rx="20" ry="16"/></g>
+    <path d="M545 392Q680 380 800 232" pathLength="1" stroke="#ff8fa3" stroke-width="22" fill="none" stroke-linecap="round" stroke-dasharray="1 1.2" stroke-dashoffset="1"><animate attributeName="stroke-dashoffset" values="1;1;0;0;1;1" keyTimes="0;.35;.42;.5;.62;1" dur="3s" repeatCount="indefinite"/></path>
+    <g><g transform="translate(806 226)"><ellipse rx="20" ry="12" fill="#1a2233"/><circle cx="-20" r="9" fill="#8b2f36"/><path d="M0 -8Q14 -36 32 -22Q22 -6 0 -8Z" fill="#cfe0f7" opacity=".85"/></g><animateTransform attributeName="transform" type="translate" values="0 0;0 0;0 0;-255 166;-255 166;0 0" keyTimes="0;.42;.5;.62;.99;1" dur="3s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;.62;.63;.96;1" dur="3s" repeatCount="indefinite"/></g>`,
+  kigyo: () => { const d = 'M690 240Q560 200 470 300Q390 400 250 340Q90 280 120 440Q160 590 400 560Q600 530 740 610'; return `<path d="${d}" stroke="#4e5c22" stroke-width="82" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" stroke="#93a845" stroke-width="68" fill="none" stroke-linecap="round" stroke-linejoin="round"/><ellipse rx="74" ry="54" fill="#93a845" stroke="#4e5c22" stroke-width="7"><animateMotion dur="8s" repeatCount="indefinite" rotate="auto" keyPoints="0.03;0.42" keyTimes="0;1" calcMode="linear" path="${d}"/></ellipse><path d="${d}" stroke="#4e5c22" stroke-width="26" fill="none" stroke-dasharray="26 40" opacity=".75"/><path d="M640 196Q720 160 786 214Q812 246 780 278Q716 304 640 280Z" fill="#93a845" stroke="#4e5c22" stroke-width="7" stroke-linejoin="round"/><circle cx="738" cy="214" r="13" fill="#ffd23f"/><ellipse cx="738" cy="214" rx="4" ry="11" fill="#04101f"/><path d="M796 256Q750 268 690 262" stroke="#4e5c22" stroke-width="5" fill="none"/><g><path d="M796 250H838L862 236M838 250L862 266" stroke="${C.red}" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><animateTransform attributeName="transform" type="translate" values="0 0;-60 0;0 0;0 0" keyTimes="0;.12;.24;1" dur="1.8s" repeatCount="indefinite"/></g>`; },
+  pelikan: () => `<path d="M60 610Q30 430 190 400Q330 390 330 260Q330 150 430 146Q520 146 530 226Q470 250 452 300Q430 420 400 480Q360 600 240 616Z" fill="#f4f7fb" stroke="#b9c6d6" stroke-width="6" stroke-linejoin="round"/><path d="M80 560Q170 470 330 470Q300 580 180 606Q100 616 80 560Z" fill="#5b6a7f"/><path d="M500 262Q600 590 760 420Q812 356 836 300Z" fill="#f2a24a" stroke="#c4741e" stroke-width="6" stroke-linejoin="round"/>${`<g opacity=".55">${hal(640, 380, 1.1, '#5d7aa0')}${hal(700, 340, .8, '#5d7aa0')}</g>`}<path d="M500 214Q660 224 838 288Q846 304 830 306L500 264Z" fill="#f7c65b" stroke="#c4741e" stroke-width="6" stroke-linejoin="round"/><circle cx="466" cy="206" r="15" fill="#04101f"/><circle cx="471" cy="201" r="4" fill="#fff"/><path d="M350 160Q300 150 280 180M356 176Q310 176 296 206" stroke="#b9c6d6" stroke-width="7" fill="none" stroke-linecap="round"/>`,
+  balna: nyito => { let sz = ''; for (let i = 0; i <= 26; i++) { const t = i / 26, x = 330 + t * 420, y = 392 - Math.sin(t * 1.5) * 104; sz += `M${x.toFixed(0)} ${y.toFixed(0)}L${(x - 14).toFixed(0)} ${(y + 150 - t * 70).toFixed(0)}`; } const R = rng(4); let kr = ''; for (let i = 0; i < 16; i++) { const y = 380 + R() * 150, x = 560 + R() * 130; kr += `<g><path d="M-13 0Q0 -12 13 0Q4 8 -13 0Z" fill="${C.orange}"/><animateMotion dur="3.4s" begin="-${(R() * 3.4).toFixed(2)}s" repeatCount="indefinite" path="M${(840 + R() * 40).toFixed(0)} ${(y + 20).toFixed(0)}L${x.toFixed(0)} ${y.toFixed(0)}"/></g>`; }
+    return `<ellipse cx="420" cy="380" rx="440" ry="320" fill="#1d5c96" opacity=".35"/><path d="M300 420Q560 660 826 560Q740 720 420 716Q160 712 0 650V430Z" fill="#6f8fb0" stroke="#2f4a68" stroke-width="6" stroke-linejoin="round"/><path d="M0 520Q240 560 470 700M0 570Q200 600 390 712M0 476Q300 520 580 692M250 460Q460 620 690 650" stroke="#4a6a8c" stroke-width="6" fill="none"/><path d="M300 420Q560 660 826 560Q600 560 330 400Z" fill="#8a3a4a"/><path d="${sz}" stroke="#e0cb98" stroke-width="10" stroke-linecap="round"/><path d="M0 170Q300 80 640 186Q760 226 800 290Q560 262 330 400L300 426L0 440Z" fill="#46688c" stroke="#2f4a68" stroke-width="6" stroke-linejoin="round"/><circle cx="262" cy="372" r="13" fill="#04101f"/><circle cx="266" cy="368" r="4" fill="#fff"/>${nyito ? '' : kr}`; },
+};
+SC.push(kiserlet({
+  tipp: { q: 'A kék bálna a Föld legnagyobb állata. Mivel táplálkozik?', opts: ['Cápákkal', 'Apró rákokkal', 'Tengeri növényekkel'], ok: 1, msg: 'Néhány centis rákokkal: naponta több tonnát szűr ki a vízből.' },
+  lep: [
+    { cap: 'Öt gerinces, öt különböző száj. <b>Melyik mit ehet?</b> Nézzétek meg a szájukat!' },
+    { g: 'Halak: a cápa', cap: 'A halaknak <b>sok egyforma foguk</b> van. A legtöbbjük nem rág vele, hanem <b>megragadja</b> a zsákmányt.' },
+    { g: 'Kétéltűek: a béka', cap: 'A béka <b>hosszú, ragacsos nyelve</b> egy szempillantás alatt kicsapódik, és behúzza a rovart.' },
+    { g: 'Hüllők: a kígyó', cap: 'A kígyó <b>egészben nyeli le</b> a zsákmányt. Nézzétek, hogyan csúszik végig a testén!' },
+    { g: 'Madarak: a pelikán', cap: 'A pelikán <b>csőrzacskójával</b> merít a vízből, akár egy merőhálóval. A vizet kiengedi, a halat lenyeli.' },
+    { vote: 1 },
+    { cap: 'A kék bálnának foga sincs. A felső állkapcsáról <b>szilák</b> lógnak: ezeken átfolyik a víz, de a rákok <b>fennakadnak</b>.' },
+  ],
+  rajz: k => {
+    const K = [null, 'capa', 'beka', 'kigyo', 'pelikan', null, 'balna'][k];
+    if (!K) return [['capa', 20, 30, 'cápa'], ['beka', 490, 30, 'béka'], ['kigyo', 960, 30, 'kígyó'], ['pelikan', 230, 390, 'pelikán'], ['balna', 740, 390, 'bálna']].map(([q, x, y, n]) => `<g transform="translate(${x} ${y}) scale(.44)">${SZAJ[q](1)}</g>` + svgT(x + 190, y + 358, n, 44, C.orange)).join('');
+    const S = { capa: ['Halak', ['Nincs nyálmirigyük:', 'a víz úgyis síkossá teszi', 'a falatot.', '', 'A cápa kihulló fogai helyére', 'élete végéig újak nőnek.']], beka: ['Kétéltűek', ['Együregű gyomruk van.', 'A bél a kloákába nyílik.', '', 'A béka nyelve elöl nőtt le,', 'ezért tudja messzire', 'kicsapni.']], kigyo: ['Hüllők', ['A villás nyelv szagokat', 'gyűjt a levegőből.', '', 'A kígyó állkapcsa nagyon', 'tágra nyílik, így a fejénél', 'nagyobb állatot is lenyel.']], pelikan: ['Madarak', ['Nincs foguk, a csőrük', 'elárulja a táplálékukat.', '', 'gólya: csipesz', 'sas: kampó', 'veréb: magtörő']], balna: ['Emlősök', ['A bálna emlős, nem hal!',  '', 'A szila szaruból van,', 'mint a körmöd.', '', 'narancs: apró rákok (krill)']] }[K];
+    return SZAJ[K]() + svgT(900, 170, S[0], 72, C.orange, { a: 'start' }) + sorok(900, 260, S[1], 44);
+  },
+  adat: {
+    g: 3, title: 'Öt száj, öt módszer', short: 'Cápa, béka, kígyó, pelikán, bálna.',
+    txt: 'Az állat szája olyan, mint egy <b>szerszám</b>: ahhoz illik, amit eszik. Halak, kétéltűek, hüllők, madarak és emlősök: <b>ki hogyan szerzi meg a falatot?</b>',
+    think: [
+      ['Miért nem kell a halnak nyál?', 'A nyál síkossá teszi a falatot, hogy könnyebb legyen lenyelni. A vízben ez magától megtörténik.'],
+      ['Miért elég a kígyónak ritkán ennie?', 'Egyszerre nagy zsákmányt nyel le, és lassan emészti meg. Hidegvérű (változó testhőmérsékletű) állat, ezért kevesebb energiára van szüksége, mint egy ugyanakkora emlősnek.'],
+      ['Melyik konyhai eszköz hasonlít a szilákhoz?', 'A tésztaszűrő: a víz átfolyik rajta, a tészta fennmarad.'],
+    ],
+  },
+}));
+
+// ---------- 4/4 – Milyen hosszú a bele? ----------
 const BEL = [{ n: 'Ragadozó', c: C.red, t: .4, k: 6, sz: '3–6' }, { n: 'Növényevő', c: C.green, t: 1.5, k: 28, sz: '20–28' }];
 SC.push(kiserlet({
   tipp: { q: 'Milyen hosszú egy 1,5 méteres növényevő vékonybele?', opts: ['Kb. 4 méter', 'Kb. 15 méter', 'Akár 42 méter'], ok: 2, msg: '1,5 m × 28 = 42 m.' },
@@ -1770,6 +1869,7 @@ SC.push(tablavazlat('A gerincesek emésztése', [
   '<b>Ragadozó emlősök:</b> nagy szemfog, együregű gyomor, rövid bél.',
   '<b>Kérődzők:</b> bendő → recésgyomor → száj → levelesgyomor → oltógyomor.',
   '<b>Rágcsálók:</b> folyton növő metszőfogak, nagy vakbél.',
+  '<b>Kék bálna:</b> nincs foga, szilákkal szűri ki a vízből az apró rákokat.',
   '<b>Vékonybél:</b> ragadozó 3–6×, növényevő 20–28× a testhossz.',
 ], {
   g: 3, title: 'Táblavázlat', short: 'Ezt írjuk a füzetbe.',
