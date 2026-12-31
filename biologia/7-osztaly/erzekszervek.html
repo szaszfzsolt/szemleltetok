@@ -562,7 +562,7 @@ h1.hero{font-size:5.8rem}
     <div class="chips">
       <div class="chip" style="--c:var(--cyan)"><i></i>Látható fény: <b>390–770 nm</b></div>
       <div class="chip" style="--c:var(--orange)"><i></i>Szemgolyó: <b>Ø ≈ 2,5 cm</b></div>
-      <div class="chip" style="--c:var(--green)"><i></i>Közelpont: <b>15–20 cm</b> · távolpont: <b>6 m</b></div>
+      <div class="chip" style="--c:var(--green)"><i></i>Közelpont: <b>15–20 cm</b> · távolpont: <b>végtelen</b></div>
       <div class="chip" style="--c:var(--blue)"><i></i>Az információk <b>több mint 90%-a</b> látással érkezik</div>
     </div>
     <div class="sect">Jelenetek</div>
@@ -592,7 +592,7 @@ h1.hero{font-size:5.8rem}
         <button class="on" data-v="">Mind</button>
         <button data-v="bur">Burkok</button>
         <button data-v="fen">Fénytörő közegek</button>
-        <button data-v="kie">Kiegészítők</button>
+        <button data-v="kie">Érhártya eleje</button>
       </div>
     </div>
     <button class="btn" data-next>Tovább <svg><use href="#i-arrow"/></svg></button>
@@ -1261,7 +1261,7 @@ function makeTongue(parent,marks,seed){
 const THINK={
   sz1:[["Melyik a szem első fénytörő közege?","A szaruhártya."],["Hol nincsenek a retinán fényérzékelő sejtek (csapok és pálcikák)?","A vakfoltban, a látóideg kilépési helyén. Az ide eső képrészletet nem látjuk."],["Hol keletkezik a legélesebb kép?","A sárgafolton, mert itt a csapok vannak túlsúlyban."]],
   sz2:[["Milyen kép keletkezik a retinán?","Valódi, kicsinyített és fordított. Az agy dolgozza fel úgy, hogy a világot a megszokott módon érzékeljük."],["Mi a különbség a csapok és a pálcikák között?","A csapok erős fényben működnek, ezekkel látjuk a színeket. A pálcikák gyenge fényben működnek, velük csak fekete-fehéren látunk."],["Mi történik, ha a bal látóideg, illetve ha a bal látóhuzal sérül?","A bal látóideg sérülésekor a bal szemmel nem látunk. A bal látóhuzal sérülésekor mindkét szem látóterének jobb fele kiesik, mert a látóidegek részben kereszteződnek."]],
-  sz3:[["Mi történik a lencsével, ha közelre nézünk?","A sugárizom összehúzódik, a függesztőrostok ellazulnak, és a lencse domborúbb lesz."],["Miért szűkül a pupilla erős fényben?","A pupillareflex szabályozza a szembe jutó fény mennyiségét. Erős fényben a pupilla összeszűkül, gyenge fényben kitágul."],["Mit jelent a közelpont és a távolpont?","A közelpont a legközelebbi, a távolpont a legtávolabbi pont, amelyet még élesen látunk (15–20 cm, illetve 6 m)."]],
+  sz3:[["Mi történik a lencsével, ha közelre nézünk?","A sugárizom összehúzódik, a függesztőrostok ellazulnak, és a lencse domborúbb lesz."],["Miért szűkül a pupilla erős fényben?","A pupillareflex szabályozza a szembe jutó fény mennyiségét. Erős fényben a pupilla összeszűkül, gyenge fényben kitágul."],["Mit jelent a közelpont és a távolpont?","A közelpont a legközelebbi, a távolpont a legtávolabbi pont, amelyet még élesen látunk. Az egészséges szem közelpontja 15–20 cm, távolpontja a végtelenben van: kb. 6 m-en túl már nem kell alkalmazkodnia."]],
   sz4:[["Miért látja életlenül a távoli tárgyakat a rövidlátó?","Mert szemgolyójának tengelye túl hosszú: a kép a retina előtt keletkezik. Szórólencsével (homorú, bikonkáv) korrigálható."],["Miért távollátó az, akinek rövid a szemgolyója?","Mert a kép a retina mögött keletkezne. Gyűjtőlencsével (domború, bikonvex) korrigálható."],["Hogyan védjük a szemünket olvasáskor?","Legalább 30 cm olvasótávolsággal és jó megvilágítással."]],
   ny1:[["Melyik szemölcstípus nem ízlelő, hanem tapintó szerepű?","A fonal alakú szemölcs. Ez borítja a legnagyobb felületet, de az ízlelésben nincs szerepe."],
        ["Hol találhatók a körülárkolt szemölcsök?","A nyelvgyökön, V alakban. Ezeket az ízlelőszemölcsöket árok veszi körül."],
@@ -1399,14 +1399,14 @@ SC.ny2.tick=t=>{
 
 /* ================= 3. jelenet: alapízek, tévhit ================= */
 const TASTE={
-  edes:{n:"Édes",c:"#ff7ab6",ex:"cukor, méz, érett gyümölcs",th:"1/10"},
-  sos:{n:"Sós",c:"#cfe3ff",ex:"konyhasó",th:"1/10"},
-  savanyu:{n:"Savanyú",c:"#d6f04a",ex:"citrom, ecet, savanyú káposzta",th:"9/1000"},
-  keseru:{n:"Keserű",c:"#b388ff",ex:"kávé, grépfrút, sok gyógynövény",th:"8/100 000"},
-  umami:{n:"Umami",c:"#ff8a1e",ex:"húsleves, sajt, paradicsom",th:null}
+  edes:{n:"Édes",c:"#ff7ab6",ex:"cukor, méz, érett gyümölcs",th:"0,01"},
+  sos:{n:"Sós",c:"#cfe3ff",ex:"konyhasó",th:"0,01"},
+  savanyu:{n:"Savanyú",c:"#d6f04a",ex:"citrom, ecet, savanyú káposzta",th:"0,0009"},
+  keseru:{n:"Keserű",c:"#b388ff",ex:"kávé, grépfrút, sok gyógynövény",th:"0,000008"},
+  umami:{n:"Umami",c:"#ff8a1e",ex:"húsleves, sajt, paradicsom",th:"0,0007"}
 };
 // az ízküszöb érzékenysége (log. skála): 1/küszöb
-const SENS={edes:.1,sos:.1,savanyu:.009,keseru:.00008};
+const SENS={edes:.01,sos:.01,savanyu:.0009,keseru:.000008,umami:.0007};
 const sensW=k=>SENS[k]?Math.round(Math.log10(1/SENS[k])/Math.log10(1/SENS.keseru)*100):0;
 const svg3=$("#ny3svg");
 const defs3=el("defs",{},svg3);
@@ -1456,8 +1456,8 @@ function setNy3(k){
      <div class="row"><small>Például</small><span>${t.ex}</span></div>
      <div class="row"><small>A régi térkép szerint</small><span>${k==="umami"?"ezt az ízt nem ismerte.":"csak a nyelv egy részén érezhető."} <b>Valójában az egész nyelven.</b></span></div></div>`
     :`<div class="pinfo"><h3><span class="dot"></span>Öt alapíz</h3><div class="row"><span>Édes, sós, savanyú, keserű és az <b>umami</b> („finom íz”). Válassz egyet, és nézd meg a nyelvet!</span></div></div>`)
-   +`<div class="row" style="border-top:1px solid var(--line);padding-top:.6rem;margin-top:.5rem"><small style="font-family:var(--font-head);letter-spacing:.2em;text-transform:uppercase;color:var(--dim);font-size:.85rem">Ízküszöb (tankönyvi adat)</small></div>
-     <div class="bars">${bars}</div><div class="hint">Minél kisebb a küszöb, annál hígabb oldatban érezzük az ízt.</div>`;
+   +`<div class="row" style="border-top:1px solid var(--line);padding-top:.6rem;margin-top:.5rem"><small style="font-family:var(--font-head);letter-spacing:.2em;text-transform:uppercase;color:var(--dim);font-size:.85rem">Ízküszöb (mol/l)</small></div>
+     <div class="bars">${bars}</div><div class="hint">Minél kisebb a küszöb, annál hígabb oldatban érezzük az ízt. Közelítő értékek répacukorral, konyhasóval, sósavval, kininnel és glutamáttal mérve.</div>`;
 }
 $$("#ny3sel button").forEach(b=>b.onclick=()=>setNy3(sel3===b.dataset.v?"":b.dataset.v));
 SC.ny3.enter=()=>{first3=false;setNy3("")};
@@ -1581,7 +1581,7 @@ makeHubEye();
 function makeHubEye(){drawEye($("#hubEye"))}
 
 /* ---------- 1. jelenet: a szem felépítése ---------- */
-const GRPN={bur:"Burkok",fen:"Fénytörő közegek",kie:"Kiegészítő részek"};
+const GRPN={bur:"Burkok",fen:"Fénytörő közegek",kie:"Az érhártya elülső része"};
 // [id, név, csoport, szín, horgony x,y, felirat x,y, igazítás, hol, szerep]
 const PARTS=[
  ["ing","Ínhártya","bur","#eef5ff",450,130,450,100,"middle","A szemgolyó külső, fehér burka (szemfehérje).","Védi a szemgolyót, és formát ad neki. Elöl átmegy az átlátszó szaruhártyába."],
@@ -1621,7 +1621,7 @@ function setSz1(){
   else box.innerHTML=`<div class="pinfo"><h3><span class="dot"></span>A szemgolyó részei</h3>
     <div class="row"><small>Három burok</small><span><b>ínhártya</b>, <b>érhártya</b>, <b>ideghártya</b> (retina).</span></div>
     <div class="row"><small>Fénytörő közegek</small><span><b>szaruhártya</b>, <b>csarnokvíz</b>, <b>lencse</b>, <b>üvegtest</b>.</span></div>
-    <div class="row"><small>Kiegészítők</small><span><b>sugártest</b>, <b>szivárványhártya</b> és <b>pupilla</b>.</span></div></div>`;
+    <div class="row"><small>Az érhártya elülső része</small><span><b>sugártest</b> és <b>szivárványhártya</b>; ennek nyílása a <b>pupilla</b>.</span></div></div>`;
 }
 esv1.addEventListener("click",e=>{const t=e.target.closest("[data-p]");if(!t)return;selG="";selP=selP===t.dataset.p?"":t.dataset.p;setSz1()});
 $$("#sz1sel button").forEach(b=>b.onclick=()=>{selP="";selG=b.dataset.v;setSz1()});
@@ -1629,7 +1629,7 @@ SC.sz1.enter=()=>{selP="";selG="";setSz1()};
 
 /* ---------- 2. jelenet: a kép keletkezése ---------- */
 const ST2=[
-  ["A fény megtörik","A fény a <b>fénytörő közegeken</b> áthaladva <b>háromszor megtörik</b> (szaruhártya, csarnokvíz, lencse, üvegtest). A fénysugarak összetartóvá válnak."],
+  ["A fény megtörik","A fény a <b>fénytörő közegeken</b> (szaruhártya, csarnokvíz, lencse, üvegtest) áthaladva <b>többször megtörik</b>, legerősebben a szaruhártyán. A fénysugarak összetartóvá válnak."],
   ["Fordított kép","A <b>sárgafolt</b> környékén valódi, <b>kicsinyített, fordított</b> kép keletkezik. A retinán a kép tehát fejjel lefelé van."],
   ["Fotoreceptorok","A fotoreceptorok pigmentjei a fény hatására idegimpulzust keltenek. <b>Csapok:</b> erős fény, nappali és színlátás (vörös, zöld, kék). <b>Pálcikák:</b> gyenge fény, éjszakai, fekete-fehér látás."],
   ["Látópálya","A <b>látóideg</b> az agyba vezet. A látóidegek <b>részben kereszteződnek</b>, majd a látóhuzal a <b>nyakszirti lebeny látómezőjébe</b> jut. Itt jön létre a látvány."]
@@ -1718,7 +1718,7 @@ function upd3(){
     ${row("Függesztőrostok",near?"ellazulnak":far?"megfeszülnek":"közbülső állapot",near?"#2fe59a":"#cfe0fa")}
     ${row("Lencse",near?"domborúbb (közelre)":far?"laposabb (távolra)":"közbülső állapot","#3fd3ff")}
     ${row("Pupilla",bright?"összeszűkül":dim?"kitágul":"közepes","#ffd08a")}
-    <div class="hint">Közelpont: <b>15–20 cm</b>, távolpont: <b>6 m</b>. A pupillareflex a fény erősségéhez igazítja a pupillát. Szemléltető modell.</div></div>`;
+    <div class="hint">Közelpont: <b>15–20 cm</b>, távolpont: <b>végtelen</b> (kb. 6 m-en túl a szem már nem alkalmazkodik). A pupillareflex a fény erősségéhez igazítja a pupillát. Szemléltető modell.</div></div>`;
 }
 $("#sz3d").addEventListener("input",upd3);$("#sz3l").addEventListener("input",upd3);
 SC.sz3.enter=()=>{$("#sz3d").value=20;$("#sz3l").value=50;upd3()};
@@ -1878,8 +1878,8 @@ REG({sc:["ful","fu1","fu2","fu3","fu4"],
   next:{ful:"fu1",fu1:"fu2",fu2:"fu3",fu3:"fu4",fu4:"ful"},prev:{fu1:"ful",fu2:"fu1",fu3:"fu2",fu4:"fu3"},
   think:{
    fu1:[["Mi a három hallócsontocska neve?","Kalapács, üllő és kengyel."],["Mi az Eustach-kürt szerepe?","Összeköti a középfület a garattal, és kiegyenlíti a légnyomást a dobhártya két oldalán."],["Hol vannak a hallóreceptorok?","A belső fül csigájában. Csillós receptorsejtek, amelyek a rezgést idegimpulzussá alakítják."]],
-   fu2:[["Miért fontos, hogy a dobhártya két oldalán egyenlő legyen a légnyomás?","Ha a nyomás különbözik, a dobhártya kidomborodik, és romlik a hallás. Az Eustach-kürt kiegyenlíti a nyomást."],["Melyik agyideg vezeti a hallás információit?","A VIII. agyideg. Ugyanez vezeti az egyensúlyérzékelés információit is."],["Hol keletkezik a hallásérzet?","A halántéklebeny hallómezőjében, az agykéregben."]],
-   fu3:[["Milyen frekvenciájú hangokat hall az ember?","Kb. 20 Hz-től 20 000 Hz-ig."],["Miért látjuk előbb a villámot, mint ahogy a mennydörgést halljuk?","A fény sokkal gyorsabb, mint a hang. A hang sebessége kb. 331–340 m/s."],["Miért káros fülhallgatóval nagyon hangos zenét hallgatni?","Halláskárosodást okozhat. A 120 dB feletti hang már fájdalmat okoz."]],
+   fu2:[["Miért fontos, hogy a dobhártya két oldalán egyenlő legyen a légnyomás?","Ha a nyomás különbözik, a dobhártya kidomborodik vagy behúzódik, és romlik a hallás. Az Eustach-kürt kiegyenlíti a nyomást."],["Melyik agyideg vezeti a hallás információit?","A VIII. agyideg. Ugyanez vezeti az egyensúlyérzékelés információit is."],["Hol keletkezik a hallásérzet?","A halántéklebeny hallómezőjében, az agykéregben."]],
+   fu3:[["Milyen frekvenciájú hangokat hall az ember?","Kb. 20 Hz-től 20 000 Hz-ig."],["Miért látjuk előbb a villámot, mint ahogy a mennydörgést halljuk?","A fény sokkal gyorsabb, mint a hang. A hang sebessége kb. 331–340 m/s."],["Miért káros fülhallgatóval nagyon hangos zenét hallgatni?","Halláskárosodást okozhat. Tartósan már a kb. 85 dB-es hang is árthat, a 120 dB feletti pedig fájdalmat okoz."]],
    fu4:[["Miért három síkban helyezkednek el az ívjáratok?","Így a fej forgását a tér mindhárom irányában érzékelik."],["Mi történik az otolitokkal, ha megdöntöd a fejed?","Elcsúsznak a kocsonyás anyaggal együtt, és elhajlítják a csillókat. A receptorsejtek jelet küldenek az agyba."],["Mi az a kinetózis?","Utazási rosszullét: a szem és az egyensúlyérzékelő szerv ellentmondó információt küld az agynak."]]}});
 SC.fu1.enter=()=>ps1.reset();
 
@@ -1958,7 +1958,7 @@ function upd3f(){
   const frow=hear?"halljuk":f<20?"infrahang: nem halljuk":"ultrahang: nem halljuk";
   $("#fu3info").innerHTML=`<div class="pinfo"><h3><span class="dot"></span>Mit hallunk?</h3>
    <div class="row"><small>Frekvencia</small><span><b style="color:${hear?"#2fe59a":"#ff8b6b"}">${frow}</b></span></div>
-   <div class="row"><small>Hangerő</small><span><b style="color:${pain?"#ff8b6b":"#cfe0fa"}">${pain?"fájdalmat okoz (120 dB felett)":d===0?"a hallásküszöb":"hallható tartomány"}</b></span></div>
+   <div class="row"><small>Hangerő</small><span><b style="color:${pain?"#ff8b6b":"#cfe0fa"}">${pain?"fájdalmat okoz (120 dB felett)":d===0?"a hallásküszöb":d>=85?"tartósan már károsíthatja a hallást":"hallható tartomány"}</b></span></div>
    <div class="row"><small>Villám és mennydörgés</small><span>Késés: <b id="fu3tl">5 s</b> → távolság: <b id="fu3dist">1,7 km</b>
    <input type="range" id="fu3th" min="0" max="15" step="1" value="${upd3f.th||5}" style="margin-top:.3rem"></span></div>
    <div class="hint">A hang sebessége kb. <b>340 m/s</b>. 1 s késés ≈ 340 m. Szemléltető modell.</div></div>`;
@@ -2304,12 +2304,12 @@ const SKINP=[
  ["verejtek","Verejtékmirigy","fug","#7fe3ff",...SKT(660,400),735,424,"start","Gombolyag alakú, az irha mélyén. Kivezetőcsöve a bőr felszínén nyílik (pórus).","Verejtéket termel: hűti a testet, és kiválasztó szerepe is van."],
  ["szor","Szőr","fug","#e8d9a8",...SKT(160,70),168,58,"middle","A szőrtüszőből nő ki.","Véd, és a szőrszál elmozdulását is érezzük."],
  ["meissner","Érintésérző receptor","rec","#3fd3ff",...SKT(280,150),330,58,"middle","A felszínhez közel, az irha szemölcseiben.","Az érintést (tapintást) érzékeli."],
- ["szabad","Fájdalomreceptor","rec","#ff5a4d",...SKT(404,122),560,58,"middle","Idegvégződések az irhában, ágaik a felhámba is behatolnak.","A fájdalmat érzékeli. Fájdalmat minden receptor is kivált, amelyre túl erős inger hat."],
+ ["szabad","Fájdalomreceptor","rec","#ff5a4d",...SKT(404,122),560,58,"middle","Idegvégződések az irhában, ágaik a felhámba is behatolnak.","A fájdalmat érzékeli: olyan erős inger hozza működésbe, amely már károsíthatja a szövetet."],
  ["faggyu","Faggyúmirigy","fug","#ffe27a",...SKT(214,200),158,192,"end","A szőrtüszőbe nyílik.","Faggyúja zsírosan és rugalmasan tartja a bőrt és a szőrt."],
  ["er","Erek","fug","#ff5a6a",...SKT(100,300),158,262,"end","Az irhában: artériák, vénák és hajszálerek.","Táplálják a bőrt, és a hőszabályozásban is részt vesznek."],
  ["pacini","Nyomásérző receptor","rec","#d6f04a",...SKT(380,420),330,452,"middle","Mélyebben: a bőraljában.","A nyomást és a rezgést érzékeli."],
  ["krause","Hidegérző receptor","rec","#6aa8ff",...SKT(470,210),480,488,"middle","Az irhában.","A hideget érzékeli. Több van belőle, mint melegérzőből."],
- ["ruffini","Melegérző receptor","rec","#ff9a4d",...SKT(560,272),700,488,"middle","Az irhában.","A testhőmérsékletnél magasabb hőmérséklet ingerli."]
+ ["ruffini","Melegérző receptor","rec","#ff9a4d",...SKT(560,272),700,488,"middle","Az irhában.","A bőr hőmérsékleténél (kb. 32–34 °C) melegebb inger ingerli."]
 ];
 const SKG={reteg:"Rétegek",rec:"Receptorok",fug:"Függelékek, erek"};
 const b1v=$("#b1svg");b1v.setAttribute("viewBox","0 30 900 490");
@@ -2335,8 +2335,8 @@ const STIM={
  tap:{k:"meissner",col:"#3fd3ff",nev:"Érintésérző receptor",inger:"érintés",hol:"A felszínhez közel, az irha szemölcseiben.",fact:"Az érintésre a felszíni receptorok érzékenyek. Legérzékenyebb a nyelv és az ujjhegy: a vakok az ujjhegyükkel olvasnak (Braille-írás)."},
  nyom:{k:"pacini",col:"#d6f04a",nev:"Nyomásérző receptor",inger:"nyomás, rezgés",hol:"Mélyebben, a bőraljában.",fact:"A rezgésre és a nyomásra érzékeny receptorok mélyebben vannak, mint az érintésérzők."},
  hid:{k:"krause",col:"#6aa8ff",nev:"Hidegérző receptor",inger:"hideg",hol:"Az irhában.",fact:"A hidegre érzékeny receptorok nagyobb számban vannak jelen, mint a melegre érzékenyek."},
- mel:{k:"ruffini",col:"#ff9a4d",nev:"Melegérző receptor",inger:"meleg",hol:"Az irhában.",fact:"A melegre érzékeny receptorokat a testhőmérsékletnél magasabb hőmérséklet ingerli."},
- faj:{k:"szabad",col:"#ff5a4d",nev:"Fájdalomreceptor",inger:"fájdalom: szúrás, égés, nagyon erős inger",hol:"Idegvégződések az irhában, ágaik a felhámba is behatolnak.",fact:"Fájdalmat a fájdalomreceptorok és minden olyan receptor kivált, amelyre túl erős inger hat. A fájdalom figyelmeztet."}
+ mel:{k:"ruffini",col:"#ff9a4d",nev:"Melegérző receptor",inger:"meleg",hol:"Az irhában.",fact:"A melegre érzékeny receptorokat a bőr hőmérsékleténél (kb. 32–34 °C) melegebb tárgy ingerli."},
+ faj:{k:"szabad",col:"#ff5a4d",nev:"Fájdalomreceptor",inger:"fájdalom: szúrás, égés, nagyon erős inger",hol:"Idegvégződések az irhában, ágaik a felhámba is behatolnak.",fact:"Olyan erős inger hozza működésbe, amely már károsíthatja a szövetet. A fájdalom figyelmeztet."}
 };
 const sxy=k=>{const [x,y]=RECX[k];return [20+.7*x,100+.7*y]};
 const stimG=el("g",{},b2v),SI={};
@@ -2544,7 +2544,7 @@ function updA2(){
   $("#a2info").innerHTML=`<div class="pinfo" style="--c:#ff8a1e"><h3><span class="dot"></span>${fmtF(f)}</h3>
    <div class="row"><small>Ez a hang</small><span>${kind}</span></div>
    <div class="row"><small>Kik hallják?</small><span>${who.length?"<b>"+who.join(", ").toLowerCase()+"</b>":"egyik sem a felsoroltak közül"}</span></div>
-   <div class="hint">A bálnák és az elefántok infrahangokat is érzékelnek, a denevérek ultrahangokat. A kígyók a levegőben terjedő hangot nem hallják, csak a talaj rezgését érzik. Közelítő értékek.</div></div>`;
+   <div class="hint">A bálnák és az elefántok infrahangokat is érzékelnek, a denevérek ultrahangokat. A kígyók főleg a talaj rezgését érzik, de a levegőben terjedő mély hangokat is hallják. Közelítő értékek.</div></div>`;
 }
 $("#a2f").addEventListener("input",updA2);
 SC.a2={};SC.a2.enter=()=>{$("#a2f").value=35;updA2()};
@@ -2645,9 +2645,9 @@ const tdots=[],chem=[];
   const r=rngF(12);for(let i=0;i<14;i++)chem.push({x:60+r()*160,y:200+r()*240,ph:r()*6,e:el("circle",{r:5,fill:MOLC[i%5],opacity:.9},g)})})();
 const SENSE={
  kutya:{n:"Kutya: szaglás",col:"#2fe59a",r:[["Mit érzékel?","Nagyon kis mennyiségű illatanyagot is: a nyomkövető kutya órákkal később is követi a szagnyomot."],["Miért?","<b>Makroszmatikus</b> (nagyon jó szaglású): hússzor annyi szaglóreceptora van, mint a mikroszmatikus (gyengébb szaglású) embernek."]],h:"Az állatoknál a szaglás segít a terület megjelölésében, a párválasztásban, a kicsinyek azonosításában és a zsákmány felismerésében."},
- kigyo:{n:"Kígyó: hőérzékelés",col:"#ff8a1e",r:[["Mit érzékel?","Egyes kígyók, például a csörgőkígyó, a fejükön lévő hőérzékelő gödrökkel érzékelik a zsákmány testének <b>hőjét</b>: sötétben is „látják” a meleg testű állatot."],["És a villás nyelv?","Szagmintát gyűjt a levegőből: a kígyó a szaglásával is felismeri a zsákmányt."]],h:"A kígyók a levegőben terjedő hangot nem hallják, csak a talaj rezgését érzékelik."},
+ kigyo:{n:"Kígyó: hőérzékelés",col:"#ff8a1e",r:[["Mit érzékel?","Egyes kígyók, például a csörgőkígyó, a fejükön lévő hőérzékelő gödrökkel érzékelik a zsákmány testének <b>hőjét</b>: sötétben is „látják” a meleg testű állatot."],["És a villás nyelv?","Szagmintát gyűjt a levegőből: a kígyó a szaglásával is felismeri a zsákmányt."]],h:"A kígyók főleg a talaj rezgését érzik, de a levegőben terjedő mély hangokat is hallják."},
  hal:{n:"Hal: oldalvonal",col:"#7fe3ff",r:[["Mit érzékel?","A <b>vízáramlatokat</b> és a víz rezgését: a közeledő ragadozót, a zsákmányt, az akadályokat."],["Hol van?","A test két oldalán, egy vonal mentén: a pikkelyek alatti csatornában érzősejtek vannak."]],h:"A halrajok tagjai az oldalvonaluk segítségével nem ütköznek össze, és együtt fordulnak."},
- harcsa:{n:"Harcsa: ízlelés",col:"#ffb15c",r:[["Hol ízlel?","A halaknak nemcsak a szájukban, hanem a garatban, az ajkakon, a bőrön és a <b>bajuszszálakon</b> is vannak ízlelőreceptoraik."],["Mire jó?","A zavaros vízben, sötétben is megtalálja a táplálékot."]],h:"A madaraknál az ízérzékelés gyenge vagy hiányzik: a táplálékot egészben nyelik le."}
+ harcsa:{n:"Harcsa: ízlelés",col:"#ffb15c",r:[["Hol ízlel?","A halaknak nemcsak a szájukban, hanem a garatban, az ajkakon, a bőrön és a <b>bajuszszálakon</b> is vannak ízlelőreceptoraik."],["Mire jó?","A zavaros vízben, sötétben is megtalálja a táplálékot."]],h:"A madaraknak kevés ízlelőbimbójuk van, ezért ízérzékelésük többnyire gyengébb; sok faj egészben nyeli le a táplálékot."}
 };
 let sel4="kutya";
 function setA4(k){sel4=k;setSeg("#a4sel",k);Object.entries(A4).forEach(([id,g])=>g.setAttribute("opacity",id===k?1:0));const S=SENSE[k];
