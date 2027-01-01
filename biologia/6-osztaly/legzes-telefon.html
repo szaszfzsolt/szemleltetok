@@ -1,6 +1,20 @@
 <!doctype html>
 <html lang="hu" class="phone">
-<head><!-- iphone-vedelem:start --><script>
+<head><!-- tippkeveres:start --><script>
+(function(){var db={},elozo=-1;
+var VEG=/^(a |az )?(egyik[a-z\u00e1\u00e9]* sem|mindk(ett|\u00e9t)|mindh\u00e1rom|mindegyik|mindegy\b|mind a (kett|h\u00e1rom|n\u00e9gy)|valami m\u00e1s|m\u00e1s ok|a kett\u0151)/i, HELY=/\b(bal|jobb)\b|\b(fent|lent|k\u00f6z\u00e9pen)\b/i;
+window.TIPPSOR=function(opts,ok){var n=opts.length,i,s=[];for(i=0;i<n;i++)s.push(i);
+try{var T=opts.map(function(o){return String(o).replace(/<[^>]*>/g,'').trim();});
+if(n<2||!(ok>=0&&ok<n)||T.filter(function(t){return HELY.test(t);}).length>1)return s;
+var veg=s.filter(function(k){return VEG.test(T[k]);});if(veg.length>1||n<3)veg=[];var m=n-veg.length;
+var tobbi=s.filter(function(k){return veg.indexOf(k)<0&&k!==ok;});for(i=tobbi.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),x=tobbi[i];tobbi[i]=tobbi[j];tobbi[j]=x;}
+if(veg[0]===ok){elozo=n-1;return tobbi.concat(veg);}
+var h=db[n]||(db[n]=s.map(function(){return 0;})),jel=[],min=1e9;
+for(i=0;i<m;i++)if(i!==elozo||m<2)min=Math.min(min,h[i]);
+for(i=0;i<m;i++)if((i!==elozo||m<2)&&h[i]===min)jel.push(i);
+var p=jel[Math.floor(Math.random()*jel.length)];h[p]++;elozo=p;tobbi.splice(p,0,ok);return tobbi.concat(veg);
+}catch(e){return s;}};})();
+</script><!-- tippkeveres:end --><!-- iphone-vedelem:start --><script>
 (function(){try{
 var C=window.CanvasRenderingContext2D;
 if(C&&!C.prototype.roundRect)C.prototype.roundRect=function(x,y,w,h,r){r=typeof r==='number'?r:(r&&r.length?(typeof r[0]==='number'?r[0]:0):0);r=Math.max(0,Math.min(r,Math.abs(w)/2,Math.abs(h)/2));
@@ -1081,7 +1095,7 @@ const GATES = [
 const svgT = (x, y, txt, fs, col = C.text, o = {}) => `<text x="${x}" y="${y}" text-anchor="${o.a || 'middle'}" font-family="Barlow Condensed" font-weight="${o.w || 700}" font-size="${fs}" fill="${col}"${o.id ? ` id="${o.id}"` : ''}${o.ls ? ` letter-spacing="${o.ls}"` : ''}>${txt}</text>`;
 const svgOpen = (w = 1400, h = 860) => `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid meet">`;
 // osztálytipp: koppintásonként +1; reveal() jelöli a helyest
-function voteBox(host, q, opts, ok, after) {
+function voteBox(host, q, opts, ok, after) { /*tippkeveres*/ if (window.TIPPSOR) { const r = TIPPSOR(opts, ok), o0 = opts; opts = r.map(i => o0[i]); ok = r.indexOf(ok); }
   const v = el('div', 'vote'); const n = opts.map(() => 0);
   v.innerHTML = `<h4>${q}</h4><div class="opts">${opts.map(o => `<button class="opt"><b>${o}</b><span>0</span></button>`).join('')}</div><div class="hintv">Koppints egyszer minden feltartott kézért!</div>`;
   host.appendChild(v);
