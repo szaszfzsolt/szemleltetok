@@ -39,6 +39,7 @@ Kezdőlap: https://szaszfzsolt.github.io/szemleltetok/
 | Földrajz | 8. | Románia karsztformakincsei (A4 lap) | `foldrajz/8-osztaly/karszt-formakincs.png` |
 | Földrajz | 8. | Románia domborzatának kialakulása | `foldrajz/8-osztaly/romania-domborzat.html` |
 | Földrajz | 8. | Románia nagytájai – térképjáték (táblára és telefonra, csapatjátékkal) | `foldrajz/8-osztaly/romania-nagytajai.html` |
+| Földrajz | 8. | Románia nagytájai – felkészülő (telefonos házi feladat, hat küldetés) | `foldrajz/8-osztaly/romania-nagytajai-felkeszulo.html` |
 | Földrajz | 8. | Az Erdélyi-medence (okostábla, táblavázlattal, záró csapatversennyel) | `foldrajz/8-osztaly/erdelyi-medence.html` |
 | Földrajz | 8. | Az Erdélyi-medence (telefon, egyéni próbával) | `foldrajz/8-osztaly/erdelyi-medence-telefon.html` |
 | Földrajz | 8. | Az Előkárpátok (okostábla, táblavázlattal, záró csapatversennyel) | `foldrajz/8-osztaly/elokarpatok.html` |
